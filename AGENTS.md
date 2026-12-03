@@ -1,4 +1,6 @@
 # Doctors template website: rules for agents
+
+Verify: `npm run check && npm run build`
 A white-label site for doctors' private clinics in Israel: Hebrew first (RTL), English second, built to Israeli accessibility law. It follows the Projects develop flow (`~/Personal/Projects/_process/develop.md`) as a product in the build phase.
 
 ## Start of every session
