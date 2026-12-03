@@ -1,13 +1,17 @@
 ---
 name: Doctors template website
 status: develop
+kind: product
+phase: build
+version:
+open: 0
 track: commercial
 platform: web
 interest:
 next: "Amit: review the four layouts and answer the open questions in prd.md"
 repo: https://github.com/amit-kap/doctors-template-website
 source: Amit, 2026-11-24
-updated: 2026-11-26
+updated: 2026-12-03
 ---
 
 # Doctors template website
@@ -68,3 +72,4 @@ No vendor documents an accessible embed. Decision: the site links to the clinic'
 - 2026-11-26: Journey got its own about page at Amit's request: heading-and-content sections with hairlines, and a dated timeline for training and positions. Also for Journey: template switcher bar pinned to the top (showcase only), hero WhatsApp button in brand green, hero photo slightly blurred. Drift: none.
 - 2026-11-26: Journey got its own services page at Amit's request, with the home's treatment cards and line drawings; the Journey inner pages share one light closing panel. Drift: none.
 - 2026-11-26: Journey got its own appointment page (Amit: "Yes, appointment"): contact pills in the head, the request form beside address and hours, then the questions. Same form and fields as the shared page. Drift: none.
+- 2026-12-03: Moved to the Projects develop flow: product, build phase (plan milestones 1–2 done, 3 is Amit's review). Added `backlog.md`, `changelog.md`, `decisions.md`, `AGENTS.md` and `CLAUDE.md`.
