@@ -1,5 +1,5 @@
 # Doctors template website: changelog
-Finished work, newest first. Agents add to it and search it; they never read it whole. New lines go under **Unreleased**, one line each (develop.md I4).
+Finished work, newest first. Agents add to it and search it; they never read it whole. New lines go under **Unreleased**, one line each.
 
 ## Unreleased
 
