@@ -5,6 +5,9 @@ import type { Content } from './content/types';
 
 export const content: Record<Lang, Content> = { he, en };
 
+/** Deploy base path without trailing slash: '' at the domain root, '/repo' on GitHub Pages. */
+export const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 const RTL = new Set(['he', 'ar', 'yi', 'fa']);
 export const dirOf = (lang: string) => (RTL.has(lang) ? 'rtl' : 'ltr');
 
@@ -29,7 +32,7 @@ export const prefixFor = (template: TemplateId) => (template === site.template ?
 export function href(ctx: Pick<Ctx, 'prefix' | 'lang'>, page: PageId, lang: Lang = ctx.lang, hash = '') {
   const langSeg = lang === site.languages[0] ? '' : `/${lang}`;
   const pageSeg = page === 'home' ? '/' : `/${page}/`;
-  return `${ctx.prefix}${langSeg}${pageSeg}${hash}`;
+  return `${BASE}${ctx.prefix}${langSeg}${pageSeg}${hash}`;
 }
 
 /** The "book" target: the clinic's own booking system (new window) if set, else our request form. */

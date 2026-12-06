@@ -32,7 +32,7 @@ const canonical = new URL(href({ ...ctx, prefix: '' }, ctx.page), site.url).href
     ))}
     <link rel="alternate" hreflang="x-default" href={new URL(href({ ...ctx, prefix: '' }, ctx.page, site.languages[0]), site.url).href} />
     {ctx.prefix && <meta name="robots" content="noindex" />}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} type="image/svg+xml" />
     <link rel="preconnect" href="https://images.unsplash.com" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={t.meta.description} />
