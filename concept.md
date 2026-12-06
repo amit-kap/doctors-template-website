@@ -3,7 +3,7 @@ name: Doctors template website
 status: develop
 kind: product
 phase: build
-version:
+version: 0.1 (build 7)
 open: 0
 track: commercial
 platform: web
@@ -73,3 +73,4 @@ No vendor documents an accessible embed. Decision: the site links to the clinic'
 - 2026-11-26: Journey got its own services page at Amit's request, with the home's treatment cards and line drawings; the Journey inner pages share one light closing panel. Drift: none.
 - 2026-11-26: Journey got its own appointment page (Amit: "Yes, appointment"): contact pills in the head, the request form beside address and hours, then the questions. Same form and fields as the shared page. Drift: none.
 - 2026-12-03: Moved to the Projects develop flow: product, build phase (plan milestones 1–2 done, 3 is Amit's review). Added `backlog.md`, `changelog.md`, `decisions.md`, `AGENTS.md` and `CLAUDE.md`.
+- 2026-12-06: Version 0.1 (build 7): every develop item has a version and shows it with the build number (`_process/develop.md` section 6).
