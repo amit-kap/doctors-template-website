@@ -3,7 +3,7 @@ name: Doctors template website
 status: develop
 kind: product
 phase: build
-version: 0.1 (build 7)
+version: 0.1
 open: 0
 track: commercial
 platform: web

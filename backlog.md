@@ -7,7 +7,7 @@ What is left to do outside the plan's milestones. Before v1 the milestones in `p
 ## Open items
 
 - [ ] **V1** `feat` Show version and build in the app
-  Show "Doctors template website 0.1 (build N)" in the showcase bar and a `<meta name="generator">` tag (not on a clinic's visible pages). The version is `MAJOR.MINOR` from `concept.md` (manifests get `MAJOR.MINOR.0`); the build number is `git rev-list --count main`, computed at build time and never stored (`_process/develop.md` section 6).
+  Show "Doctors template website 0.1 (build N)" in the showcase bar and a `<meta name="generator">` tag (not on a clinic's visible pages). The version is `MAJOR.MINOR` from `concept.md` (manifests get `MAJOR.MINOR.0`); the build number is `git rev-list --count main`, computed at build time and never stored (`_process/develop.md` section 3).
 
 ## Parked
 
