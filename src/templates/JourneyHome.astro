@@ -17,7 +17,7 @@
  * No testimonials, numbers, prices or superlatives (Physicians Regulations, Prohibited Advertising, 2008).
  */
 import { site } from '../site.config';
-import { href, latin, whatsappHref, wazeHref, mapsHref, type Ctx, bookLink } from '../i18n';
+import { BASE, href, latin, whatsappHref, wazeHref, mapsHref, type Ctx, bookLink } from '../i18n';
 import Img from '../components/Img.astro';
 import OpenNow from '../components/OpenNow.astro';
 import Hours from '../components/Hours.astro';
@@ -50,7 +50,6 @@ const stepFocus = ['50% 40%', '50% 35%', '50% 35%'];
 const treatments = t.services.slice(0, 3);
 const moreTreatments = t.services.slice(3);
 const hasHours = site.hours.length > 0;
-const hasInsurance = t.insurance.items.length > 0;
 const physical = Object.entries(site.accessibility.physical) as [keyof typeof t.statement.physicalLabels, boolean][];
 const alternatives = t.statement.physicalAlternatives as Partial<Record<string, string>>;
 ---
@@ -59,11 +58,13 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
 <section class="jh-hero" aria-labelledby="hero-h" data-jh-hero>
   <div class="jh-stage">
     <div class="jh-bg" aria-hidden="true">
-      <Img ctx={ctx} name="ai-or-microscope-4" decorative eager sizes="100vw" />
+      {site.heroImage
+        ? <Img ctx={ctx} name={site.heroImage} decorative eager sizes="100vw" />
+        : site.doctor.logo && <img class="jh-mark" src={`${BASE}${site.doctor.logo}`} alt="" width="202" height="240" />}
     </div>
 
     <div class="jh-body">
-      {j.heroLabel && <p class="jh-label jh-in" style="--d:0">{j.heroLabel}<span class="jh-sep" aria-hidden="true"></span>{j.heroPlace || t.address.city}</p>}
+      {j.heroLabel && <p class="jh-label jh-in" style="--d:0">{j.heroLabel}{j.heroPlace && ` ${j.heroPlace}`}</p>}
       <h1 id="hero-h" class="jh-h1">
         {j.heroLines.map((line, i) => (
           <><span class="jh-line"><span style={`--i:${i}`}>{line}</span></span>{i < j.heroLines.length - 1 ? ' ' : ''}</>
@@ -79,34 +80,6 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
       </div>
     </div>
 
-    <ul class="jh-facts jh-in" style="--d:3" role="list" aria-label={j.factsLabel}>
-      <li>
-        <span class="jh-fact-k">{j.specialtyLabel}</span>
-        <span class="jh-fact-v">{j.heroFocus}</span>
-      </li>
-      <li>
-        <span class="jh-fact-k">{t.ui.address}</span>
-        <span class="jh-fact-v">{t.address.street}, {t.address.city}</span>
-        <a class="jh-fact-a" href={wazeHref()} target="_blank" rel="noopener">{t.ui.openWaze}<Arrow /><span class="sr-only"> {t.ui.newWindow}</span></a>
-      </li>
-      {hasHours && (
-        <li>
-          <span class="jh-fact-k">{t.ui.hours}</span>
-          <OpenNow ctx={ctx} class="jh-fact-v jh-open" />
-          <a class="jh-fact-a" href="#jx-hours">{j.allHours}</a>
-        </li>
-      )}
-      <li>
-        <span class="jh-fact-k">{t.ui.call}</span>
-        <a class="jh-fact-v" href={`tel:${site.contact.phoneHref}`}><span dir="ltr">{site.contact.phone}</span></a>
-      </li>
-      {hasInsurance && (
-        <li>
-          <span class="jh-fact-k">{t.ui.insuranceTitle}</span>
-          <span class="jh-fact-v jh-fact-ins">{t.insurance.items.map((item, i) => <><span class="jh-nw">{item}</span>{i < t.insurance.items.length - 1 ? ' · ' : ''}</>)}</span>
-        </li>
-      )}
-    </ul>
   </div>
 </section>
 
@@ -492,6 +465,11 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
     transform: scale(1.03);
   }
   .jh-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(oklch(98.5% 0.004 100 / 0.54), oklch(98.5% 0.004 100 / 0.66)); }
+  /* No photo: sage, softly lit, with the logo icon as a large faint mark at the side. */
+  .jh-bg:has(.jh-mark) { background: radial-gradient(120% 90% at 50% 0%, var(--bg), var(--jr-sage) 70%); }
+  .jh-bg:has(.jh-mark)::after { display: none; }
+  .jh-mark { position: absolute; inset-block-start: 8%; inset-inline-end: -4%; block-size: 92%; inline-size: auto; opacity: 0.09; }
+  @media (max-width: 48rem) { .jh-mark { inset-inline-end: -25%; block-size: 70%; opacity: 0.07; } }
   .jh-body {
     flex: 1;
     display: grid;
@@ -517,44 +495,6 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
   .jh-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs); margin-block-start: var(--space-xs); }
   .jh-cta > :global([data-tone='line']) { background: oklch(100% 0 none / 0.78); }
 
-  .jh-facts {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    inline-size: min(100% - 2 * var(--gutter), var(--max));
-    margin: 0 auto clamp(1.5rem, 1rem + 2vw, 3rem);
-    border: 1px solid var(--j-hair);
-    border-radius: var(--j-r-m);
-    background: var(--surface);
-    font-size: var(--j-small);
-    line-height: 1.5;
-  }
-  .jh-facts li {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.3rem;
-    padding: clamp(1.1rem, 0.9rem + 0.6vw, 1.5rem) clamp(1.1rem, 0.8rem + 0.9vw, 1.75rem);
-  }
-  .jh-facts li + li { border-inline-start: 1px solid var(--j-hair); }
-  .jh-fact-k { color: var(--j-muted); font-size: var(--j-label); font-weight: var(--j-w-strong); letter-spacing: var(--j-tr-label); line-height: 1.4; }
-  :global(:lang(en)) .jh-fact-k { text-transform: uppercase; font-size: 0.75rem; }
-  .jh-fact-v { color: var(--fg); font-weight: var(--j-w-strong); font-size: var(--j-body); line-height: 1.45; }
-  .jh-fact-ins { font-weight: 400; }
-  .jh-facts :global(.jh-open) { display: flex; align-items: center; gap: 0.5em; margin: 0; }
-  .jh-nw { white-space: nowrap; }
-  .jh-fact-a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4em;
-    min-block-size: 2.75rem;
-    margin-block: -0.4rem -0.7rem;
-    color: var(--fg);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-decoration-color: color-mix(in oklch, var(--fg) 38%, transparent);
-    text-underline-offset: 0.3em;
-  }
-  .jh-fact-a:hover { text-decoration-color: currentColor; }
 
   /* Hero motion: lines rise from behind a mask, then the rest follows; the photo settles and drifts slowly on scroll. */
   @media (prefers-reduced-motion: no-preference) {
@@ -898,9 +838,6 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
      Responsive
      ========================================================================== */
   @media (max-width: 62rem) {
-    .jh-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .jh-facts li:nth-child(3) { border-inline-start: 0; }
-    .jh-facts li:nth-child(n + 3) { border-block-start: 1px solid var(--j-hair); }
     .jx-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .jx-about-foot { grid-template-columns: minmax(0, 1fr); }
   }
@@ -939,8 +876,6 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
     .jv-end > :global(a) { inline-size: 100%; }
   }
   @media (max-width: 34rem) {
-    .jh-facts { grid-template-columns: minmax(0, 1fr); }
-    .jh-facts li + li { border-inline-start: 0; border-block-start: 1px solid var(--j-hair); }
     .jh-body { justify-items: start; text-align: start; }
     .jh-body .jh-label { justify-content: flex-start; }
     .jh-cta { inline-size: 100%; justify-content: flex-start; }
@@ -997,7 +932,6 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
   @keyframes jx-turn { from { rotate: -24deg; scale: 0.94; } to { rotate: 24deg; scale: 1.04; } }
 
   @media (forced-colors: active) {
-    .jh-facts, .jv-step, .jx-card, .jx-cta-card, .jx-more-list :global(a) { border: 1px solid CanvasText; }
     .jv-node-dot { forced-color-adjust: none; }
     .jx-ghost { display: none; }
   }

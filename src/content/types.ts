@@ -138,20 +138,15 @@ export interface Content {
   /** Texts used only by the Journey layout. */
   journey: {
     heroLabel: string;
-    /** Place after the hero label. '' uses address.city. */
+    /** Words after the hero label, e.g. the area. '' shows the label alone. */
     heroPlace: string;
     /** The hero headline, one entry per line (two short lines). */
     heroLines: string[];
     /** The hero paragraph: about the clinic, not the doctor (the about section covers the doctor). */
     heroIntro: string;
-    /** Value of the first fact under the hero (its label is specialtyLabel). */
-    heroFocus: string;
     visitIntro: string;
     credTitle: string;
     bookFirst: string;
-    factsLabel: string;
-    specialtyLabel: string;
-    allHours: string;
     aboutLabel: string;
     treatmentsLabel: string;
     treatmentsTitle: string;

@@ -370,17 +370,13 @@ const he: Content = {
   journey: {
     /** Small line above the hero heading, followed by the city. '' hides it. */
     heroLabel: 'מרפאה פרטית לאף אוזן גרון ילדים',
-    heroPlace: 'רמת אביב',
+    heroPlace: 'ברמת אביב',
     heroLines: ['אף אוזן גרון', 'לילדים'],
     heroIntro:
       'במרפאה מאבחנים ומטפלים בילדים, מינקות ועד גיל ההתבגרות: נחירות ונשימה בשינה, שקדים, דלקות אוזניים ושמיעה, אף חסום ולשון קשורה. ביקור בזמן שנוח לכם, עם זמן לשאלות.',
-    heroFocus: 'אף אוזן גרון ילדים, מינקות ועד גיל ההתבגרות',
     credTitle: 'הכשרה וניסיון',
     visitIntro: 'מהשיחה הראשונה ועד סיכום הביקור בכתב. כך תדעו מראש מה מחכה לכם.',
     bookFirst: 'קביעת ביקור ראשון',
-    factsLabel: 'פרטי המרפאה בקצרה',
-    specialtyLabel: 'תחום',
-    allHours: 'לכל שעות הפעילות',
     aboutLabel: 'על המרפאה',
     treatmentsLabel: 'תחומי טיפול',
     treatmentsTitle: 'במה אפשר לעזור',

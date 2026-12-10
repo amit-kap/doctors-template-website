@@ -72,6 +72,8 @@ export const site = {
     linkedin: '',
   },
 
+  /** Photo behind the home hero (a key in images below). '' shows the site's sage with the logo icon as a faint mark. */
+  heroImage: 'ai-or-microscope-4',
   /**
    * Ory's photos, placed as in ref/assets/preview.jpg and readme-he.txt; originals are in ref/assets/.
    * Alt texts live in src/content/he.ts → images.
