@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **T40** `ux` Header logo in the site colours: the icon in ink and sage, the name in ink and the line in the site grey.
 - **T39** `ux` Header logo: Ory's own icon with his name and "אף | אוזן | גרון" set beside it as real text in the site font (Heebo), in the logo's navy and teal.
 - **T38** `ux` Remove the extra bio paragraph from the home about section: the intro and the "more about" button remain.
 - **T37** `ux` The book button marks the appointment page: sage, like the selected menu link, and underlined in high contrast.
