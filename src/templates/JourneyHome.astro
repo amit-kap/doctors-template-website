@@ -39,7 +39,7 @@ const steps = t.visit;
 const phases = j.pathPhases ?? [];
 const pad = (n: number) => String(n).padStart(2, '0');
 // Step 1 (booking) shows the ways to book instead of a photo. The other steps get one photo each, cycled.
-const stepImages = ['microscope-surgery', 'conference-lecture', 'conference-2021'];
+const stepImages = ['ai-or-portrait-1', 'ai-or-portrait-2', 'ai-or-headlight-5'];
 const stepFocus = ['50% 40%', '50% 35%', '50% 35%'];
 const treatments = t.services.slice(0, 3);
 const moreTreatments = t.services.slice(3);
@@ -53,7 +53,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
 <section class="jh-hero" aria-labelledby="hero-h" data-jh-hero>
   <div class="jh-stage">
     <div class="jh-bg" aria-hidden="true">
-      <Img ctx={ctx} name="microscope-surgery" decorative eager sizes="100vw" />
+      <Img ctx={ctx} name="ai-or-microscope-4" decorative eager sizes="100vw" />
     </div>
 
     <div class="jh-body">
@@ -307,7 +307,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
     <div class="jx-split jx-loc-grid">
       <figure class="jx-loc-photo">
         <div class="jx-mask" data-wipe data-par>
-          <Img ctx={ctx} name="conference-lecture" decorative width={1200} height={1500} sizes="(max-width: 56rem) 92vw, 30rem" />
+          <Img ctx={ctx} name="ai-or-microscope-3" decorative width={1200} height={1500} sizes="(max-width: 56rem) 92vw, 30rem" />
         </div>
       </figure>
       <div class="jx-book">
@@ -371,7 +371,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
     </div>
     <figure class="jx-cta-photo">
       <div class="jx-mask" data-par>
-        <Img ctx={ctx} name="microtia-lecture" width={1600} height={900} sizes="(max-width: 56rem) 92vw, 34rem" />
+        <Img ctx={ctx} name="microscope-surgery" sizes="(max-width: 56rem) 92vw, 34rem" />
       </div>
     </figure>
   </div>

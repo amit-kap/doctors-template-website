@@ -5,6 +5,7 @@
  */
 import { bookLink, href, type Ctx } from '../../i18n';
 import type { Topic } from '../../content/types';
+import Img from '../../components/Img.astro';
 import Blocks from '../../components/Blocks.astro';
 import Faq from '../../components/Faq.astro';
 import Arrow from './Arrow.astro';
@@ -27,6 +28,9 @@ const closing = t.guidesClosing;
       <p class="jh-label">{isGuide ? L.guideLabel : L.surgeryLabel}</p>
       <h1 class="tp-h1">{topic.title}</h1>
       <div class="tp-intro"><Blocks blocks={topic.intro} {lang} /></div>
+      {topic.image && (
+        <figure class="tp-photo"><Img ctx={ctx} name={topic.image} sizes="(max-width: 40rem) 92vw, 22rem" /></figure>
+      )}
     </div>
   </header>
 
@@ -87,4 +91,6 @@ const closing = t.guidesClosing;
   .tp-close p { max-inline-size: 38em; color: var(--fg); }
   .tp-body :global(a), .tp-intro :global(a) { text-decoration: underline; }
   @media (forced-colors: active) { .tp-faq, .tp-close { border: 1px solid CanvasText; } }
+  .tp-photo { margin: var(--space-l) 0 0; max-inline-size: 22rem; }
+  .tp-photo :global(img) { inline-size: 100%; block-size: auto; border-radius: var(--j-r-m, 1rem); }
 </style>

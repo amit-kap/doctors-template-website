@@ -6,6 +6,8 @@ export type Block = { type: 'p' | 'li' | 'note'; text: string; lead?: string };
 export interface Topic {
   slug: string;
   title: string;
+  /** Optional photo key from site.config.ts images, shown under the intro. */
+  image?: string;
   intro: Block[];
   sections: { h: string; blocks: Block[] }[];
   faq: { q: string; a: Block[] }[];
@@ -81,7 +83,7 @@ export interface Content {
     bio: string[];
     philosophy: string;
     /** Longer sections on the about page, e.g. "האני מאמין שלי". Empty list hides them. */
-    sections: { title: string; paragraphs: string[] }[];
+    sections: { title: string; paragraphs: string[]; images?: string[] }[];
     education: Item[];
     positions: Item[];
     memberships: string[];

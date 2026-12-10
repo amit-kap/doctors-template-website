@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **T24** `chore` Decide on the AI-made operating-room images: Amit chose to use all images; they fill the home hero, visit steps and location photo.
 - **T9** `chore` Shorten the hero heading: only "אף אוזן גרון", no label line.
 - **T10** `chore` Update the clinic address: מרכז רפואי רמת אביב, ברודצקי 40, מגדל קניון רמת אביב, קומה 3, with map and Waze.
 - **T11** `chore` Update the phone number: 055-2636320 for calls and WhatsApp.

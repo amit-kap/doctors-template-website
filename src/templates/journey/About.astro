@@ -51,7 +51,16 @@ const lists = [
   <section class="ja-sec" aria-labelledby={`ja-sec${i}-h`}>
     <div class="wrap ja-split">
       <h2 id={`ja-sec${i}-h`} class="ja-h2">{sec.title}</h2>
-      <div class="ja-prose">{sec.paragraphs.map((p) => <p>{p}</p>)}</div>
+      <div class="ja-prose">
+        {sec.paragraphs.map((p) => <p>{p}</p>)}
+        {sec.images && sec.images.length > 0 && (
+          <ul class="ja-gallery" role="list">
+            {sec.images.map((k) => (
+              <li><figure><Img ctx={ctx} name={k} sizes="(max-width: 40rem) 92vw, 16rem" /><figcaption>{t.images[k]}</figcaption></figure></li>
+            ))}
+          </ul>
+        )}
+      </div>
     </div>
   </section>
 ))}
@@ -164,4 +173,8 @@ const lists = [
   @media (forced-colors: active) {
     .ja-dot { forced-color-adjust: none; background: CanvasText; }
   }
+  .ja-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--space-m); margin-block-start: var(--space-l); padding: 0; }
+  .ja-gallery figure { margin: 0; display: grid; gap: var(--space-xs); }
+  .ja-gallery :global(img) { inline-size: 100%; block-size: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--j-r-m, 1rem); }
+  .ja-gallery figcaption { font-size: var(--j-small); color: var(--muted); }
 </style>

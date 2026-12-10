@@ -10,10 +10,9 @@
 - **T23** `chore` Review the remaining template texts with Ory
   The visit steps, the home FAQ, the clinic access details and some home section texts are still the template's generic copy, not Ory's.
   Done when: Ory confirms or replaces each of them.
-- **T24** `chore` Decide on the AI-made operating-room images
-  The five "ChatGPT Image" files in `ref/assets/` are not on the site. Shown as photos, they could read as real surgery photos.
-  Done when: they are either placed with a caption that says how they were made, or removed from the assets.
-  Question: Use them, and if so, with what caption?
+- **T25** `chore` Get full-size photos 04 and 05
+  Photos 04 (surgical team) and 05 (operating room) were not in Ory's zip. They are cut from `preview.jpg` at 318×211, so they look soft on large screens.
+  Done when: the full-size files replace the crops in `public/images/`.
 
 ### M2 Finished and customized
 Goal: The Journey design is finished for Ory Madgar's clinic and the site goes live.

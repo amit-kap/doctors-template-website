@@ -72,7 +72,7 @@ export const site = {
   },
 
   /**
-   * Ory's own photos, in /public/images/ (originals and the AI-made operating-room images are in ref/assets/).
+   * Ory's photos, placed as in ref/assets/preview.jpg and readme-he.txt; originals are in ref/assets/.
    * Alt texts live in src/content/he.ts → images.
    */
   images: {
@@ -82,6 +82,15 @@ export const site = {
     'conference-2021': { src: '/images/06-international-conference-2021.webp', width: 750, height: 960 },
     'conference-lecture': { src: '/images/07-conference-lecture.webp', width: 830, height: 1137 },
     'microtia-lecture': { src: '/images/08-microtia-lecture-2019.webp', width: 1250, height: 980 },
+    /** 04 and 05 are cut from ref/assets/preview.jpg until Ory sends the full-size files (T25). */
+    'surgical-team': { src: '/images/04-surgical-team.webp', width: 318, height: 211 },
+    'operating-room': { src: '/images/05-operating-room.webp', width: 318, height: 211 },
+    /** AI-made operating-room images from Ory (the "ChatGPT Image" files). */
+    'ai-or-portrait-1': { src: '/images/ai-or-portrait-1.webp', width: 1000, height: 1249 },
+    'ai-or-portrait-2': { src: '/images/ai-or-portrait-2.webp', width: 1000, height: 1249 },
+    'ai-or-microscope-3': { src: '/images/ai-or-microscope-3.webp', width: 1000, height: 1249 },
+    'ai-or-microscope-4': { src: '/images/ai-or-microscope-4.webp', width: 1000, height: 1249 },
+    'ai-or-headlight-5': { src: '/images/ai-or-headlight-5.webp', width: 1000, height: 1249 },
   } as Record<string, { src: string; width?: number; height?: number; credit?: string; page?: string }>,
 };
 

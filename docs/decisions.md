@@ -11,3 +11,4 @@ Technical choices the prd does not settle. Numbered, never renumbered; a changed
 8. 2026-12-10 Ory's surgery and guide texts were converted from the Word files by script (`he-topics.ts`), not retyped, so the medical wording is unchanged; a word count matched the source. Topic pages share one template, `journey/Topic.astro`.
 9. 2026-12-10 Hours, insurance, license numbers, address notes and the hero label hide when empty, instead of being deleted from the templates, so the template still serves other clinics.
 10. 2026-12-10 The five AI-made operating-room images are kept in `ref/assets/` but not used on the site until Amit decides (T24).
+11. 2026-12-10 Replaces 10. Photos follow `ref/assets/preview.jpg` and `readme-he.txt`: 01 home, 02 about, 03 ear surgeries, 04 and 05 other surgeries, 06-08 the about page's academic section. The five AI-made images fill the home page's decorative spots, on Amit's word to use all images.

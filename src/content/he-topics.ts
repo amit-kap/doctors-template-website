@@ -8,6 +8,7 @@ import type { Topic } from './types';
 export const surgeries: Topic[] = [
   {
     "slug": "tonsils",
+    "image": "surgical-team",
     "title": "כריתת שקדים והקטנת שקדים בילדים",
     "intro": [
       {
@@ -150,6 +151,7 @@ export const surgeries: Topic[] = [
   },
   {
     "slug": "adenoids",
+    "image": "operating-room",
     "title": "ניתוח שקד שלישי בילדים – אדנואידקטומיה",
     "intro": [
       {
@@ -294,6 +296,7 @@ export const surgeries: Topic[] = [
   },
   {
     "slug": "ear-tubes",
+    "image": "microscope-surgery",
     "title": "ניתוח כפתורים באוזניים בילדים",
     "intro": [
       {
@@ -430,6 +433,7 @@ export const surgeries: Topic[] = [
   },
   {
     "slug": "tympanoplasty",
+    "image": "microscope-surgery",
     "title": "טימפנופלסטיקה – ניתוח לסגירת נקב בעור התוף בילדים",
     "intro": [
       {
@@ -579,6 +583,7 @@ export const surgeries: Topic[] = [
   },
   {
     "slug": "tongue-tie",
+    "image": "operating-room",
     "title": "לשון קשורה בילדים ובתינוקות – אבחון וטיפול",
     "intro": [
       {
@@ -735,6 +740,7 @@ export const surgeries: Topic[] = [
   },
   {
     "slug": "thyroglossal-cyst",
+    "image": "surgical-team",
     "title": "ציסטה תירוגלוסלית בילדים – אבחון וטיפול ניתוחי",
     "intro": [
       {
@@ -893,6 +899,7 @@ export const surgeries: Topic[] = [
   },
   {
     "slug": "branchial-cyst",
+    "image": "surgical-team",
     "title": "ציסטה ברנכיאלית בילדים – גוש מולד בצוואר",
     "intro": [
       {
