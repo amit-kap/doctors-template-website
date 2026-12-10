@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **T27** `ux` Make Journey a Glaze theme: Journey's colours, fonts, radii and focus ring drive Glaze's tokens in `journey-glaze.css`.
+- **T28** `bug` Check Glaze components right to left: the ten components the site uses were already clean; Glaze fixed switch, breadcrumb, pagination, menus and carousel (local Glaze commit, not released).
+- **T29** `chore` Rebuild buttons, cards and navigation: Glaze button, badge, card and separator classes, `LinkButton`, and lucide icons.
+- **T30** `chore` Rebuild the FAQ and the form: the FAQ is native `<details>` in Glaze's accordion style, and the form uses Glaze Field, Input and NativeSelect.
+- **T31** `chore` Move the accessibility panel to Glaze: Glaze-styled buttons, and every setting reaches Glaze through its tokens.
 - **T26** `chore` Add React and Glaze to the build: Astro with React and Tailwind 4 renders Glaze 0.6.0 as static HTML, no client JavaScript.
 - **T24** `chore` Decide on the AI-made operating-room images: Amit chose to use all images; they fill the home hero, visit steps and location photo.
 - **T9** `chore` Shorten the hero heading: only "אף אוזן גרון", no label line.

@@ -7,6 +7,8 @@
 import { site } from '../../site.config';
 import { latin, type Ctx } from '../../i18n';
 import Img from '../../components/Img.astro';
+import { badgeVariants } from '@amit-kap/glaze/components/badge';
+import { cn } from '@amit-kap/glaze/lib/utils';
 import License from '../../components/License.astro';
 import JourneyCta from './Cta.astro';
 
@@ -14,6 +16,7 @@ interface Props { ctx: Ctx }
 const { ctx } = Astro.props;
 const { t } = ctx;
 const d = t.doctor;
+const tag = cn(badgeVariants({ variant: 'secondary' }), 'h-auto px-4 py-1.5 text-caption font-strong whitespace-normal');
 const timelines = [
   { id: 'edu', title: t.ui.credentialsTitle, items: d.education },
   { id: 'pos', title: t.ui.positionsTitle, items: d.positions },
@@ -105,7 +108,7 @@ const lists = [
   <section class="ja-sec" aria-labelledby="ja-lang-h">
     <div class="wrap ja-split">
       <h2 id="ja-lang-h" class="ja-h2">{t.ui.languagesSpoken}</h2>
-      <ul class="ja-tags" role="list">{d.languages.map((l) => <li>{l}</li>)}</ul>
+      <ul class="ja-tags" role="list">{d.languages.map((l) => <li><span class={tag}>{l}</span></li>)}</ul>
     </div>
   </section>
 )}
@@ -156,7 +159,6 @@ const lists = [
   .ja-rows li:first-child { padding-block-start: 0; }
   .ja-rows li:last-child { border-block-end: 0; padding-block-end: 0; }
   .ja-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .ja-tags li { padding: 0.4rem 1rem; border-radius: 999px; background: var(--jr-sage); font-size: var(--j-small); font-weight: var(--j-w-strong); line-height: 1.5; }
 
   @media (max-width: 56rem) {
     .ja-head-grid, .ja-split { grid-template-columns: minmax(0, 1fr); }

@@ -1,0 +1,44 @@
+---
+/**
+ * A real <a href> that looks like a Glaze button (Glaze's own buttonVariants, no React in the browser).
+ * Tones: dark = Glaze default, line = Glaze outline, wa = WhatsApp green, quiet = Glaze secondary.
+ * An external link opens in a new tab and gets the "opens in a new window" text for screen readers.
+ */
+import { buttonVariants } from '@amit-kap/glaze/components/button';
+import { cn } from '@amit-kap/glaze/lib/utils';
+
+interface Props {
+  href: string;
+  tone?: 'dark' | 'line' | 'wa' | 'quiet';
+  size?: 'pill' | 'default' | 'icon';
+  external?: boolean;
+  newWindow?: string;
+  class?: string;
+  [attr: string]: unknown;
+}
+const { tone = 'dark', size = 'pill', external = false, newWindow, class: cls, ...rest } = Astro.props;
+
+const variant = { dark: 'default', line: 'outline', wa: 'default', quiet: 'secondary' }[tone] as 'default' | 'outline' | 'secondary';
+const toneClass = {
+  // Colours carry ! because base.css colours every <a> outside a layer.
+  dark: 'text-primary-foreground!',
+  line: 'bg-transparent border-foreground/35 text-foreground! hover:border-foreground',
+  // WhatsApp brand green. Fixed dark text (8.7:1 on the green) so it also holds in high-contrast mode.
+  wa: 'bg-[#25d366] border-[#128c7e] text-[#0b1f14]! hover:bg-[#1fbe5b]',
+  quiet: 'text-secondary-foreground!',
+}[tone];
+const sizeClass = {
+  pill: 'shrink max-w-full h-auto min-h-12 rounded-full px-6 py-2 gap-2.5 font-strong whitespace-normal text-center',
+  default: 'shrink max-w-full h-auto min-h-11 px-4 py-2 whitespace-normal',
+  icon: 'size-13 rounded-full p-0',
+}[size];
+---
+<a
+  class={cn(buttonVariants({ variant, size: size === 'default' ? 'lg' : 'default' }), sizeClass, toneClass, cls)}
+  data-tone={tone}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+  {...rest}
+>
+  <slot />{external && newWindow && <span class="sr-only"> {newWindow}</span>}
+</a>

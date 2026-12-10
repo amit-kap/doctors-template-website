@@ -1,13 +1,17 @@
 ---
 import { site } from '../site.config';
 import { href, BASE, type Ctx, type PageId, bookLink } from '../i18n';
-import Icon from './Icon.astro';
+import { CalendarDays, Menu, X } from 'lucide-react';
+import { buttonVariants } from '@amit-kap/glaze/components/button';
+import { cn } from '@amit-kap/glaze/lib/utils';
+import LinkButton from './LinkButton.astro';
 
 interface Props { ctx: Ctx }
 const { ctx } = Astro.props;
 const { t } = ctx;
 const items: PageId[] = ['home', 'about', 'services', 'appointment'];
 const book = bookLink(ctx);
+const navLink = cn(buttonVariants({ variant: 'ghost', size: 'lg' }), 'aria-[current]:text-primary');
 ---
 <header class="site-header">
   <div class="wrap header-row">
@@ -26,11 +30,11 @@ const book = bookLink(ctx);
       <ul class="nav-list" role="list">
         {items.map((p) => (
           <li>
-            <a href={href(ctx, p)} aria-current={ctx.page === p ? (ctx.topic ? 'true' : 'page') : undefined}>{t.ui.nav[p]}</a>
+            <a class={navLink} href={href(ctx, p)} aria-current={ctx.page === p ? (ctx.topic ? 'true' : 'page') : undefined}>{t.ui.nav[p]}</a>
           </li>
         ))}
         <li class="nav-a11y">
-          <a href={href(ctx, 'accessibility')} aria-current={ctx.page === 'accessibility' ? 'page' : undefined}>
+          <a class={navLink} href={href(ctx, 'accessibility')} aria-current={ctx.page === 'accessibility' ? 'page' : undefined}>
             {t.ui.nav.accessibility}
           </a>
         </li>
@@ -38,15 +42,13 @@ const book = bookLink(ctx);
     </nav>
 
     <div class="header-actions">
-      <a class="btn btn-primary btn-book" href={book.href} target={book.external ? '_blank' : undefined} rel={book.external ? 'noopener' : undefined}>
-        <Icon name="calendar" />
-        <span>{t.ui.book}</span>
-        {book.external && <span class="visually-hidden"> {t.ui.newWindow}</span>}
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
-        <Icon name="menu" class="i-open" />
-        <Icon name="close" class="i-close" />
-        <span class="visually-hidden">{t.ui.menu}</span>
+      <LinkButton class="btn-book" size="pill" href={book.href} external={book.external} newWindow={t.ui.newWindow}>
+        <CalendarDays aria-hidden="true" /><span>{t.ui.book}</span>
+      </LinkButton>
+      <button class={cn(buttonVariants({ variant: 'outline', size: 'icon-lg' }), 'menu-toggle')} type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <Menu className="i-open" aria-hidden="true" />
+        <X className="i-close" aria-hidden="true" />
+        <span class="sr-only">{t.ui.menu}</span>
       </button>
     </div>
   </div>

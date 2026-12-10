@@ -18,12 +18,17 @@
  */
 import { site } from '../site.config';
 import { href, latin, whatsappHref, wazeHref, mapsHref, type Ctx, bookLink } from '../i18n';
-import Icon from '../components/Icon.astro';
 import Img from '../components/Img.astro';
 import OpenNow from '../components/OpenNow.astro';
 import Hours from '../components/Hours.astro';
 import License from '../components/License.astro';
 import Faq from '../components/Faq.astro';
+import LinkButton from '../components/LinkButton.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { Phone, Check, X } from 'lucide-react';
+import { badgeVariants } from '@amit-kap/glaze/components/badge';
+import { buttonVariants } from '@amit-kap/glaze/components/button';
+import { cn } from '@amit-kap/glaze/lib/utils';
 import Arrow from './journey/Arrow.astro';
 import Orb from './journey/Orb.astro';
 
@@ -34,7 +39,8 @@ const d = t.doctor;
 const j = t.journey;
 const wa = whatsappHref();
 const book = bookLink(ctx);
-const bookAttrs = { href: book.href, target: book.external ? '_blank' : undefined, rel: book.external ? 'noopener' : undefined };
+const tag = cn(badgeVariants({ variant: 'secondary' }), 'h-auto px-4 py-1.5 text-caption font-strong whitespace-normal');
+const chip = cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'shrink max-w-full whitespace-normal text-start py-2 h-auto min-h-11 rounded-full px-5 gap-2.5 font-strong bg-transparent border-foreground/35 hover:border-foreground');
 const steps = t.visit;
 const phases = j.pathPhases ?? [];
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -65,16 +71,10 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
       </h1>
       <p class="jh-intro jh-in" style="--d:1">{d.intro}</p>
       <div class="jh-cta jh-in" style="--d:2">
-        <a class="btn jh-pill jh-pill-dark" {...bookAttrs}>
-          {j.bookFirst}<Arrow />{book.external && <span class="visually-hidden"> {t.ui.newWindow}</span>}
-        </a>
-        <a class="btn jh-pill jh-pill-line" href={`tel:${site.contact.phoneHref}`}>
-          <Icon name="phone" /><span class="visually-hidden">{t.ui.callFull}: </span><span dir="ltr">{site.contact.phone}</span>
-        </a>
+        <LinkButton tone="dark" href={book.href} external={book.external} newWindow={t.ui.newWindow}>{j.bookFirst}<Arrow /></LinkButton>
+        <LinkButton tone="line" href={`tel:${site.contact.phoneHref}`}><Phone aria-hidden="true" /><span class="sr-only">{t.ui.callFull}: </span><span dir="ltr">{site.contact.phone}</span></LinkButton>
         {wa && (
-          <a class="btn jh-pill jh-pill-wa" href={wa} target="_blank" rel="noopener">
-            <Icon name="whatsapp" />{t.ui.whatsapp}<span class="visually-hidden"> {t.ui.newWindow}</span>
-          </a>
+          <LinkButton tone="wa" href={wa} external newWindow={t.ui.newWindow}><WhatsAppIcon />{t.ui.whatsapp}</LinkButton>
         )}
       </div>
     </div>
@@ -87,7 +87,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
       <li>
         <span class="jh-fact-k">{t.ui.address}</span>
         <span class="jh-fact-v">{t.address.street}, {t.address.city}</span>
-        <a class="jh-fact-a" href={wazeHref()} target="_blank" rel="noopener">{t.ui.openWaze}<Arrow /><span class="visually-hidden"> {t.ui.newWindow}</span></a>
+        <a class="jh-fact-a" href={wazeHref()} target="_blank" rel="noopener">{t.ui.openWaze}<Arrow /><span class="sr-only"> {t.ui.newWindow}</span></a>
       </li>
       {hasHours && (
         <li>
@@ -119,7 +119,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
       <div class="jx-about-foot" data-rise style="--k:2">
         <p class="jx-about-more">{d.bio[2] ?? d.philosophy}</p>
         <div class="jx-about-act">
-          <a class="btn jh-pill jh-pill-dark" href={href(ctx, 'about')}>{t.ui.aboutMore}<Arrow /></a>
+          <LinkButton tone="dark" href={href(ctx, 'about')}>{t.ui.aboutMore}<Arrow /></LinkButton>
           <License ctx={ctx} />
         </div>
       </div>
@@ -147,7 +147,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
     </div>
     <ul class="jx-cards" role="list">
       {treatments.map((s, i) => (
-        <li class="jx-card" data-rise style={`--k:${i}`}>
+        <li class="jx-card rounded-container bg-card text-card-foreground ring-1 ring-foreground/10" data-rise style={`--k:${i}`}>
           <div class="jx-card-art" data-tone={i % 3} aria-hidden="true"><Orb variant={i} /></div>
           <h3>{s.title}</h3>
           {s.summary && <p class="jx-card-sum">{s.summary}</p>}
@@ -157,7 +157,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
             </ul>
           )}
           <a class="jx-link" href={href(ctx, 'services', ctx.lang, `#${s.id}`)}>
-            {t.ui.readMore}<span class="visually-hidden">: {s.title}</span><Arrow />
+            {t.ui.readMore}<span class="sr-only">: {s.title}</span><Arrow />
           </a>
         </li>
       ))}
@@ -167,7 +167,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
         <h3 class="jx-more-k">{j.alsoLabel}</h3>
         <ul class="jx-more-list" role="list">
           {moreTreatments.map((s) => (
-            <li><a class="jx-chip" href={href(ctx, 'services', ctx.lang, `#${s.id}`)}>{s.title}<Arrow /></a></li>
+            <li><a class={chip} href={href(ctx, 'services', ctx.lang, `#${s.id}`)}>{s.title}<Arrow /></a></li>
           ))}
         </ul>
       </div>
@@ -216,16 +216,10 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
           </div>
           {i === 0 ? (
             <div class="jv-media jv-ways">
-              <a class="btn jh-pill jh-pill-dark" {...bookAttrs}>
-                {t.ui.book}<Arrow />{book.external && <span class="visually-hidden"> {t.ui.newWindow}</span>}
-              </a>
-              <a class="btn jh-pill jh-pill-line" href={`tel:${site.contact.phoneHref}`}>
-                <Icon name="phone" /><span class="visually-hidden">{t.ui.callFull}: </span><span dir="ltr">{site.contact.phone}</span>
-              </a>
+              <LinkButton tone="dark" href={book.href} external={book.external} newWindow={t.ui.newWindow}>{t.ui.book}<Arrow /></LinkButton>
+              <LinkButton tone="line" href={`tel:${site.contact.phoneHref}`}><Phone aria-hidden="true" /><span class="sr-only">{t.ui.callFull}: </span><span dir="ltr">{site.contact.phone}</span></LinkButton>
               {wa && (
-                <a class="btn jh-pill jh-pill-line" href={wa} target="_blank" rel="noopener">
-                  <Icon name="whatsapp" />{t.ui.whatsapp}<span class="visually-hidden"> {t.ui.newWindow}</span>
-                </a>
+                <LinkButton tone="line" href={wa} external newWindow={t.ui.newWindow}><WhatsAppIcon />{t.ui.whatsapp}</LinkButton>
               )}
             </div>
           ) : (
@@ -240,9 +234,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
 
   <div class="wrap jv-end" data-rise>
     <p>{j.pathEnd}</p>
-    <a class="btn jh-pill jh-pill-dark" {...bookAttrs}>
-      {j.bookFirst}<Arrow />{book.external && <span class="visually-hidden"> {t.ui.newWindow}</span>}
-    </a>
+    <LinkButton tone="dark" href={book.href} external={book.external} newWindow={t.ui.newWindow}>{j.bookFirst}<Arrow /></LinkButton>
   </div>
 </section>
 
@@ -278,7 +270,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
       </div>
       {d.languages.length > 0 && <div class="jx-group jx-split" data-rise>
         <h3>{t.ui.languagesSpoken}</h3>
-        <ul class="jx-tags" role="list">{d.languages.map((l) => <li>{l}</li>)}</ul>
+        <ul class="jx-tags" role="list">{d.languages.map((l) => <li><span class={tag}>{l}</span></li>)}</ul>
       </div>}
     </div>
   </div>
@@ -317,8 +309,8 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
             <p class="jx-big">{t.address.street}, {t.address.city}</p>
             {t.address.notes && <p class="jx-muted">{t.address.notes}</p>}
             <div class="jx-pills">
-              <a class="btn jh-pill jh-pill-dark" href={wazeHref()} target="_blank" rel="noopener">{t.ui.openWaze}<Arrow /><span class="visually-hidden"> {t.ui.newWindow}</span></a>
-              <a class="btn jh-pill jh-pill-line" href={mapsHref()} target="_blank" rel="noopener">{t.ui.openMaps}<Arrow /><span class="visually-hidden"> {t.ui.newWindow}</span></a>
+              <LinkButton tone="dark" href={wazeHref()} external newWindow={t.ui.newWindow}>{t.ui.openWaze}<Arrow /></LinkButton>
+              <LinkButton tone="line" href={mapsHref()} external newWindow={t.ui.newWindow}>{t.ui.openMaps}<Arrow /></LinkButton>
             </div>
           </div>
         </div>
@@ -327,7 +319,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
           <div class="jx-entry-body">
             {hasHours && <OpenNow ctx={ctx} class="jx-open" />}
             {hasHours && <Hours ctx={ctx} />}
-            <a class="jx-phone" href={`tel:${site.contact.phoneHref}`}><Icon name="phone" /><span class="visually-hidden">{t.ui.callFull}: </span><span dir="ltr">{site.contact.phone}</span></a>
+            <a class="jx-phone" href={`tel:${site.contact.phoneHref}`}><Phone aria-hidden="true" /><span class="sr-only">{t.ui.callFull}: </span><span dir="ltr">{site.contact.phone}</span></a>
           </div>
         </div>
         <div class="jx-entry" data-rise>
@@ -335,9 +327,9 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
           <ul class="jx-access jx-entry-body" role="list">
             {physical.map(([key, ok]) => (
               <li data-ok={ok ? '' : undefined}>
-                <Icon name={ok ? 'check' : 'close'} />
+                {ok ? <Check aria-hidden="true" /> : <X aria-hidden="true" />}
                 <span>
-                  {t.statement.physicalLabels[key]}<span class="visually-hidden">: {ok ? t.statement.yes : t.statement.no}</span>
+                  {t.statement.physicalLabels[key]}<span class="sr-only">: {ok ? t.statement.yes : t.statement.no}</span>
                   {!ok && alternatives[key] && <span class="jx-alt">{alternatives[key]}</span>}
                 </span>
               </li>
@@ -356,16 +348,10 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
       <h2 id="cta-h" data-rise style="--k:1">{j.ctaTitle}</h2>
       <p class="jx-cta-text" data-rise style="--k:2">{j.ctaText}</p>
       <div class="jx-pills" data-rise style="--k:3">
-        <a class="btn jh-pill jh-pill-dark" {...bookAttrs}>
-          {j.bookFirst}<Arrow />{book.external && <span class="visually-hidden"> {t.ui.newWindow}</span>}
-        </a>
-        <a class="btn jh-pill jh-pill-line" href={`tel:${site.contact.phoneHref}`}>
-          <Icon name="phone" /><span class="visually-hidden">{t.ui.callFull}: </span><span dir="ltr">{site.contact.phone}</span>
-        </a>
+        <LinkButton tone="dark" href={book.href} external={book.external} newWindow={t.ui.newWindow}>{j.bookFirst}<Arrow /></LinkButton>
+        <LinkButton tone="line" href={`tel:${site.contact.phoneHref}`}><Phone aria-hidden="true" /><span class="sr-only">{t.ui.callFull}: </span><span dir="ltr">{site.contact.phone}</span></LinkButton>
         {wa && (
-          <a class="btn jh-pill jh-pill-line" href={wa} target="_blank" rel="noopener">
-            <Icon name="whatsapp" />{t.ui.whatsapp}<span class="visually-hidden"> {t.ui.newWindow}</span>
-          </a>
+          <LinkButton tone="line" href={wa} external newWindow={t.ui.newWindow}><WhatsAppIcon />{t.ui.whatsapp}</LinkButton>
         )}
       </div>
     </div>
@@ -440,7 +426,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
   /* ==========================================================================
      Type roles (sizes, leading and tracking come from themes.css tokens)
      ========================================================================== */
-  /* The label (.jh-label) and pill buttons (.jh-pill-*) live in themes.css: the inner pages use them too. */
+  /* The label (.jh-label) and pill buttons live in LinkButton.astro: the inner pages use them too. */
   .jh-sep { inline-size: 1.5rem; block-size: 1px; background: currentColor; opacity: 0.7; }
 
   .jx-h2 {
@@ -530,7 +516,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
   .jh-line > span { display: inline-block; }
   .jh-intro { max-inline-size: 33em; color: var(--fg); font-size: var(--j-lead); line-height: var(--j-lh-lead); }
   .jh-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs); margin-block-start: var(--space-xs); }
-  .jh-cta .jh-pill-line { background: oklch(100% 0 none / 0.78); }
+  .jh-cta > :global([data-tone='line']) { background: oklch(100% 0 none / 0.78); }
 
   .jh-facts {
     display: grid;
@@ -667,9 +653,6 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
     grid-template-rows: subgrid;
     row-gap: 0;
     padding: 0.5rem;
-    border: 1px solid var(--j-hair);
-    border-radius: var(--j-r-m);
-    background: var(--surface);
   }
   .jx-card > :not(.jx-card-art) { margin-inline: var(--pad); }
   .jx-card-art {
@@ -700,20 +683,6 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
   }
   .jx-more-k { font-family: var(--font-body); font-size: var(--j-body); font-weight: var(--j-w-strong); letter-spacing: 0; line-height: 1.4; color: var(--muted); }
   .jx-more-list { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
-  .jx-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6em;
-    min-block-size: 2.75rem;
-    padding-inline: 1.15em;
-    border: 1px solid color-mix(in oklch, var(--fg) 34%, transparent);
-    border-radius: 999px;
-    color: var(--fg);
-    font-weight: var(--j-w-strong);
-    text-decoration: none;
-    transition: background-color 240ms var(--j-ease), border-color 240ms var(--j-ease);
-  }
-  @media (hover: hover) and (pointer: fine) { .jx-chip:hover { background: var(--surface); border-color: var(--fg); } }
 
   /* ==========================================================================
      4 · First visit
@@ -812,7 +781,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
     padding: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
     background: var(--jr-yellow);
   }
-  .jv-ways .btn { inline-size: 100%; padding-inline: 0.9em; }
+  .jv-ways > :global(a) { inline-size: 100%; padding-inline: 0.9em; }
 
   .jv-end {
     display: flex;
@@ -865,19 +834,12 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
   .jx-rows-plain { gap: var(--space-xs); }
   .jx-rows-plain li { display: block; }
   .jx-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .jx-tags li { padding: 0.4rem 1rem; border-radius: 999px; background: var(--jr-sage); font-size: var(--j-small); font-weight: var(--j-w-strong); line-height: 1.5; }
 
   /* ==========================================================================
      6 · FAQ
      ========================================================================== */
   .jx-faq-panel { padding: var(--j-sec) clamp(1rem, 0.5rem + 3vw, 3rem); border-radius: var(--j-r-l); background: var(--jr-sage); }
   .jx-faq-inner { max-inline-size: 48rem; margin-inline: auto; }
-  .jx-faq :global(.faq) { display: grid; gap: var(--space-xs); }
-  .jx-faq :global(.faq details) { border: 1px solid oklch(100% 0 none / 0.85); border-radius: var(--j-r-m); background: oklch(100% 0 none / 0.62); transition: background-color 250ms var(--j-ease); }
-  .jx-faq :global(.faq details[open]) { background: var(--surface); }
-  .jx-faq :global(.faq summary) { overflow-wrap: anywhere; font-size: var(--j-lead); font-weight: var(--j-w-strong); line-height: 1.4; letter-spacing: var(--j-tr-h3); min-block-size: 4rem; padding: 0.9rem 1.5rem; padding-inline-end: 1rem; }
-  .jx-faq :global(.faq summary svg) { inline-size: 2.25rem; block-size: 2.25rem; padding: 0.55rem; border-radius: 50%; background: var(--fg); color: #fff; }
-  .jx-faq :global(.faq-a) { padding-inline: 1.5rem; padding-block-end: 1.5rem; color: var(--muted); max-inline-size: 38em; }
 
   /* ==========================================================================
      7 · Location and hours
@@ -976,7 +938,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
     .jv-body { gap: var(--space-l); }
     .jx-entry { grid-template-columns: minmax(0, 1fr); }
     .jx-rows li { grid-template-columns: minmax(0, 1fr); }
-    .jv-end .btn { inline-size: 100%; }
+    .jv-end > :global(a) { inline-size: 100%; }
   }
   @media (max-width: 34rem) {
     .jh-facts { grid-template-columns: minmax(0, 1fr); }
@@ -984,10 +946,10 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
     .jh-body { justify-items: start; text-align: start; }
     .jh-body .jh-label { justify-content: flex-start; }
     .jh-cta { inline-size: 100%; justify-content: flex-start; }
-    .jh-cta .btn { flex: 1 1 8.5rem; padding-inline: 0.75em; }
-    .jh-cta .jh-pill-dark { flex-basis: 100%; }
+    .jh-cta > :global(a) { flex: 1 1 8.5rem; padding-inline: 0.75em; }
+    .jh-cta > :global([data-tone='dark']) { flex-basis: 100%; }
     .jx-pills { display: grid; inline-size: 100%; }
-    .jx-pills .btn { inline-size: 100%; }
+    .jx-pills > :global(a) { inline-size: 100%; }
     .jx-portrait .jx-mask { aspect-ratio: 1; }
   }
 
@@ -1037,7 +999,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
   @keyframes jx-turn { from { rotate: -24deg; scale: 0.94; } to { rotate: 24deg; scale: 1.04; } }
 
   @media (forced-colors: active) {
-    .jh-facts, .jv-step, .jx-card, .jx-cta-card, .jx-chip { border: 1px solid CanvasText; }
+    .jh-facts, .jv-step, .jx-card, .jx-cta-card, .jx-more-list :global(a) { border: 1px solid CanvasText; }
     .jv-node-dot { forced-color-adjust: none; }
     .jx-ghost { display: none; }
   }

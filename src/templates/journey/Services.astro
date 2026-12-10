@@ -5,12 +5,15 @@
  * with the full list of what each treatment covers. Each card keeps its #id so home links land on it.
  */
 import { topicHref, type Ctx } from '../../i18n';
+import { badgeVariants } from '@amit-kap/glaze/components/badge';
+import { cn } from '@amit-kap/glaze/lib/utils';
 import Orb from './Orb.astro';
 import JourneyCta from './Cta.astro';
 
 interface Props { ctx: Ctx }
 const { ctx } = Astro.props;
 const { t } = ctx;
+const tag = cn(badgeVariants({ variant: 'secondary' }), 'h-auto px-4 py-1.5 text-caption font-strong whitespace-normal');
 let n = 0;
 /** Area id → the page that covers it best (only where one clearly fits). */
 const related: Record<string, { kind: 'surgery' | 'guides'; slug: string }> = {
@@ -42,7 +45,7 @@ const groups = t.serviceGroups.map((g) => ({
       <h2 id={`js-${g.id}-h`} class="js-h2">{g.title}</h2>
       <ul class="js-cards" role="list" data-cols={colsFor(g.items.length)}>
         {g.items.map((s) => (
-          <li class="js-card" id={s.id}>
+          <li class="js-card rounded-container bg-card text-card-foreground ring-1 ring-foreground/10 target:ring-2 target:ring-foreground" id={s.id}>
             <div class="js-art" data-tone={s.i % 3} aria-hidden="true"><Orb variant={s.i} /></div>
             <h3>{related[s.id] ? <a href={topicHref(ctx, related[s.id].kind, related[s.id].slug)}>{s.title}</a> : s.title}</h3>
             {s.summary && <p class="js-sum">{s.summary}</p>}
@@ -63,7 +66,7 @@ const groups = t.serviceGroups.map((g) => ({
     <h2 id="js-ins-h" class="js-h2">{t.ui.insuranceTitle}</h2>
     <div class="js-ins">
       <p>{t.insurance.text}</p>
-      <ul class="js-tags" role="list">{t.insurance.items.map((x) => <li>{x}</li>)}</ul>
+      <ul class="js-tags" role="list">{t.insurance.items.map((x) => <li><span class={tag}>{x}</span></li>)}</ul>
     </div>
   </div>
 </section>}
@@ -109,9 +112,6 @@ const groups = t.serviceGroups.map((g) => ({
     grid-template-rows: subgrid;
     row-gap: 0;
     padding: 0.5rem 0.5rem var(--pad);
-    border: 1px solid var(--j-hair);
-    border-radius: var(--j-r-m);
-    background: var(--surface);
     scroll-margin-block-start: calc(1rem);
   }
   .js-card > :not(.js-art) { margin-inline: var(--pad); }
@@ -127,14 +127,12 @@ const groups = t.serviceGroups.map((g) => ({
   .js-list li { display: flex; align-items: baseline; gap: 0.75rem; padding-block: 0.7rem; border-block-end: 1px solid var(--j-hair); }
   .js-list li:last-child { border-block-end: 0; padding-block-end: 0; }
   .js-list li::before { content: ''; flex: none; inline-size: 0.35rem; block-size: 0.35rem; border-radius: 50%; background: var(--fg); translate: 0 -0.2em; }
-  .js-card:target { border-color: var(--fg); }
 
   .js-split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-l) var(--j-gap); align-items: start; }
   .js-split .js-h2 { margin-block-end: 0; font-size: var(--j-h3); font-weight: var(--j-w-strong); }
   .js-ins { display: grid; gap: var(--space-l); max-inline-size: 40em; }
   .js-ins p { color: var(--muted); font-size: var(--j-lead); line-height: var(--j-lh-lead); }
   .js-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .js-tags li { padding: 0.4rem 1rem; border-radius: 999px; background: var(--jr-sage); font-size: var(--j-small); font-weight: var(--j-w-strong); line-height: 1.5; }
 
   .js-topic-head { display: grid; gap: var(--space-s); }
   .js-topic-head p { color: var(--muted); }

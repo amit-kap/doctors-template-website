@@ -6,11 +6,17 @@
  * Settings persist in localStorage and are applied before paint by the inline script in Base.astro.
  */
 import { href, type Ctx } from '../i18n';
+import { buttonVariants } from '@amit-kap/glaze/components/button';
 import Icon from './Icon.astro';
+import '../styles/a11y-glaze.css';
 interface Props { ctx: Ctx }
 const { ctx } = Astro.props;
 const { a11y } = ctx.t;
 const glyph = ctx.lang === 'he' ? 'א' : 'A';
+// Glaze classes only (build time, no React): the buttons stay native <button> elements for the script below.
+const btn = (variant: 'outline' | 'default' | 'ghost', size: 'default' | 'icon', extra = '') => buttonVariants({ variant, size, className: extra });
+const toggleCls = btn('outline', 'default', 'h-auto! min-h-22 flex-col gap-1.5 px-3 py-3 text-center text-body leading-tight whitespace-normal aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary/80 [&_svg:not([class*=\'size-\'])]:size-6');
+const sizeCls = btn('outline', 'icon', 'w-auto! min-w-11 min-h-11 px-3 text-title font-semibold');
 const toggles = [
   { key: 'contrast', icon: 'contrast', label: a11y.contrast },
   { key: 'mono', icon: 'mono', label: a11y.monochrome },
@@ -22,39 +28,44 @@ const toggles = [
 ];
 ---
 
-<dialog data-ui class="a11y-dialog" id="a11y-dialog" aria-labelledby="a11y-title">
-  <div class="a11y-head">
-    <h2 id="a11y-title">{a11y.title}</h2>
-    <button class="a11y-close" type="button" data-a11y-close>
+<dialog
+  data-ui
+  class="a11y-dialog m-0 mb-4 ms-4 mt-auto w-[min(100vw-2rem,24rem)] max-h-[min(100dvh-2rem,44rem)] overflow-auto rounded-container border border-border bg-popover p-0 text-popover-foreground shadow-[var(--elevation-modal)] backdrop:bg-black/35"
+  id="a11y-dialog"
+  aria-labelledby="a11y-title"
+>
+  <div class="flex items-center justify-between gap-3 bg-primary px-5 py-3 text-primary-foreground">
+    <h2 id="a11y-title" class="text-heading font-semibold">{a11y.title}</h2>
+    <button class={btn('ghost', 'icon', 'size-11 rounded-pill border-current hover:bg-primary-foreground/15 hover:text-primary-foreground')} type="button" data-a11y-close>
       <Icon name="close" />
       <span class="visually-hidden">{a11y.close}</span>
     </button>
   </div>
-  <div class="a11y-body">
-    <div class="a11y-size" role="group" aria-labelledby="a11y-size-label">
-      <span id="a11y-size-label">{a11y.textSize}</span>
-      <div class="a11y-size-btns">
-        <button type="button" data-a11y-scale="-1" aria-label={a11y.smaller}>{glyph}−</button>
-        <output id="a11y-scale-out" aria-live="polite">100%</output>
-        <button type="button" data-a11y-scale="1" aria-label={a11y.larger}>{glyph}+</button>
+  <div class="grid gap-4 p-5">
+    <div class="flex items-center justify-between gap-3 rounded-item border border-border p-3" role="group" aria-labelledby="a11y-size-label">
+      <span id="a11y-size-label" class="text-body font-medium">{a11y.textSize}</span>
+      <div class="flex items-center gap-2">
+        <button class={sizeCls} type="button" data-a11y-scale="-1"><span aria-hidden="true">{glyph}−</span><span class="visually-hidden">{a11y.smaller}</span></button>
+        <output id="a11y-scale-out" class="min-w-[3.5ch] text-center text-body font-semibold tabular-nums" aria-live="polite">100%</output>
+        <button class={sizeCls} type="button" data-a11y-scale="1"><span aria-hidden="true">{glyph}+</span><span class="visually-hidden">{a11y.larger}</span></button>
       </div>
     </div>
-    <div class="a11y-grid">
+    <div class="grid grid-cols-2 gap-2">
       {toggles.map((x) => (
-        <button class="a11y-toggle" type="button" aria-pressed="false" data-a11y-toggle={x.key}>
+        <button class={toggleCls} type="button" aria-pressed="false" data-a11y-toggle={x.key}>
           <Icon name={x.icon} />
           <span>{x.label}</span>
         </button>
       ))}
-      <button class="a11y-toggle" type="button" data-a11y-reset>
+      <button class={toggleCls} type="button" data-a11y-reset>
         <Icon name="reset" />
         <span>{a11y.reset}</span>
       </button>
     </div>
-    <p class="a11y-note">{a11y.note}</p>
+    <p class="text-caption text-muted-foreground">{a11y.note}</p>
     <p class="visually-hidden" id="a11y-live" aria-live="polite" data-msg={a11y.resetDone}></p>
-    <div class="a11y-foot">
-      <a href={href(ctx, 'accessibility')}>{a11y.statement}</a>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <a class={btn('ghost', 'default', 'text-body underline underline-offset-4')} href={href(ctx, 'accessibility')}>{a11y.statement}</a>
     </div>
   </div>
 </dialog>

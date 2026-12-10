@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Journey on Glaze: maps the Journey look (themes.css) onto Glaze's tokens, so
+   Glaze components rendered on this site look like Journey. Light mode only.
+   Imported by glaze.css after Glaze's base.css. Journey's own variables stay as they are.
+   Glaze tier-1 inputs are set on :root; Glaze derives its other tokens from them.
+   Unlayered, so it beats Glaze's Tailwind layers whatever the class order.
+   ========================================================================== */
+
+:root[data-template='journey'] {
+  /* colour: Glaze name <- Journey variable. --primary is shared and already Journey's. */
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --card: var(--surface);
+  --primary-foreground: var(--on-primary); /* white on #1b1b1f 16.5:1; high contrast mode swaps --on-primary */
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--fg);
+  --muted-foreground: var(--j-muted); /* 9.6:1 on white, 6.5:1 on sage */
+  --destructive: var(--error);
+  --border: var(--line); /* decorative edges: cards, separators */
+  --input: color-mix(in oklch, var(--fg) 45%, transparent); /* field edges: 3:1, as .field input (1.4.11) */
+  --ring: var(--focus);
+  --brand: var(--primary);
+  --brand-ink: var(--on-primary);
+  --input-fill: var(--surface);
+
+  /* type: the site's Hebrew fonts, not Geist. Sizes follow the site's body scale. */
+  --typeface-sans: var(--font-body);
+  --typeface-heading: var(--font-display);
+  --type-caption: 0.9375rem;
+  --type-caption-leading: 1.4;
+  --type-body: 1rem;
+  --type-body-leading: 1.5;
+  --type-title: 1.125rem;
+  --type-title-leading: 1.4;
+  --type-heading: 1.375rem;
+  --type-heading-leading: 1.3;
+
+  /* shape: fields 12px (--radius-s), cards 20px (--radius), buttons pill (below) */
+  --shape-item: var(--radius-s);
+  --shape-control: var(--radius-s);
+  --shape-floating: var(--radius);
+  --shape-container: var(--radius);
+  --badge-radius: 999px;
+
+  /* space: 4px grid as Glaze. Controls 48px (Journey pill min 3rem); sm 44px keeps the 2.5.8 target. */
+  --control-height: 3rem;
+
+  /* elevation and motion */
+  --elevation-floating: var(--shadow);
+  --elevation-modal: var(--shadow);
+  --motion-ease-standard: var(--j-ease);
+}
+
+/* --muted and --accent mean different things: Journey uses them as text colours, Glaze as surfaces
+   (hover fill, card footer). Inside a Glaze component Glaze's meaning applies; plain elements
+   inside it keep the site's. */
+[data-slot] {
+  --muted: var(--jr-sage);
+  --accent: var(--jr-sage-2);
+}
+[data-slot] :not([data-slot]) {
+  --muted: var(--j-muted);
+  --accent: var(--j-accent);
+}
+
+/* base.css resets `input, textarea, select, button { font: inherit; color: inherit }` and sets a 16px
+   field size, unlayered, which beats Glaze's Tailwind utilities (text-primary-foreground, font-medium...).
+   revert-layer hands those properties back to Glaze's layers. Remove with the reset in T32. */
+button[data-slot],
+input[data-slot],
+textarea[data-slot],
+select[data-slot] {
+  color: revert-layer;
+  font: revert-layer;
+}
+
+/* Buttons: pill. Also on focus: base.css gives :focus-visible a 2px radius. */
+[data-slot='button'],
+[data-slot='button']:focus-visible {
+  border-radius: var(--btn-radius);
+}
+[data-slot='input']:focus-visible,
+[data-slot='textarea']:focus-visible,
+[data-slot='native-select']:focus-visible,
+[data-slot='native-select'] select:focus-visible {
+  border-radius: var(--shape-control);
+}
+[data-slot='checkbox']:focus-visible { border-radius: var(--checkbox-radius); }
+
+/* Cards: Journey's hairline border and 1.5rem padding, no shadow. */
+[data-slot='card'] {
+  --card-spacing: var(--space-l);
+  --tw-ring-color: var(--line);
+}
+[data-slot='card'][data-size='sm'] { --card-spacing: var(--space-m); }

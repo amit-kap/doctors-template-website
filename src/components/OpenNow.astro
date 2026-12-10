@@ -6,13 +6,15 @@
  */
 import { site } from '../site.config';
 import type { Ctx } from '../i18n';
+import { badgeVariants } from '@amit-kap/glaze/components/badge';
+import { cn } from '@amit-kap/glaze/lib/utils';
 interface Props { ctx: Ctx; class?: string }
 const { ctx, class: cls } = Astro.props;
 const { t } = ctx;
 const strings = { openNow: t.ui.openNow, closedNow: t.ui.closedNow, until: t.ui.until, opens: t.ui.opens, today: t.ui.today, tomorrow: t.ui.tomorrow, days: t.ui.days };
 ---
-<p class:list={['open-now', cls]} data-open-now data-hours={JSON.stringify(site.hours)} data-strings={JSON.stringify(strings)}>
-  <span class="open-dot" aria-hidden="true"></span>
+<p class:list={['open-now', cn(badgeVariants({ variant: 'outline' }), 'h-auto gap-2 px-3 py-1 text-body whitespace-normal'), cls]} data-open-now data-hours={JSON.stringify(site.hours)} data-strings={JSON.stringify(strings)}>
+  <span class="size-2.5 shrink-0 rounded-full bg-muted-foreground in-data-[state=open]:bg-success" aria-hidden="true"></span>
   <span data-open-text>{t.ui.hours}</span>
 </p>
 <script>
@@ -45,9 +47,3 @@ const strings = { openNow: t.ui.openNow, closedNow: t.ui.closedNow, until: t.ui.
     }
   });
 </script>
-<style>
-  .open-now { display: inline-flex; align-items: center; gap: 0.55em; font-weight: 600; }
-  .open-dot { inline-size: 0.6em; block-size: 0.6em; border-radius: 50%; background: currentColor; flex: none; }
-  .open-now[data-state='open'] .open-dot { background: oklch(55% 0.15 150); }
-  .open-now[data-state='closed'] .open-dot { background: oklch(60% 0.02 250); }
-</style>

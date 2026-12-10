@@ -5,15 +5,15 @@ const { ctx, compact } = Astro.props;
 const { t } = ctx;
 const rows = weekHours().filter((r) => !compact || r.open);
 ---
-<table class="hours">
-  <caption class="visually-hidden">{t.ui.hours}</caption>
+<table class="hours w-full border-collapse text-body tabular-nums">
+  <caption class="sr-only">{t.ui.hours}</caption>
   <tbody>
     {rows.map((r) => (
-      <tr data-day={r.day}>
-        <th scope="row">{t.ui.days[r.day]}</th>
+      <tr data-day={r.day} class="border-b border-border last:border-b-0 data-today:font-strong">
+        <th scope="row" class="py-2 text-start font-normal">{t.ui.days[r.day]}</th>
         {r.open
-          ? <td><span dir="ltr">{r.open}–{r.close}</span></td>
-          : <td class="is-closed">{t.ui.closed}</td>}
+          ? <td class="py-2 text-end"><span dir="ltr">{r.open}–{r.close}</span></td>
+          : <td class="is-closed py-2 text-end text-muted-foreground">{t.ui.closed}</td>}
       </tr>
     ))}
   </tbody>

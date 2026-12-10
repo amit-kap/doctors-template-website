@@ -8,6 +8,7 @@ import type { Topic } from '../../content/types';
 import Img from '../../components/Img.astro';
 import Blocks from '../../components/Blocks.astro';
 import Faq from '../../components/Faq.astro';
+import LinkButton from '../../components/LinkButton.astro';
 import Arrow from './Arrow.astro';
 import JourneyCta from './Cta.astro';
 
@@ -58,9 +59,7 @@ const closing = t.guidesClosing;
         <div class="tp-close">
           <h2 id="tp-close" class="tp-h2">{closing.title}</h2>
           <p>{closing.text}</p>
-          <a class="btn jh-pill jh-pill-dark" href={book.href} target={book.external ? '_blank' : undefined} rel={book.external ? 'noopener' : undefined}>
-            {closing.cta}<Arrow />{book.external && <span class="visually-hidden"> {t.ui.newWindow}</span>}
-          </a>
+          <LinkButton tone="dark" href={book.href} external={book.external} newWindow={t.ui.newWindow}>{closing.cta}<Arrow /></LinkButton>
         </div>
       </div>
     </section>
@@ -84,8 +83,6 @@ const closing = t.guidesClosing;
   .tp-sec .wrap { padding-block-start: var(--space-xl); border-block-start: 1px solid var(--j-hair); }
   .tp-h2 { font-size: var(--j-statement); font-weight: var(--j-w-display); line-height: var(--j-lh-h3); letter-spacing: var(--j-tr-h3); text-wrap: balance; }
   .tp-faq { inline-size: 100%; padding: 0.5rem; border-radius: var(--j-r-l); background: var(--jr-sage); }
-  .tp-faq :global(.faq) { gap: 0.5rem; }
-  .tp-faq :global(.faq details) { border-color: transparent; border-radius: var(--j-r-m); }
 
   .tp-close { display: grid; gap: var(--space-l); justify-items: start; padding: clamp(1.5rem, 1rem + 2vw, 3rem); border-radius: var(--j-r-l); background: var(--jr-sage); }
   .tp-close p { max-inline-size: 38em; color: var(--fg); }

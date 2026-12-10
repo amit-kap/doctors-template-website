@@ -1,22 +1,39 @@
 ---
+/**
+ * FAQ: native <details>/<summary> (works without JavaScript, found by find-in-page),
+ * styled with Glaze's Accordion classes and tokens. The chevron is Glaze's own icon
+ * (lucide-react), rendered to static SVG at build time; React is not sent to the browser.
+ */
+import { ChevronDownIcon } from 'lucide-react';
 import type { Ctx } from '../i18n';
 import type { Block } from '../content/types';
-import Icon from './Icon.astro';
 import Blocks from './Blocks.astro';
 interface Props { ctx: Ctx; headingLevel?: 2 | 3; items?: { q: string; a: string | Block[] }[] }
 const { ctx, items = ctx.t.faq } = Astro.props;
 ---
-<div class="faq">
+<div class="flex w-full flex-col" data-slot="accordion">
   {items.map((f) => (
-    <details>
-      <summary>{f.q}<Icon name="plus" /></summary>
-      {typeof f.a === 'string'
-        ? <p class="faq-a">{f.a}</p>
-        : <div class="faq-a"><Blocks blocks={f.a} lang={ctx.lang} /></div>}
+    <details class="group/accordion-item not-last:border-b" data-slot="accordion-item">
+      <summary
+        class="group/accordion-trigger relative flex min-block-11 cursor-pointer list-none items-start justify-between gap-4 rounded-control border border-transparent py-3 text-start text-body font-medium transition outline-none focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden"
+        data-slot="accordion-trigger"
+      >
+        <span>{f.q}</span>
+        <ChevronDownIcon
+          aria-hidden="true"
+          className="pointer-events-none size-4 shrink-0 translate-y-1 text-muted-foreground motion-safe:transition-transform motion-safe:duration-200 group-open/accordion-item:rotate-180"
+          data-slot="accordion-trigger-icon"
+        />
+      </summary>
+      <div class="faq-body pb-3 text-body text-muted-foreground max-inline-[46em] [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground" data-slot="accordion-content">
+        {typeof f.a === 'string'
+          ? <p>{f.a}</p>
+          : <Blocks blocks={f.a} lang={ctx.lang} />}
+      </div>
     </details>
   ))}
 </div>
 
 <style>
-  .faq-a :global(> * + *) { margin-block-start: var(--space-s); }
+  .faq-body :global(> * + *) { margin-block-start: var(--space-s); }
 </style>

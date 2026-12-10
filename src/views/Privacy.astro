@@ -1,6 +1,7 @@
 ---
 import { site } from '../site.config';
 import { formatDate, type Ctx } from '../i18n';
+import { Separator } from '@amit-kap/glaze/components/separator';
 import PageHead from '../components/PageHead.astro';
 interface Props { ctx: Ctx }
 const { ctx } = Astro.props;
@@ -15,5 +16,6 @@ const p = ctx.t.privacy;
     </>
   ))}
   <p>{ctx.t.ui.email}: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
+  <Separator className="my-6" />
   <p class="muted">{p.updated}: <time datetime={site.accessibility.statementUpdated}>{formatDate(site.accessibility.statementUpdated, ctx.lang)}</time></p>
 </div>

@@ -17,12 +17,14 @@
   --jr-lilac: oklch(93% 0.022 310);
   --jr-yellow: oklch(95.5% 0.05 100);
   --fg: #1b1b1f;
-  --muted: #45454d;
+  --j-muted: #45454d; /* text grey. --muted keeps it for the site; journey-glaze.css gives Glaze its own --muted (a surface) inside Glaze components */
+  --muted: var(--j-muted);
   --line: oklch(88% 0.008 100);
   --primary: #1b1b1f;
   --primary-hover: #34343b;
   --primary-tint: oklch(94% 0.018 175);
-  --accent: #1b1b1f;
+  --j-accent: #1b1b1f;
+  --accent: var(--j-accent);
   --radius: 20px;
   --radius-s: 12px;
   --btn-radius: 999px;

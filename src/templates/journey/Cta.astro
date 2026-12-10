@@ -2,7 +2,9 @@
 /** D · JOURNEY — light closing panel for the Journey inner pages: one line, one sentence, three ways to book. */
 import { site } from '../../site.config';
 import { whatsappHref, bookLink, type Ctx } from '../../i18n';
-import Icon from '../../components/Icon.astro';
+import LinkButton from '../../components/LinkButton.astro';
+import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
+import { Phone } from 'lucide-react';
 import Arrow from './Arrow.astro';
 
 interface Props { ctx: Ctx }
@@ -14,22 +16,16 @@ const book = bookLink(ctx);
 ---
 <section class="jc" aria-labelledby="jc-h">
   <div class="wrap">
-    <div class="jc-card">
+    <div class="jc-card ring-1 ring-foreground/10">
       <div class="jc-text">
         <h2 id="jc-h">{j.ctaTitle}</h2>
         <p>{j.ctaText}</p>
       </div>
       <div class="jc-pills">
-        <a class="btn jh-pill jh-pill-dark" href={book.href} target={book.external ? '_blank' : undefined} rel={book.external ? 'noopener' : undefined}>
-          {j.bookFirst}<Arrow />{book.external && <span class="visually-hidden"> {t.ui.newWindow}</span>}
-        </a>
-        <a class="btn jh-pill jh-pill-line" href={`tel:${site.contact.phoneHref}`}>
-          <Icon name="phone" /><span class="visually-hidden">{t.ui.callFull}: </span><span dir="ltr">{site.contact.phone}</span>
-        </a>
+        <LinkButton tone="dark" href={book.href} external={book.external} newWindow={t.ui.newWindow}>{j.bookFirst}<Arrow /></LinkButton>
+        <LinkButton tone="line" href={`tel:${site.contact.phoneHref}`}><Phone aria-hidden="true" /><span class="sr-only">{t.ui.callFull}: </span><span dir="ltr">{site.contact.phone}</span></LinkButton>
         {wa && (
-          <a class="btn jh-pill jh-pill-wa" href={wa} target="_blank" rel="noopener">
-            <Icon name="whatsapp" />{t.ui.whatsapp}<span class="visually-hidden"> {t.ui.newWindow}</span>
-          </a>
+          <LinkButton tone="wa" href={wa} external newWindow={t.ui.newWindow}><WhatsAppIcon />{t.ui.whatsapp}</LinkButton>
         )}
       </div>
     </div>
@@ -45,7 +41,7 @@ const book = bookLink(ctx);
   .jc-pills { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
   @media (max-width: 34rem) {
     .jc-pills { display: grid; inline-size: 100%; }
-    .jc-pills .btn { inline-size: 100%; }
+    .jc-pills > :global(a) { inline-size: 100%; }
   }
   @media (forced-colors: active) { .jc-card { border: 1px solid CanvasText; } }
 </style>
