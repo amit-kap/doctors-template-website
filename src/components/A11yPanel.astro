@@ -7,8 +7,7 @@
  */
 import { href, type Ctx } from '../i18n';
 import { buttonVariants } from '@amit-kap/glaze/components/button';
-import Icon from './Icon.astro';
-import '../styles/a11y-glaze.css';
+import { Blend, CirclePause, Contrast, Focus, Link, MoveHorizontal, RotateCcw, Type, X } from 'lucide-react';
 interface Props { ctx: Ctx }
 const { ctx } = Astro.props;
 const { a11y } = ctx.t;
@@ -18,13 +17,13 @@ const btn = (variant: 'outline' | 'default' | 'ghost', size: 'default' | 'icon',
 const toggleCls = btn('outline', 'default', 'h-auto! min-h-22 flex-col gap-1.5 px-3 py-3 text-center text-body leading-tight whitespace-normal aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary/80 [&_svg:not([class*=\'size-\'])]:size-6');
 const sizeCls = btn('outline', 'icon', 'w-auto! min-w-11 min-h-11 px-3 text-title font-semibold');
 const toggles = [
-  { key: 'contrast', icon: 'contrast', label: a11y.contrast },
-  { key: 'mono', icon: 'mono', label: a11y.monochrome },
-  { key: 'links', icon: 'link', label: a11y.links },
-  { key: 'readable', icon: 'type', label: a11y.readable },
-  { key: 'spacing', icon: 'spacing', label: a11y.spacing },
-  { key: 'motion', icon: 'pause', label: a11y.motion },
-  { key: 'focus', icon: 'focus', label: a11y.focus },
+  { key: 'contrast', icon: Contrast, label: a11y.contrast },
+  { key: 'mono', icon: Blend, label: a11y.monochrome },
+  { key: 'links', icon: Link, label: a11y.links },
+  { key: 'readable', icon: Type, label: a11y.readable },
+  { key: 'spacing', icon: MoveHorizontal, label: a11y.spacing },
+  { key: 'motion', icon: CirclePause, label: a11y.motion },
+  { key: 'focus', icon: Focus, label: a11y.focus },
 ];
 ---
 
@@ -37,7 +36,7 @@ const toggles = [
   <div class="flex items-center justify-between gap-3 bg-primary px-5 py-3 text-primary-foreground">
     <h2 id="a11y-title" class="text-heading font-semibold">{a11y.title}</h2>
     <button class={btn('ghost', 'icon', 'size-11 rounded-pill border-current hover:bg-primary-foreground/15 hover:text-primary-foreground')} type="button" data-a11y-close>
-      <Icon name="close" />
+      <X aria-hidden="true" />
       <span class="visually-hidden">{a11y.close}</span>
     </button>
   </div>
@@ -53,19 +52,19 @@ const toggles = [
     <div class="grid grid-cols-2 gap-2">
       {toggles.map((x) => (
         <button class={toggleCls} type="button" aria-pressed="false" data-a11y-toggle={x.key}>
-          <Icon name={x.icon} />
+          <x.icon aria-hidden="true" />
           <span>{x.label}</span>
         </button>
       ))}
       <button class={toggleCls} type="button" data-a11y-reset>
-        <Icon name="reset" />
+        <RotateCcw aria-hidden="true" />
         <span>{a11y.reset}</span>
       </button>
     </div>
     <p class="text-caption text-muted-foreground">{a11y.note}</p>
     <p class="visually-hidden" id="a11y-live" aria-live="polite" data-msg={a11y.resetDone}></p>
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <a class={btn('ghost', 'default', 'text-body underline underline-offset-4')} href={href(ctx, 'accessibility')}>{a11y.statement}</a>
+      <a class={btn('ghost', 'default', 'text-body text-popover-foreground underline underline-offset-4')} href={href(ctx, 'accessibility')}>{a11y.statement}</a>
     </div>
   </div>
 </dialog>

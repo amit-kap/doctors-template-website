@@ -20,7 +20,8 @@ A developer or agent can launch a compliant two-language clinic site in under a 
 - Pages: home, about, services, appointment, accessibility statement, privacy policy, 404, plus one page per surgery (`/surgery/<slug>/`) and per parent guide (`/guides/<slug>/`) from the clinic's own texts.
 - Hebrew only (RTL), decided 2026-12-10. The i18n code still allows a second language later.
 - Optional parts that hide when empty: opening hours, reimbursement and insurance, license numbers, address notes, the hero label, photo credit.
-- Native accessibility panel and statement generated from config.
+- Built from Glaze components and themed through Glaze tokens (M2, 2026-12-10). React runs only at build time, so pages are plain HTML with a few small scripts and no React in the browser.
+- Native accessibility panel and statement generated from config; every panel setting also reaches Glaze components.
 - Pre-launch checker for demo leftovers and forbidden ad wording.
 
 ## Excluded
@@ -36,8 +37,8 @@ A developer or agent can launch a compliant two-language clinic site in under a 
 
 ## Acceptance criteria
 1. Every page has correct `lang` and `dir`.
-2. axe-core reports 0 WCAG 2.0–2.2 A/AA violations on all pages. **Met** (18 pages at 1280px and 375px, 2026-12-10).
-3. Text resized to 200% and width 320px show no horizontal scroll. **Met.**
+2. axe-core reports 0 WCAG 2.0–2.2 A/AA violations on all pages. **Met** (18 pages at 1280px and 375px, normal, high contrast and all panel settings on, 2026-12-10).
+3. Text resized to 200% and width 320px show no horizontal scroll. **Met** (all 18 pages, with every panel setting on, 2026-12-10).
 4. The accessibility statement includes level, adjustments, tested assistive tech, gaps, physical access, contact and update date.
 5. The form shows text errors tied to each field and a summary, and collects no health data.
 6. `npm run check:launch` fails while demo values remain.

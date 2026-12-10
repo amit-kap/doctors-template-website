@@ -11,7 +11,7 @@ const { ctx } = Astro.props;
 const { t } = ctx;
 const items: PageId[] = ['home', 'about', 'services', 'appointment'];
 const book = bookLink(ctx);
-const navLink = cn(buttonVariants({ variant: 'ghost', size: 'lg' }), 'aria-[current]:text-primary');
+const navLink = cn(buttonVariants({ variant: 'ghost', size: 'lg' }), 'block whitespace-nowrap rounded-full px-3 py-2 font-normal text-foreground hover:bg-secondary');
 ---
 <header class="site-header">
   <div class="wrap header-row">
@@ -45,7 +45,7 @@ const navLink = cn(buttonVariants({ variant: 'ghost', size: 'lg' }), 'aria-[curr
       <LinkButton class="btn-book" size="pill" href={book.href} external={book.external} newWindow={t.ui.newWindow}>
         <CalendarDays aria-hidden="true" /><span>{t.ui.book}</span>
       </LinkButton>
-      <button class={cn(buttonVariants({ variant: 'outline', size: 'icon-lg' }), 'menu-toggle')} type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+      <button class={cn(buttonVariants({ variant: 'outline', size: 'icon-lg' }), 'menu-toggle size-11 bg-card hover:bg-card')} type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
         <Menu className="i-open" aria-hidden="true" />
         <X className="i-close" aria-hidden="true" />
         <span class="sr-only">{t.ui.menu}</span>

@@ -3,7 +3,7 @@
    Glaze components rendered on this site look like Journey. Light mode only.
    Imported by glaze.css after Glaze's base.css. Journey's own variables stay as they are.
    Glaze tier-1 inputs are set on :root; Glaze derives its other tokens from them.
-   Unlayered, so it beats Glaze's Tailwind layers whatever the class order.
+   Unlayered, so it beats the Glaze theme's tokens whatever the import order.
    ========================================================================== */
 
 :root[data-template='journey'] {
@@ -13,6 +13,8 @@
   --card: var(--surface);
   --primary-foreground: var(--on-primary); /* white on #1b1b1f 16.5:1; high contrast mode swaps --on-primary */
   --secondary: var(--surface-2);
+  --muted: var(--jr-sage); /* a surface in Glaze (hover fill, card footer); the site's grey text is --j-muted */
+  --accent: var(--jr-sage-2);
   --secondary-foreground: var(--fg);
   --muted-foreground: var(--j-muted); /* 9.6:1 on white, 6.5:1 on sage */
   --destructive: var(--error);
@@ -51,41 +53,8 @@
   --motion-ease-standard: var(--j-ease);
 }
 
-/* --muted and --accent mean different things: Journey uses them as text colours, Glaze as surfaces
-   (hover fill, card footer). Inside a Glaze component Glaze's meaning applies; plain elements
-   inside it keep the site's. */
-[data-slot] {
-  --muted: var(--jr-sage);
-  --accent: var(--jr-sage-2);
-}
-[data-slot] :not([data-slot]) {
-  --muted: var(--j-muted);
-  --accent: var(--j-accent);
-}
-
-/* base.css resets `input, textarea, select, button { font: inherit; color: inherit }` and sets a 16px
-   field size, unlayered, which beats Glaze's Tailwind utilities (text-primary-foreground, font-medium...).
-   revert-layer hands those properties back to Glaze's layers. Remove with the reset in T32. */
-button[data-slot],
-input[data-slot],
-textarea[data-slot],
-select[data-slot] {
-  color: revert-layer;
-  font: revert-layer;
-}
-
-/* Buttons: pill. Also on focus: base.css gives :focus-visible a 2px radius. */
-[data-slot='button'],
-[data-slot='button']:focus-visible {
-  border-radius: var(--btn-radius);
-}
-[data-slot='input']:focus-visible,
-[data-slot='textarea']:focus-visible,
-[data-slot='native-select']:focus-visible,
-[data-slot='native-select'] select:focus-visible {
-  border-radius: var(--shape-control);
-}
-[data-slot='checkbox']:focus-visible { border-radius: var(--checkbox-radius); }
+/* Buttons: pill. */
+[data-slot='button'] { border-radius: var(--btn-radius); }
 
 /* Cards: Journey's hairline border and 1.5rem padding, no shadow. */
 [data-slot='card'] {

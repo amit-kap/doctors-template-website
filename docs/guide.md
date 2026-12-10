@@ -74,8 +74,11 @@ src/content/he.ts, en.ts all text, one file per language
 src/templates/          Journey home, about, services, appointment
 src/views/              accessibility statement, privacy policy
 src/components/         header, footer, accessibility panel, form, …
-src/styles/base.css     reset, tokens, accessibility modes
+src/styles/glaze.css    Glaze (Tailwind) import, then journey-glaze.css
+src/styles/journey-glaze.css  the Journey look mapped onto Glaze tokens
+src/styles/base.css     defaults (in @layer base), tokens, page layout, header, footer
 src/styles/themes.css   the Journey palette and type
+src/styles/a11y.css     accessibility modes (data-a11y-* on <html>)
 src/pages/[...path].astro  one router: page × language
 scripts/prelaunch-check.mjs
 ```

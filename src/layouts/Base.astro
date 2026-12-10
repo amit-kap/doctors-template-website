@@ -2,6 +2,7 @@
 import '../styles/glaze.css';
 import '../styles/base.css';
 import '../styles/themes.css';
+import '../styles/a11y.css';
 import { site } from '../site.config';
 import { dirOf, href, topicHref, type Ctx } from '../i18n';
 import Header from '../components/Header.astro';
@@ -15,7 +16,7 @@ const { t, lang } = ctx;
 const pageTitle = title ? `${title} | ${t.meta.siteName}` : t.meta.siteName;
 const brandStyle = [
   site.brand.primary && `--primary:${site.brand.primary}`,
-  site.brand.accent && `--accent:${site.brand.accent}`,
+  site.brand.accent && `--j-accent:${site.brand.accent}`,
 ].filter(Boolean).join(';');
 const canonical = new URL(ctx.topic ? topicHref(ctx, ctx.topic.kind, ctx.topic.slug) : href(ctx, ctx.page), site.url).href;
 ---

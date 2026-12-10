@@ -14,15 +14,6 @@
   Photos 04 (surgical team) and 05 (operating room) were not in Ory's zip. They are cut from `preview.jpg` at 318×211, so they look soft on large screens.
   Done when: the full-size files replace the crops in `public/images/`.
 
-### M2 Built on Glaze
-Goal: Every part of the site is built from Glaze components and themed through Glaze, and it is still static, accessible and right-to-left.
-- **T32** `chore` Remove the old site styles
-  Cut `base.css` and `themes.css` down to what Glaze does not cover: the Journey scroll effects, the page layout and the topic text.
-  Done when: no CSS rule is left that no page uses.
-- **T33** `chore` Check the whole site after the move
-  axe on all 18 pages at 375px and 1280px, keyboard paths, right-to-left layout, and how much JavaScript each page sends. Record the move in `docs/decisions.md` and `docs/prd.md`.
-  Done when: axe reports 0 violations everywhere and no page sends JavaScript it does not use.
-
 ### M3 Finished and customized
 Goal: The Journey design is finished for Ory Madgar's clinic and the site goes live.
 - **T8** `ux` Finish the Journey design

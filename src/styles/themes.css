@@ -17,14 +17,12 @@
   --jr-lilac: oklch(93% 0.022 310);
   --jr-yellow: oklch(95.5% 0.05 100);
   --fg: #1b1b1f;
-  --j-muted: #45454d; /* text grey. --muted keeps it for the site; journey-glaze.css gives Glaze its own --muted (a surface) inside Glaze components */
-  --muted: var(--j-muted);
+  --j-muted: #45454d; /* text grey. Glaze's --muted is a surface, see journey-glaze.css */
   --line: oklch(88% 0.008 100);
   --primary: #1b1b1f;
   --primary-hover: #34343b;
   --primary-tint: oklch(94% 0.018 175);
   --j-accent: #1b1b1f;
-  --accent: var(--j-accent);
   --radius: 20px;
   --radius-s: 12px;
   --btn-radius: 999px;
@@ -85,13 +83,12 @@
   --j-tr-label: 0;
 }
 :root[data-template='journey'] body { font-size: var(--j-body); line-height: var(--j-lh-body); }
-:root[data-template='journey'] .site-header { background: color-mix(in oklch, var(--bg) 92%, transparent); border-block-end-color: transparent; }
+:root[data-template='journey'] .site-header { border-block-end-color: transparent; }
 :root[data-template='journey'] .brand-name { font-weight: 400; }
-:root[data-template='journey'] .nav-list a { border-radius: 999px; font-weight: 400; }
-:root[data-template='journey'] .nav-list a[aria-current='page'] { box-shadow: none; background: var(--jr-sage); color: var(--fg); }
+:root[data-template='journey'] .nav-list a[aria-current='page'] { background: var(--jr-sage); color: var(--fg); }
 :root[data-template='journey'] .site-footer { border-block-start: 1px solid var(--line); }
 
-/* Journey primitives shared by the home and the Journey inner pages.
+/* Journey label, shared by the home and the Journey inner pages.
    Label: a small dot + text. Latin is uppercase and tracked; Hebrew has no case, so it is a size up,
    medium weight and untracked. */
 :root[data-template='journey'] .jh-label {
@@ -104,28 +101,7 @@
   font-weight: var(--j-w-strong);
   letter-spacing: var(--j-tr-label);
   line-height: 1.4;
-  color: var(--muted);
+  color: var(--j-muted);
 }
 :root[data-template='journey']:lang(en) .jh-label { text-transform: uppercase; }
 :root[data-template='journey'] .jh-label::before { content: ''; flex: none; inline-size: 0.5em; block-size: 0.5em; border-radius: 50%; background: currentColor; }
-:root[data-template='journey'] .jh-pill {
-  gap: 0.6em;
-  min-block-size: 3rem;
-  padding-inline: 1.5em;
-  border-width: 1px;
-  font-size: 1rem;
-  font-weight: var(--j-w-strong);
-  white-space: normal;
-  text-align: center;
-  transition: background-color 240ms var(--j-ease), border-color 240ms var(--j-ease), transform 120ms var(--j-ease);
-}
-:root[data-template='journey'] .jh-pill-dark { background: var(--fg); color: #fff; }
-/* WhatsApp brand green. Fixed dark text (8.7:1 on the green) so it also holds in high-contrast mode. */
-:root[data-template='journey'] .jh-pill-wa { background: #25d366; border-color: #128c7e; color: #0b1f14; }
-:root[data-template='journey'] .jh-pill-line { color: var(--fg); border-color: color-mix(in oklch, var(--fg) 34%, transparent); background: transparent; }
-:root[data-template='journey'] .jh-pill svg:not(.jr-arrow) { inline-size: 1.05em; block-size: 1.05em; }
-@media (hover: hover) and (pointer: fine) {
-  :root[data-template='journey'] .jh-pill-dark:hover { background: #34343b; }
-  :root[data-template='journey'] .jh-pill-wa:hover { background: #1fbe5b; }
-  :root[data-template='journey'] .jh-pill-line:hover { background: oklch(100% 0 none / 0.7); border-color: var(--fg); }
-}

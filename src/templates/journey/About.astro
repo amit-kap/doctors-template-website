@@ -122,7 +122,7 @@ const lists = [
   .ja-head-text { display: grid; gap: var(--space-l); justify-items: start; }
   .ja-h1 { font-size: var(--j-h2); font-weight: var(--j-w-display); line-height: var(--j-lh-h2); letter-spacing: var(--j-tr-h2); }
   .ja-statement { font-size: var(--j-statement); font-weight: var(--j-w-display); line-height: calc(var(--j-lh-h3) + 0.03); letter-spacing: var(--j-tr-h3); max-inline-size: 22em; }
-  .ja-head-text :global(.license) { display: flex; flex-wrap: wrap; gap: 0 1rem; color: var(--muted); font-size: var(--j-small); line-height: 1.5; }
+  .ja-head-text :global(.license) { display: flex; flex-wrap: wrap; gap: 0 1rem; color: var(--j-muted); font-size: var(--j-small); line-height: 1.5; }
   .ja-head-text :global(.license a) { color: var(--fg); min-block-size: 2.75rem; display: inline-flex; align-items: center; text-underline-offset: 0.3em; }
   .ja-portrait { overflow: clip; border-radius: var(--j-r-l); background: var(--jr-sage); aspect-ratio: 4 / 5; }
   .ja-portrait :global(img) { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 12%; }
@@ -132,7 +132,7 @@ const lists = [
   .ja-split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-l) var(--j-gap); align-items: start; }
   .ja-h2 { font-size: var(--j-h3); font-weight: var(--j-w-strong); line-height: var(--j-lh-h3); letter-spacing: var(--j-tr-h3); }
   .ja-prose { display: grid; gap: var(--space-m); max-inline-size: 40em; font-size: var(--j-lead); line-height: var(--j-lh-lead); }
-  .ja-prose p { color: var(--muted); }
+  .ja-prose p { color: var(--j-muted); }
   .ja-quote { margin: var(--space-m) 0 0; padding: 0; border: 0; }
   .ja-quote p { color: var(--fg); font-size: var(--j-statement); font-weight: var(--j-w-display); line-height: calc(var(--j-lh-h3) + 0.03); letter-spacing: var(--j-tr-h3); }
 
@@ -148,11 +148,11 @@ const lists = [
     inline-size: 2px;
     background: var(--j-hair);
   }
-  .ja-year { color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1.6; }
+  .ja-year { color: var(--j-muted); font-variant-numeric: tabular-nums; line-height: 1.6; }
   .ja-dot { inline-size: var(--dot); block-size: var(--dot); margin-block-start: 0.45em; border-radius: 50%; background: var(--fg); }
   .ja-item { display: grid; gap: 0.15rem; }
   .ja-item h3 { font-family: var(--font-body); font-size: var(--j-lead); font-weight: var(--j-w-strong); line-height: 1.4; letter-spacing: var(--j-tr-h3); }
-  .ja-item p { color: var(--muted); font-size: var(--j-small); line-height: 1.5; }
+  .ja-item p { color: var(--j-muted); font-size: var(--j-small); line-height: 1.5; }
 
   .ja-rows { display: grid; }
   .ja-rows li { padding-block: var(--space-s); border-block-end: 1px solid var(--j-hair); font-size: var(--j-lead); line-height: 1.45; }
@@ -178,5 +178,5 @@ const lists = [
   .ja-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--space-m); margin-block-start: var(--space-l); padding: 0; }
   .ja-gallery figure { margin: 0; display: grid; gap: var(--space-xs); }
   .ja-gallery :global(img) { inline-size: 100%; block-size: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--j-r-m, 1rem); }
-  .ja-gallery figcaption { font-size: var(--j-small); color: var(--muted); }
+  .ja-gallery figcaption { font-size: var(--j-small); color: var(--j-muted); }
 </style>

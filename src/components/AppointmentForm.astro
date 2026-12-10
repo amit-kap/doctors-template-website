@@ -7,6 +7,7 @@
 import { site } from '../site.config';
 import { href, type Ctx } from '../i18n';
 import { Field, FieldLabel, FieldDescription } from '@amit-kap/glaze/components/field';
+import { Button } from '@amit-kap/glaze/components/button';
 import { Input } from '@amit-kap/glaze/components/input';
 import { NativeSelect } from '@amit-kap/glaze/components/native-select';
 interface Props { ctx: Ctx }
@@ -15,7 +16,7 @@ const { t } = ctx;
 const a = t.appointment;
 ---
 <form
-  class="appt-form grid gap-6"
+  class="appt-form grid grid-cols-1 gap-6"
   novalidate
   data-endpoint={site.contact.formEndpoint}
   data-email={site.contact.email}
@@ -75,15 +76,17 @@ const a = t.appointment;
     <input id="f-hp" name="website_hp" type="text" tabindex="-1" autocomplete="off" />
   </div>
 
-  <button class="btn btn-primary appt-submit" type="submit">{a.submit}</button>
+  <Button type="submit" className="btn-cta appt-submit">{a.submit}</Button>
 </form>
 
 <style>
   .appt-title { font-size: var(--step-2); }
   .appt-req { font-size: var(--step--1); margin-block-start: calc(var(--space-l) * -0.6); }
   .field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--space-l); }
+  /* A long option must not widen the form past a phone screen. */
+  .field-row > *, .field-row :global(select), .field-row :global([data-slot='native-select-wrapper']) { min-inline-size: 0; max-inline-size: 100%; }
   .appt-notice { padding: var(--space-s) var(--space-m); background: var(--surface-2); border-radius: var(--radius-s); }
-  .appt-submit { justify-self: start; min-inline-size: 12rem; }
+  :global(.appt-submit) { justify-self: start; min-inline-size: min(12rem, 100%); }
   .hp { position: absolute; inline-size: 1px; block-size: 1px; overflow: clip; clip-path: inset(50%); }
 </style>
 

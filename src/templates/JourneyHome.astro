@@ -437,7 +437,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
     max-inline-size: 12em;
     overflow-wrap: anywhere;
   }
-  .jx-lead { font-size: var(--j-lead); line-height: var(--j-lh-lead); color: var(--muted); max-inline-size: 26em; }
+  .jx-lead { font-size: var(--j-lead); line-height: var(--j-lh-lead); color: var(--j-muted); max-inline-size: 26em; }
 
   .jx-link {
     display: inline-flex;
@@ -537,7 +537,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
     padding: clamp(1.1rem, 0.9rem + 0.6vw, 1.5rem) clamp(1.1rem, 0.8rem + 0.9vw, 1.75rem);
   }
   .jh-facts li + li { border-inline-start: 1px solid var(--j-hair); }
-  .jh-fact-k { color: var(--muted); font-size: var(--j-label); font-weight: var(--j-w-strong); letter-spacing: var(--j-tr-label); line-height: 1.4; }
+  .jh-fact-k { color: var(--j-muted); font-size: var(--j-label); font-weight: var(--j-w-strong); letter-spacing: var(--j-tr-label); line-height: 1.4; }
   :global(:lang(en)) .jh-fact-k { text-transform: uppercase; font-size: 0.75rem; }
   .jh-fact-v { color: var(--fg); font-weight: var(--j-w-strong); font-size: var(--j-body); line-height: 1.45; }
   .jh-fact-ins { font-weight: 400; }
@@ -629,16 +629,16 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
     padding-block-start: var(--space-l);
     border-block-start: 1px solid var(--j-hair);
   }
-  .jx-about-more { color: var(--muted); max-inline-size: 30em; }
+  .jx-about-more { color: var(--j-muted); max-inline-size: 30em; }
   .jx-about-act { display: grid; gap: var(--space-m); justify-items: start; }
-  .jx-about-act :global(.license) { display: flex; flex-wrap: wrap; gap: 0 1rem; color: var(--muted); font-size: var(--j-small); line-height: 1.5; }
+  .jx-about-act :global(.license) { display: flex; flex-wrap: wrap; gap: 0 1rem; color: var(--j-muted); font-size: var(--j-small); line-height: 1.5; }
   .jx-about-act :global(.license a) { color: var(--fg); min-block-size: 2.75rem; display: inline-flex; align-items: center; text-underline-offset: 0.3em; }
   .jx-portrait { display: grid; gap: var(--space-s); }
   .jx-portrait .jx-mask { aspect-ratio: 4 / 5; }
   .jx-portrait :global(img) { object-position: 50% 12%; }
   .jx-portrait figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--space-m); padding-inline: 0.25rem; }
   .jx-cap-n { font-weight: var(--j-w-strong); }
-  .jx-cap-s { color: var(--muted); font-size: var(--j-small); }
+  .jx-cap-s { color: var(--j-muted); font-size: var(--j-small); }
 
   /* ==========================================================================
      3 · Treatments
@@ -666,7 +666,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
   .jx-card-art[data-tone='1'] { --tone: var(--jr-lilac); }
   .jx-card-art[data-tone='2'] { --tone: var(--jr-yellow); }
   .jx-card h3 { margin-block-start: clamp(1.25rem, 1rem + 0.9vw, 1.75rem); font-size: var(--j-h3); font-weight: var(--j-w-strong); letter-spacing: var(--j-tr-h3); line-height: var(--j-lh-h3); }
-  .jx-card-sum { margin-block-start: var(--space-s); color: var(--muted); }
+  .jx-card-sum { margin-block-start: var(--space-s); color: var(--j-muted); }
   .jx-card-list { display: grid; align-content: start; margin-block: var(--space-l) var(--space-m); border-block-start: 1px solid var(--j-hair); font-size: var(--j-small); line-height: 1.5; }
   .jx-card-list li { display: flex; align-items: baseline; gap: 0.75rem; padding-block: 0.7rem; border-block-end: 1px solid var(--j-hair); }
   .jx-card-list li::before { content: ''; flex: none; inline-size: 0.35rem; block-size: 0.35rem; border-radius: 50%; background: var(--fg); translate: 0 -0.2em; }
@@ -681,7 +681,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
     padding-block-start: var(--space-l);
     border-block-start: 1px solid var(--j-hair);
   }
-  .jx-more-k { font-family: var(--font-body); font-size: var(--j-body); font-weight: var(--j-w-strong); letter-spacing: 0; line-height: 1.4; color: var(--muted); }
+  .jx-more-k { font-family: var(--font-body); font-size: var(--j-body); font-weight: var(--j-w-strong); letter-spacing: 0; line-height: 1.4; color: var(--j-muted); }
   .jx-more-list { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
 
   /* ==========================================================================
@@ -707,7 +707,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
   }
   .jv-rail::before { background: var(--j-hair); }
   .jv-rail::after { background: var(--fg); transform: scaleY(0); transform-origin: 50% 0; }
-  .jv-node a { display: flex; align-items: center; gap: 1rem; min-block-size: var(--row); color: var(--muted); text-decoration: none; }
+  .jv-node a { display: flex; align-items: center; gap: 1rem; min-block-size: var(--row); color: var(--j-muted); text-decoration: none; }
   .jv-node-dot {
     flex: none;
     display: grid;
@@ -753,7 +753,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
     padding: clamp(1rem, 0.7rem + 1vw, 1.75rem);
   }
   .jv-tag { display: flex; align-items: center; gap: 0.75rem; margin: 0; }
-  .jv-phase { color: var(--muted); font-size: var(--j-small); font-weight: var(--j-w-strong); line-height: 1.4; }
+  .jv-phase { color: var(--j-muted); font-size: var(--j-small); font-weight: var(--j-w-strong); line-height: 1.4; }
   .jv-num {
     display: grid;
     place-items: center;
@@ -770,7 +770,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
   }
   .jv-copy { display: grid; gap: var(--space-xs); }
   .jv-copy h3 { font-size: var(--j-h3); font-weight: var(--j-w-strong); letter-spacing: var(--j-tr-h3); line-height: var(--j-lh-h3); }
-  .jv-copy p { color: var(--muted); max-inline-size: 30em; }
+  .jv-copy p { color: var(--j-muted); max-inline-size: 30em; }
   .jv-media { position: relative; overflow: clip; border-radius: calc(var(--j-r-m) - 0.5rem); background: var(--jr-sage); }
   .jv-media :global(img) { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
   .jv-ways {
@@ -804,7 +804,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
      Only the photo and the number chip change; text keeps full contrast at all times. */
   @media (prefers-reduced-motion: no-preference) {
     :root:not([data-a11y-motion]) .jv.is-live .jv-rail::after { transform: scaleY(var(--q, 0)); }
-    :root:not([data-a11y-motion]) .jv.is-live .jv-node:not([data-active], [data-done]) .jv-node-t { color: var(--muted); }
+    :root:not([data-a11y-motion]) .jv.is-live .jv-node:not([data-active], [data-done]) .jv-node-t { color: var(--j-muted); }
     :root:not([data-a11y-motion]) .jv.is-live .jv-node:is([data-active], [data-done]) .jv-node-dot { background: var(--fg); border-color: var(--fg); color: #fff; }
     :root:not([data-a11y-motion]) .jv.is-live .jv-node[data-active] .jv-node-dot { box-shadow: 0 0 0 5px var(--jr-sage-2); }
     :root:not([data-a11y-motion]) .jv.is-live .jv-step { transition: border-color 500ms var(--j-ease), box-shadow 500ms var(--j-ease); }
@@ -827,10 +827,10 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
   .jx-group h3 { font-family: var(--font-body); font-size: var(--j-body); font-weight: var(--j-w-strong); letter-spacing: 0; line-height: 1.5; color: var(--fg); }
   .jx-rows { display: grid; gap: var(--space-l); }
   .jx-rows li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.15rem var(--space-m); align-items: baseline; }
-  .jx-year { color: var(--muted); font-variant-numeric: tabular-nums; font-size: var(--j-small); line-height: 1.5; }
+  .jx-year { color: var(--j-muted); font-variant-numeric: tabular-nums; font-size: var(--j-small); line-height: 1.5; }
   .jx-row-main { display: grid; gap: 0.1rem; }
   .jx-row-t { font-size: var(--j-lead); font-weight: var(--j-w-strong); line-height: 1.35; letter-spacing: var(--j-tr-h3); }
-  .jx-row-p { color: var(--muted); font-size: var(--j-small); line-height: 1.5; }
+  .jx-row-p { color: var(--j-muted); font-size: var(--j-small); line-height: 1.5; }
   .jx-rows-plain { gap: var(--space-xs); }
   .jx-rows-plain li { display: block; }
   .jx-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -853,7 +853,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
   .jx-entry h3 { font-family: var(--font-body); font-size: var(--j-body); font-weight: var(--j-w-strong); letter-spacing: 0; line-height: 1.5; }
   .jx-entry-body { display: grid; gap: var(--space-s); justify-items: start; }
   .jx-big { font-size: var(--j-h3); font-weight: var(--j-w-strong); line-height: var(--j-lh-h3); letter-spacing: var(--j-tr-h3); }
-  .jx-muted { color: var(--muted); max-inline-size: 34em; }
+  .jx-muted { color: var(--j-muted); max-inline-size: 34em; }
   .jx-entry .jx-pills { margin-block-start: var(--space-xs); }
   .jx-entry :global(.jx-open) { display: flex; align-items: center; gap: 0.5em; font-size: var(--j-lead); font-weight: var(--j-w-strong); line-height: 1.4; margin: 0; }
   .jx-entry :global(.hours) { inline-size: min(100%, 24rem); border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -863,7 +863,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
   .jx-phone { display: inline-flex; align-items: center; gap: 0.6em; min-block-size: 2.75rem; color: var(--fg); font-size: var(--j-lead); font-weight: var(--j-w-strong); text-decoration: none; }
   .jx-phone :global(svg) { inline-size: 1em; block-size: 1em; }
   .jx-access { gap: 0.65rem; }
-  .jx-access li { display: flex; gap: 0.7rem; align-items: baseline; color: var(--muted); }
+  .jx-access li { display: flex; gap: 0.7rem; align-items: baseline; color: var(--j-muted); }
   .jx-access li[data-ok] { color: var(--fg); }
   .jx-access :global(svg) { flex: none; inline-size: 1.1em; block-size: 1.1em; translate: 0 0.2em; }
   .jx-alt { display: block; font-size: var(--j-small); line-height: 1.5; }
@@ -890,7 +890,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
     padding-inline-end: 0;
   }
   .jx-cta-body h2 { overflow-wrap: anywhere; font-size: var(--j-h2); font-weight: var(--j-w-display); line-height: var(--j-lh-h2); letter-spacing: var(--j-tr-h2); max-inline-size: 11em; }
-  .jx-cta-text { color: var(--muted); font-size: var(--j-lead); line-height: var(--j-lh-lead); max-inline-size: 28em; }
+  .jx-cta-text { color: var(--j-muted); font-size: var(--j-lead); line-height: var(--j-lh-lead); max-inline-size: 28em; }
   .jx-cta-body .jx-pills { margin-block-start: var(--space-m); }
   .jx-cta-photo { display: grid; min-block-size: clamp(16rem, 12rem + 14vw, 26rem); }
   .jx-cta-photo .jx-mask { border-radius: calc(var(--j-r-l) - var(--j-inset) * 0.5); background: var(--jr-sage-2); }

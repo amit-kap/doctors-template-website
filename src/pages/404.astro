@@ -2,6 +2,7 @@
 import { site } from '../site.config';
 import { content, href, type Ctx } from '../i18n';
 import Base from '../layouts/Base.astro';
+import LinkButton from '../components/LinkButton.astro';
 const lang = site.languages[0];
 const t = content[lang];
 const ctx: Ctx = { lang, page: 'home', t };
@@ -10,6 +11,6 @@ const ctx: Ctx = { lang, page: 'home', t };
   <section class="wrap page-head stack">
     <h1>{t.ui.notFoundTitle}</h1>
     <p class="lead">{t.ui.notFoundText}</p>
-    <p><a class="btn btn-primary" href={href(ctx, 'home')}>{t.ui.backHome}</a></p>
+    <p><LinkButton class="btn-cta" size="default" href={href(ctx, 'home')}>{t.ui.backHome}</LinkButton></p>
   </section>
 </Base>

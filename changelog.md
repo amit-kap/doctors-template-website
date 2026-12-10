@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+
+## 1.1 (2026-12-10)
+- **T32** `chore` Remove the old site styles: site CSS cut from 984 to 618 lines, element defaults moved into `@layer base` so Glaze wins without workarounds, `Icon.astro` removed.
+- **T33** `chore` Check the whole site after the move: axe 0 violations in 108 runs (18 pages, 1280px and 375px, normal, high contrast and all panel settings), no sideways scroll at 320px with 200% text, no React in any page.
 - **T27** `ux` Make Journey a Glaze theme: Journey's colours, fonts, radii and focus ring drive Glaze's tokens in `journey-glaze.css`.
 - **T28** `bug` Check Glaze components right to left: the ten components the site uses were already clean; Glaze fixed switch, breadcrumb, pagination, menus and carousel (local Glaze commit, not released).
 - **T29** `chore` Rebuild buttons, cards and navigation: Glaze button, badge, card and separator classes, `LinkButton`, and lucide icons.
