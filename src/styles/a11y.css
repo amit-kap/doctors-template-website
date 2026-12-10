@@ -77,6 +77,7 @@ html[data-a11y-contrast] .site-footer { border-block-start: 2px solid white; }
 html[data-a11y-contrast] [data-decor] { display: none !important; }
 html[data-a11y-contrast] .site-header { background: black; }
 html[data-a11y-contrast] .brand-logo { background: white; border-radius: 0.5rem; padding: 0.25rem; }
+html[data-a11y-contrast][data-a11y-contrast] :is(.brand-name, .brand-spec) { color: white; }
 html[data-a11y-contrast] #a11y-dialog { border: 2px solid white; }
 html[data-a11y-contrast] [data-slot='button']:not([class*='bg-primary']) { border-color: white; }
 html[data-a11y-contrast] [data-slot='button'][class*='bg-primary'] { border-color: black; }

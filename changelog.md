@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **T39** `ux` Header logo: Ory's own icon with his name and "אף | אוזן | גרון" set beside it as real text in the site font (Heebo), in the logo's navy and teal.
 - **T38** `ux` Remove the extra bio paragraph from the home about section: the intro and the "more about" button remain.
 - **T37** `ux` The book button marks the appointment page: sage, like the selected menu link, and underlined in high contrast.
 - **T36** `ux` No jump between pages: Heebo is preloaded so text no longer reflows, four unused fonts are gone, and pages crossfade with the header held still (CSS view transitions, off with reduced motion).

@@ -21,8 +21,9 @@ export const site = {
   } as { primary?: string; accent?: string },
 
   doctor: {
-    /** Header logo in /public/images/. '' shows the name as text. */
-    logo: '/images/logo.webp',
+    /** Header icon in /public/images/, shown beside the name (the icon from Ory's logo, without its text).
+     *  '' shows the name alone. The full logo with text is logo.webp. */
+    logo: '/images/logo-icon.webp',
     /** License numbers, shown with a link to the Ministry of Health register. '' hides them (Ory asked to hide both). */
     licenseNumber: '',
     specialistLicenseNumber: '',

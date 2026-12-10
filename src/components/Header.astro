@@ -15,14 +15,11 @@ const book = bookLink(ctx);
 <header class="site-header">
   <div class="wrap header-row">
     <a class="brand" href={href(ctx, 'home')} aria-current={ctx.page === 'home' ? 'page' : undefined}>
-      {site.doctor.logo ? (
-        <img class="brand-logo" src={`${BASE}${site.doctor.logo}`} alt={t.meta.siteName} width="720" height="269" />
-      ) : (
-        <>
-          <span class="brand-name">{t.doctor.fullName}</span>
-          <span class="brand-spec">{t.doctor.specialty}</span>
-        </>
-      )}
+      {site.doctor.logo && <img class="brand-logo" src={`${BASE}${site.doctor.logo}`} alt="" width="202" height="240" />}
+      <span class="brand-text">
+        <span class="brand-name">{t.doctor.fullName}</span>
+        <span class="brand-spec">{t.doctor.brandLine}</span>
+      </span>
     </a>
 
     <nav class="site-nav" id="site-nav" aria-label={t.ui.mainNav}>

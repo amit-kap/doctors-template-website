@@ -78,6 +78,8 @@ export interface Content {
     name: string;
     fullName: string;
     specialty: string;
+    /** Short line under the name in the header, as in the clinic logo. */
+    brandLine: string;
     intro: string;
     shortBio: string;
     bio: string[];

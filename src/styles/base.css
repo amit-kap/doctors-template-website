@@ -179,16 +179,22 @@ html { scroll-padding-block: 6rem 5rem; }
 }
 .brand {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
   text-decoration: none;
   color: var(--fg);
   line-height: 1.2;
   margin-inline-end: auto;
 }
-.brand-logo { display: block; block-size: 3rem; inline-size: auto; }
+.brand-logo { display: block; block-size: 3rem; inline-size: auto; flex: none; }
 @media (max-width: 30rem) { .brand-logo { block-size: 2.5rem; } }
-.brand-name { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--step-1); }
-.brand-spec { font-size: var(--step--1); color: var(--j-muted); }
+/* Name and line in the site font, in the logo's navy and teal. */
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-name { font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); color: var(--brand-navy, #001a4d); white-space: nowrap; }
+.brand-spec { font-size: var(--step--1); font-weight: 500; color: var(--brand-teal, #02717d); white-space: nowrap; letter-spacing: 0.02em; }
+/* Enlarged text: the name may wrap so the header still fits a phone. */
+html[style*='--a11y-scale'] :is(.brand-name, .brand-spec) { white-space: normal; }
+html[style*='--a11y-scale'] .brand { min-inline-size: 0; }
 
 .nav-list { display: flex; gap: var(--space-xs); }
 .site-nav, .header-actions { flex: none; }
