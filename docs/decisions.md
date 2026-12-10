@@ -7,3 +7,7 @@ Technical choices the prd does not settle. Numbered, never renumbered; a changed
 4. 2026-11-26 The Clinic layout was merged into Landing (fc8cf42).
 5. 2026-12-10 Journey is the only layout; Landing, Profile, Family and the showcase switcher were removed, because Amit chose Journey for M2 (T3). `<html data-template="journey">` stays as the styling hook so the Journey CSS keeps its specificity.
 6. 2026-12-10 The version and build go only in `<meta name="generator">`, computed in `astro.config.mjs` and passed in with Vite `define`, so `src/` needs no Node type definitions.
+7. 2026-12-10 The site is Hebrew only: `en.ts`, the language switch and hreflang are gone, but `Lang`, `ctx.lang` and `href()` stay so a language can be added back.
+8. 2026-12-10 Ory's surgery and guide texts were converted from the Word files by script (`he-topics.ts`), not retyped, so the medical wording is unchanged; a word count matched the source. Topic pages share one template, `journey/Topic.astro`.
+9. 2026-12-10 Hours, insurance, license numbers, address notes and the hero label hide when empty, instead of being deleted from the templates, so the template still serves other clinics.
+10. 2026-12-10 The five AI-made operating-room images are kept in `ref/assets/` but not used on the site until Amit decides (T24).

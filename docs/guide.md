@@ -1,6 +1,6 @@
 # Doctor clinic website template
 
-A white-label website for a doctor's private clinic in Israel. Hebrew first (RTL), English second, one layout (Journey), built to Israeli accessibility law.
+A white-label website for a doctor's private clinic in Israel. Hebrew only (RTL), one layout (Journey), built to Israeli accessibility law.
 
 ## Run it
 
@@ -21,7 +21,7 @@ Landing, Profile and Family were removed on 2026-12-10 (`docs/decisions.md` 5). 
 
 1. **`src/site.config.ts`**: fill phones, license numbers, hours, address, accessibility contact and physical access.
 2. **`src/content/he.ts`** and **`src/content/en.ts`**: every text on the site. TypeScript flags anything missing.
-3. **Photos**: put the clinic's own photos in `public/images/` and point `images` in the config at them (`src: '/images/portrait.jpg'`). The starter photos are hotlinked from Unsplash (free licence) and are placeholders only.
+3. **Photos**: put the clinic's own photos in `public/images/` and point `images` in the config at them (`src: '/images/portrait.webp'`, with `width` and `height`). Alt texts go in `he.ts` → `images`. The header logo is `doctor.logo`.
 4. **Form**: set `contact.formEndpoint` (Formspree, Web3Forms or your own API), or `contact.bookingUrl` to link to the clinic's own booking system (Israeli options: Medform, Klinix, Tipulog; name it in `contact.bookingProvider`). Every book button then opens it in a new window; embeds are not recommended because their accessibility is unverified. With neither, book buttons go to our request form, which opens an email draft.
 5. **Check**: `npm run check:launch`. It fails on leftover demo values and warns on wording the advertising rules forbid.
 6. **Build**: `npm run build` → static files in `dist/`, ready for any static host (Netlify, Vercel, Cloudflare Pages).
@@ -60,7 +60,7 @@ Physicians Regulations (Prohibited Advertising) 2008 ([Nevo](https://www.nevo.co
 - No praise of the doctor's own skill and no comparisons.
 - "מומחה/מומחית" only with an approved specialist title.
 
-License numbers are shown with a link to the [Ministry of Health register](https://www.gov.il/he/service/licensed-medical-practitioners).
+License numbers, when set in `site.config.ts`, are shown with a link to the [Ministry of Health register](https://www.gov.il/he/service/licensed-medical-practitioners). Ory asked to hide them, so both are `''`.
 
 ## Privacy (Amendment 13)
 

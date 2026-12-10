@@ -17,11 +17,11 @@ const d = t.doctor;
 const timelines = [
   { id: 'edu', title: t.ui.credentialsTitle, items: d.education },
   { id: 'pos', title: t.ui.positionsTitle, items: d.positions },
-];
+].filter((g) => g.items.length > 0);
 const lists = [
   { id: 'mem', title: t.ui.membershipsTitle, items: d.memberships },
   { id: 'pub', title: t.ui.publicationsTitle, items: d.publications },
-];
+].filter((g) => g.items.length > 0);
 ---
 <section class="ja-head" aria-labelledby="ja-h1">
   <div class="wrap ja-head-grid">
@@ -32,7 +32,7 @@ const lists = [
       <License ctx={ctx} />
     </div>
     <figure class="ja-portrait">
-      <Img ctx={ctx} name={site.doctor.portrait} width={900} height={1100} eager sizes="(max-width: 56rem) 92vw, 28rem" />
+      <Img ctx={ctx} name={site.doctor.aboutPortrait} eager sizes="(max-width: 56rem) 92vw, 28rem" />
     </figure>
   </div>
 </section>
@@ -41,9 +41,25 @@ const lists = [
   <div class="wrap ja-split">
     <h2 id="ja-about-h" class="ja-h2">{t.ui.nav.about}</h2>
     <div class="ja-prose">
-      {d.bio.map((p) => <p>{p}</p>)}
+      {d.bio.map((p) => <p set:html={latin(p, ctx.lang)} />)}
       <blockquote class="ja-quote"><p>{d.philosophy}</p></blockquote>
     </div>
+  </div>
+</section>
+
+{d.sections.map((sec, i) => (
+  <section class="ja-sec" aria-labelledby={`ja-sec${i}-h`}>
+    <div class="wrap ja-split">
+      <h2 id={`ja-sec${i}-h`} class="ja-h2">{sec.title}</h2>
+      <div class="ja-prose">{sec.paragraphs.map((p) => <p>{p}</p>)}</div>
+    </div>
+  </section>
+))}
+
+<section class="ja-sec" aria-labelledby="ja-areas-h">
+  <div class="wrap ja-split">
+    <h2 id="ja-areas-h" class="ja-h2">{t.serviceGroups[0]?.title ?? t.ui.nav.services}</h2>
+    <ul class="ja-rows" role="list">{t.services.map((s) => <li>{s.title}</li>)}</ul>
   </div>
 </section>
 
@@ -58,7 +74,7 @@ const lists = [
             <span class="ja-dot" aria-hidden="true"></span>
             <div class="ja-item">
               <h3 set:html={latin(e.title, ctx.lang)} />
-              <p>{e.place}</p>
+              <p set:html={latin(e.place, ctx.lang)} />
             </div>
           </li>
         ))}
@@ -71,17 +87,19 @@ const lists = [
   <section class="ja-sec" aria-labelledby={`ja-${g.id}-h`}>
     <div class="wrap ja-split">
       <h2 id={`ja-${g.id}-h`} class="ja-h2">{g.title}</h2>
-      <ul class="ja-rows" role="list">{g.items.map((m) => <li>{m}</li>)}</ul>
+      <ul class="ja-rows" role="list">{g.items.map((m) => <li set:html={latin(m, ctx.lang)} />)}</ul>
     </div>
   </section>
 ))}
 
-<section class="ja-sec" aria-labelledby="ja-lang-h">
-  <div class="wrap ja-split">
-    <h2 id="ja-lang-h" class="ja-h2">{t.ui.languagesSpoken}</h2>
-    <ul class="ja-tags" role="list">{d.languages.map((l) => <li>{l}</li>)}</ul>
-  </div>
-</section>
+{d.languages.length > 0 && (
+  <section class="ja-sec" aria-labelledby="ja-lang-h">
+    <div class="wrap ja-split">
+      <h2 id="ja-lang-h" class="ja-h2">{t.ui.languagesSpoken}</h2>
+      <ul class="ja-tags" role="list">{d.languages.map((l) => <li>{l}</li>)}</ul>
+    </div>
+  </section>
+)}
 
 <JourneyCta ctx={ctx} />
 

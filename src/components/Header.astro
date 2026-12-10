@@ -1,7 +1,7 @@
 ---
-import { href, type Ctx, type PageId, bookLink } from '../i18n';
+import { site } from '../site.config';
+import { href, BASE, type Ctx, type PageId, bookLink } from '../i18n';
 import Icon from './Icon.astro';
-import LangSwitch from './LangSwitch.astro';
 
 interface Props { ctx: Ctx }
 const { ctx } = Astro.props;
@@ -12,15 +12,21 @@ const book = bookLink(ctx);
 <header class="site-header">
   <div class="wrap header-row">
     <a class="brand" href={href(ctx, 'home')} aria-current={ctx.page === 'home' ? 'page' : undefined}>
-      <span class="brand-name">{t.doctor.fullName}</span>
-      <span class="brand-spec">{t.doctor.specialty}</span>
+      {site.doctor.logo ? (
+        <img class="brand-logo" src={`${BASE}${site.doctor.logo}`} alt={t.meta.siteName} width="720" height="269" />
+      ) : (
+        <>
+          <span class="brand-name">{t.doctor.fullName}</span>
+          <span class="brand-spec">{t.doctor.specialty}</span>
+        </>
+      )}
     </a>
 
     <nav class="site-nav" id="site-nav" aria-label={t.ui.mainNav}>
       <ul class="nav-list" role="list">
         {items.map((p) => (
           <li>
-            <a href={href(ctx, p)} aria-current={ctx.page === p ? 'page' : undefined}>{t.ui.nav[p]}</a>
+            <a href={href(ctx, p)} aria-current={ctx.page === p ? (ctx.topic ? 'true' : 'page') : undefined}>{t.ui.nav[p]}</a>
           </li>
         ))}
         <li class="nav-a11y">
@@ -32,7 +38,6 @@ const book = bookLink(ctx);
     </nav>
 
     <div class="header-actions">
-      <LangSwitch ctx={ctx} />
       <a class="btn btn-primary btn-book" href={book.href} target={book.external ? '_blank' : undefined} rel={book.external ? 'noopener' : undefined}>
         <Icon name="calendar" />
         <span>{t.ui.book}</span>

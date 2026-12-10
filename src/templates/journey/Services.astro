@@ -4,7 +4,7 @@
  * The same treatment cards as the Journey home (tone panel + line drawing), one grid per service group,
  * with the full list of what each treatment covers. Each card keeps its #id so home links land on it.
  */
-import type { Ctx } from '../../i18n';
+import { topicHref, type Ctx } from '../../i18n';
 import Orb from './Orb.astro';
 import JourneyCta from './Cta.astro';
 
@@ -12,6 +12,15 @@ interface Props { ctx: Ctx }
 const { ctx } = Astro.props;
 const { t } = ctx;
 let n = 0;
+/** Area id → the page that covers it best (only where one clearly fits). */
+const related: Record<string, { kind: 'surgery' | 'guides'; slug: string }> = {
+  sleep: { kind: 'guides', slug: 'snoring' },
+  tonsils: { kind: 'surgery', slug: 'tonsils' },
+  ears: { kind: 'guides', slug: 'ear-fluid' },
+  'chronic-ear': { kind: 'surgery', slug: 'tympanoplasty' },
+  'tongue-tie': { kind: 'surgery', slug: 'tongue-tie' },
+  'neck-cysts': { kind: 'surgery', slug: 'thyroglossal-cyst' },
+};
 // Two columns when a group has 2 or 4 treatments, so no card is left alone on a row.
 const colsFor = (count: number) => (count % 3 !== 0 && count % 2 === 0 ? 2 : 3);
 const groups = t.serviceGroups.map((g) => ({
@@ -35,11 +44,13 @@ const groups = t.serviceGroups.map((g) => ({
         {g.items.map((s) => (
           <li class="js-card" id={s.id}>
             <div class="js-art" data-tone={s.i % 3} aria-hidden="true"><Orb variant={s.i} /></div>
-            <h3>{s.title}</h3>
-            <p class="js-sum">{s.summary}</p>
-            <ul class="js-list" role="list">
-              {s.details.map((x) => <li>{x}</li>)}
-            </ul>
+            <h3>{related[s.id] ? <a href={topicHref(ctx, related[s.id].kind, related[s.id].slug)}>{s.title}</a> : s.title}</h3>
+            {s.summary && <p class="js-sum">{s.summary}</p>}
+            {s.details.length > 0 && (
+              <ul class="js-list" role="list">
+                {s.details.map((x) => <li>{x}</li>)}
+              </ul>
+            )}
           </li>
         ))}
       </ul>
@@ -47,7 +58,7 @@ const groups = t.serviceGroups.map((g) => ({
   </section>
 ))}
 
-<section class="js-group" aria-labelledby="js-ins-h">
+{t.insurance.items.length > 0 && <section class="js-group" aria-labelledby="js-ins-h">
   <div class="wrap js-split">
     <h2 id="js-ins-h" class="js-h2">{t.ui.insuranceTitle}</h2>
     <div class="js-ins">
@@ -55,7 +66,26 @@ const groups = t.serviceGroups.map((g) => ({
       <ul class="js-tags" role="list">{t.insurance.items.map((x) => <li>{x}</li>)}</ul>
     </div>
   </div>
-</section>
+</section>}
+
+{[
+  { id: 'surgeries', kind: 'surgery' as const, title: t.topicLabels.surgeriesTitle, intro: t.topicLabels.surgeriesIntro, list: t.surgeries },
+  { id: 'guides', kind: 'guides' as const, title: t.topicLabels.guidesTitle, intro: t.topicLabels.guidesIntro, list: t.guides },
+].map((g) => (
+  <section class="js-group" aria-labelledby={`js-${g.id}-h`}>
+    <div class="wrap js-split">
+      <div class="js-topic-head">
+        <h2 id={`js-${g.id}-h`} class="js-h2">{g.title}</h2>
+        <p>{g.intro}</p>
+      </div>
+      <ul class="js-topics" role="list">
+        {g.list.map((x) => (
+          <li><a href={topicHref(ctx, g.kind, x.slug)}>{x.title}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+))}
 
 <JourneyCta ctx={ctx} />
 
@@ -90,6 +120,8 @@ const groups = t.serviceGroups.map((g) => ({
   .js-art[data-tone='1'] { --tone: var(--jr-lilac); }
   .js-art[data-tone='2'] { --tone: var(--jr-yellow); }
   .js-card h3 { margin-block-start: clamp(1.25rem, 1rem + 0.9vw, 1.75rem); font-size: var(--j-h3); font-weight: var(--j-w-strong); letter-spacing: var(--j-tr-h3); line-height: var(--j-lh-h3); }
+  .js-card h3 a { text-decoration: none; }
+  .js-card h3 a:hover { text-decoration: underline; }
   .js-sum { margin-block-start: var(--space-s); color: var(--muted); }
   .js-list { display: grid; align-content: start; margin-block-start: var(--space-l); border-block-start: 1px solid var(--j-hair); font-size: var(--j-small); line-height: 1.5; }
   .js-list li { display: flex; align-items: baseline; gap: 0.75rem; padding-block: 0.7rem; border-block-end: 1px solid var(--j-hair); }
@@ -103,6 +135,13 @@ const groups = t.serviceGroups.map((g) => ({
   .js-ins p { color: var(--muted); font-size: var(--j-lead); line-height: var(--j-lh-lead); }
   .js-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .js-tags li { padding: 0.4rem 1rem; border-radius: 999px; background: var(--jr-sage); font-size: var(--j-small); font-weight: var(--j-w-strong); line-height: 1.5; }
+
+  .js-topic-head { display: grid; gap: var(--space-s); }
+  .js-topic-head p { color: var(--muted); }
+  .js-topics { display: grid; border-block-start: 1px solid var(--j-hair); }
+  .js-topics li { border-block-end: 1px solid var(--j-hair); }
+  .js-topics a { display: block; padding-block: 0.9rem; min-block-size: 2.75rem; font-weight: var(--j-w-strong); line-height: 1.5; text-decoration: none; }
+  .js-topics a:hover { text-decoration: underline; }
 
   @media (max-width: 62rem) { .js-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 56rem) { .js-split { grid-template-columns: minmax(0, 1fr); } }

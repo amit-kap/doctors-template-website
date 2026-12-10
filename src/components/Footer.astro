@@ -43,10 +43,12 @@ const { licenseNumber, specialistLicenseNumber } = site.doctor;
         </ul>
       </section>
 
-      <section class="f-col" aria-labelledby="f-hours">
-        <h2 id="f-hours" class="f-h">{t.ui.hours}</h2>
-        <Hours ctx={ctx} compact />
-      </section>
+      {site.hours.length > 0 && (
+        <section class="f-col" aria-labelledby="f-hours">
+          <h2 id="f-hours" class="f-h">{t.ui.hours}</h2>
+          <Hours ctx={ctx} compact />
+        </section>
+      )}
 
     </div>
 
@@ -64,7 +66,7 @@ const { licenseNumber, specialistLicenseNumber } = site.doctor;
           <p>© {year} {t.doctor.fullName}. {t.ui.rights}.</p>
           <ul class="f-legal-links" role="list">
             {legal.map((p) => <li><a href={href(ctx, p)}>{t.ui.nav[p]}</a></li>)}
-            <li><span>{t.ui.photoCredit}</span></li>
+            {t.ui.photoCredit && <li><span>{t.ui.photoCredit}</span></li>}
           </ul>
         </div>
       </div>

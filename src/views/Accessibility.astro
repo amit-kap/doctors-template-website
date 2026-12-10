@@ -34,7 +34,7 @@ const phys = Object.entries(acc.physical) as [keyof typeof s.physicalLabels, boo
   <ul>{s.gaps.map((x) => <li>{x}</li>)}</ul>
 
   <h2>{s.physicalTitle}</h2>
-  <p>{ctx.t.address.street}, {ctx.t.address.city}. {ctx.t.address.notes}</p>
+  <p>{ctx.t.address.street}, {ctx.t.address.city}.{ctx.t.address.notes && ` ${ctx.t.address.notes}`}</p>
   <dl class="phys">
     {phys.map(([k, v]) => (
       <div><dt>{s.physicalLabels[k]}</dt><dd>{v ? s.yes : s.no}</dd></div>

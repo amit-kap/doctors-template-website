@@ -1,9 +1,8 @@
 import { site, type Lang } from './site.config';
 import he from './content/he';
-import en from './content/en';
 import type { Content } from './content/types';
 
-export const content: Record<Lang, Content> = { he, en };
+export const content: Record<Lang, Content> = { he };
 
 /** Deploy base path without trailing slash: '' at the domain root, '/repo' on GitHub Pages. */
 export const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -19,6 +18,8 @@ export interface Ctx {
   lang: Lang;
   page: PageId;
   t: Content;
+  /** Set on surgery / guide pages. */
+  topic?: { kind: TopicKind; slug: string };
 }
 
 /** Build an internal link; switches language if asked. */
@@ -26,6 +27,13 @@ export function href(ctx: Pick<Ctx, 'lang'>, page: PageId, lang: Lang = ctx.lang
   const langSeg = lang === site.languages[0] ? '' : `/${lang}`;
   const pageSeg = page === 'home' ? '/' : `/${page}/`;
   return `${BASE}${langSeg}${pageSeg}${hash}`;
+}
+
+export type TopicKind = 'surgery' | 'guides';
+/** Link to a surgery or guide page. */
+export function topicHref(ctx: Pick<Ctx, 'lang'>, kind: TopicKind, slug: string) {
+  const langSeg = ctx.lang === site.languages[0] ? '' : `/${ctx.lang}`;
+  return `${BASE}${langSeg}/${kind}/${slug}/`;
 }
 
 /** The "book" target: the clinic's own booking system (new window) if set, else our request form. */
@@ -61,5 +69,5 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 export function latin(text: string, lang: string = 'he') {
   const safe = esc(text);
   if (lang !== 'he') return safe;
-  return safe.replace(/[A-Za-z][A-Za-z0-9.\-\/' ]*[A-Za-z0-9.]/g, (m) => `<span class="lt" lang="en" dir="ltr">${m}</span>`);
+  return safe.replace(/[A-Za-z][A-Za-z0-9.\-\/'’&; ]*[A-Za-z0-9.]/g, (m) => `<span class="lt" lang="en" dir="ltr">${m}</span>`);
 }

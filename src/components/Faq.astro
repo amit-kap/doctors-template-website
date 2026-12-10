@@ -1,14 +1,22 @@
 ---
 import type { Ctx } from '../i18n';
+import type { Block } from '../content/types';
 import Icon from './Icon.astro';
-interface Props { ctx: Ctx; headingLevel?: 2 | 3 }
-const { ctx } = Astro.props;
+import Blocks from './Blocks.astro';
+interface Props { ctx: Ctx; headingLevel?: 2 | 3; items?: { q: string; a: string | Block[] }[] }
+const { ctx, items = ctx.t.faq } = Astro.props;
 ---
 <div class="faq">
-  {ctx.t.faq.map((f) => (
+  {items.map((f) => (
     <details>
       <summary>{f.q}<Icon name="plus" /></summary>
-      <p class="faq-a">{f.a}</p>
+      {typeof f.a === 'string'
+        ? <p class="faq-a">{f.a}</p>
+        : <div class="faq-a"><Blocks blocks={f.a} lang={ctx.lang} /></div>}
     </details>
   ))}
 </div>
+
+<style>
+  .faq-a :global(> * + *) { margin-block-start: var(--space-s); }
+</style>

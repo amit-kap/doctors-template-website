@@ -57,17 +57,19 @@ const wa = whatsappHref();
       <div class="jp-entry">
         <h2>{t.ui.address}</h2>
         <p class="jp-big">{t.address.street}, {t.address.city}</p>
-        <p class="jp-muted">{t.address.notes}</p>
+        {t.address.notes && <p class="jp-muted">{t.address.notes}</p>}
         <div class="jp-pills">
           <a class="btn jh-pill jh-pill-dark" href={wazeHref()} target="_blank" rel="noopener">{t.ui.openWaze}<Arrow /><span class="visually-hidden"> {t.ui.newWindow}</span></a>
           <a class="btn jh-pill jh-pill-line" href={mapsHref()} target="_blank" rel="noopener">{t.ui.openMaps}<Arrow /><span class="visually-hidden"> {t.ui.newWindow}</span></a>
         </div>
       </div>
-      <div class="jp-entry">
-        <h2>{t.ui.hours}</h2>
-        <OpenNow ctx={ctx} class="jp-open" />
-        <Hours ctx={ctx} />
-      </div>
+      {site.hours.length > 0 && (
+        <div class="jp-entry">
+          <h2>{t.ui.hours}</h2>
+          <OpenNow ctx={ctx} class="jp-open" />
+          <Hours ctx={ctx} />
+        </div>
+      )}
     </div>
   </div>
 </section>

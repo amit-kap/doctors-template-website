@@ -1,21 +1,22 @@
 ---
 /** Image from site.config.ts → images, with alt text from the current language file. */
-import { img, type Ctx } from '../i18n';
+import { img, BASE, type Ctx } from '../i18n';
 interface Props {
   ctx: Ctx; name: string; class?: string; width?: number; height?: number;
   eager?: boolean; decorative?: boolean; sizes?: string;
 }
 const { ctx, name, class: cls, width = 1600, height = 1067, eager, decorative, sizes } = Astro.props;
 const image = img(name);
+const src = image?.src.startsWith('/') ? `${BASE}${image.src}` : image?.src;
 const alt = decorative ? '' : ctx.t.images[name] ?? '';
 ---
 {image && (
   <img
     class={cls}
-    src={image.src}
+    src={src}
     alt={alt}
-    width={width}
-    height={height}
+    width={image.width ?? width}
+    height={image.height ?? height}
     sizes={sizes}
     loading={eager ? 'eager' : 'lazy'}
     fetchpriority={eager ? 'high' : undefined}

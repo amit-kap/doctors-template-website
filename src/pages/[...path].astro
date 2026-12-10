@@ -9,24 +9,33 @@ import { content, PAGES, type Ctx, type PageId } from '../i18n';
 import Base from '../layouts/Base.astro';
 import Home from '../templates/JourneyHome.astro';
 import About from '../templates/journey/About.astro';
+import Topic from '../templates/journey/Topic.astro';
 import Services from '../templates/journey/Services.astro';
 import Appointment from '../templates/journey/Appointment.astro';
 import Accessibility from '../views/Accessibility.astro';
 import Privacy from '../views/Privacy.astro';
 
 export function getStaticPaths() {
-  return site.languages.flatMap((lang) =>
-    PAGES.map((page) => {
-      const parts = [lang === site.languages[0] ? '' : lang, page === 'home' ? '' : page];
-      const path = parts.filter(Boolean).join('/');
-      return { params: { path: path || undefined }, props: { lang, page } };
-    }),
-  );
+  return site.languages.flatMap((lang) => {
+    const pre = lang === site.languages[0] ? '' : lang;
+    const pages = PAGES.map((page) => {
+      const path = [pre, page === 'home' ? '' : page].filter(Boolean).join('/');
+      return { params: { path: path || undefined }, props: { lang, page, topic: undefined } };
+    });
+    const topics = (['surgery', 'guides'] as const).flatMap((kind) =>
+      (kind === 'surgery' ? content[lang].surgeries : content[lang].guides).map((tp) => ({
+        params: { path: [pre, kind, tp.slug].filter(Boolean).join('/') },
+        props: { lang, page: 'services' as PageId, topic: { kind, slug: tp.slug } },
+      })),
+    );
+    return [...pages, ...topics];
+  });
 }
 
-const { lang, page } = Astro.props as { lang: Lang; page: PageId };
+const { lang, page, topic } = Astro.props as { lang: Lang; page: PageId; topic?: Ctx['topic'] };
 const t = content[lang];
-const ctx: Ctx = { lang, page, t };
+const ctx: Ctx = { lang, page, t, topic };
+const topicData = topic ? (topic.kind === 'surgery' ? t.surgeries : t.guides).find((x) => x.slug === topic.slug) : undefined;
 const titles: Record<PageId, string | undefined> = {
   home: undefined,
   about: t.ui.nav.about,
@@ -36,11 +45,12 @@ const titles: Record<PageId, string | undefined> = {
   privacy: t.ui.nav.privacy,
 };
 ---
-<Base ctx={ctx} title={titles[page]}>
-  {page === 'home' && <Home ctx={ctx} />}
-  {page === 'about' && <About ctx={ctx} />}
-  {page === 'services' && <Services ctx={ctx} />}
-  {page === 'appointment' && <Appointment ctx={ctx} />}
-  {page === 'accessibility' && <Accessibility ctx={ctx} />}
-  {page === 'privacy' && <Privacy ctx={ctx} />}
+<Base ctx={ctx} title={topicData ? topicData.title : titles[page]}>
+  {topicData && <Topic ctx={ctx} topic={topicData} />}
+  {!topicData && page === 'home' && <Home ctx={ctx} />}
+  {!topicData && page === 'about' && <About ctx={ctx} />}
+  {!topicData && page === 'services' && <Services ctx={ctx} />}
+  {!topicData && page === 'appointment' && <Appointment ctx={ctx} />}
+  {!topicData && page === 'accessibility' && <Accessibility ctx={ctx} />}
+  {!topicData && page === 'privacy' && <Privacy ctx={ctx} />}
 </Base>

@@ -241,12 +241,14 @@ html { scroll-padding-block: 6rem 5rem; }
   line-height: 1.2;
   margin-inline-end: auto;
 }
+.brand-logo { display: block; block-size: 3rem; inline-size: auto; }
+@media (max-width: 30rem) { .brand-logo { block-size: 2.5rem; } }
 .brand-name { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--step-1); }
 .brand-spec { font-size: var(--step--1); color: var(--muted); }
 
 .nav-list { display: flex; gap: var(--space-xs); }
 .site-nav, .header-actions { flex: none; }
-.nav-list a, .lang-switch { white-space: nowrap; }
+.nav-list a { white-space: nowrap; }
 .nav-list a {
   display: block;
   padding: 0.5rem 0.75rem;
@@ -261,22 +263,6 @@ html { scroll-padding-block: 6rem 5rem; }
 }
 .header-actions { display: flex; align-items: center; gap: var(--space-xs); }
 
-.lang-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
-  min-block-size: 2.75rem;
-  padding-inline: 0.6rem;
-  color: var(--fg);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: var(--step--1);
-  border-radius: var(--radius-s);
-}
-.lang-switch svg { inline-size: 1.1rem; block-size: 1.1rem; flex: none; }
-@media (hover: hover) and (pointer: fine) {
-  .lang-switch:hover { background: var(--surface-2); }
-}
 
 .menu-toggle {
   display: none;
@@ -570,6 +556,7 @@ html[data-a11y-contrast] .card, html[data-a11y-contrast] .svc-card, html[data-a1
 html[data-a11y-contrast] .site-footer { border-block-start: 2px solid white; }
 html[data-a11y-contrast] [data-decor] { display: none !important; }
 html[data-a11y-contrast] .site-header { background: black; }
+html[data-a11y-contrast] .brand-logo { background: white; border-radius: 0.5rem; padding: 0.25rem; }
 html[data-a11y-contrast] .tone-dark,
 html[data-a11y-contrast] .tone-tint { background: black !important; color: white !important; }
 

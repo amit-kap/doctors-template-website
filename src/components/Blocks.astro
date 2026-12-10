@@ -1,0 +1,38 @@
+---
+/** Renders Topic blocks: p (with optional bold lead), consecutive li → one ul, note → highlighted p. */
+import type { Block } from '../content/types';
+import { latin } from '../i18n';
+interface Props { blocks: Block[]; lang?: string }
+const { blocks, lang = 'he' } = Astro.props;
+type Group = { kind: 'p' | 'note'; b: Block } | { kind: 'ul'; items: Block[] };
+const groups: Group[] = [];
+for (const b of blocks) {
+  if (b.type === 'li') {
+    const last = groups[groups.length - 1];
+    if (last && last.kind === 'ul') last.items.push(b);
+    else groups.push({ kind: 'ul', items: [b] });
+  } else groups.push({ kind: b.type, b });
+}
+const inline = (b: Block) => (b.lead ? `<strong>${latin(b.lead, lang)}:</strong> ` : '') + latin(b.text, lang);
+---
+{groups.map((g) =>
+  g.kind === 'ul' ? (
+    <ul class="blk-ul">{g.items.map((b) => <li set:html={inline(b)} />)}</ul>
+  ) : g.kind === 'note' ? (
+    <p class="blk-note" set:html={inline(g.b)} />
+  ) : (
+    <p set:html={inline(g.b)} />
+  ),
+)}
+
+<style>
+  .blk-ul { display: grid; gap: 0.5rem; padding-inline-start: 1.25rem; list-style: disc; }
+  .blk-ul li::marker { color: var(--muted); }
+  .blk-note {
+    padding: var(--space-m) var(--space-l);
+    border-inline-start: 4px solid var(--fg);
+    border-radius: var(--j-r-m, 12px);
+    background: var(--jr-sage, var(--surface));
+    color: var(--fg);
+  }
+</style>

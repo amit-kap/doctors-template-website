@@ -1,4 +1,15 @@
 /** Shape every language file must follow. TypeScript flags any missing text. */
+
+/** A paragraph, a bullet ('li') or a note. `lead` is a bold term that starts the paragraph. */
+export type Block = { type: 'p' | 'li' | 'note'; text: string; lead?: string };
+/** A surgery or parent-guide page, from Ory's Word files. */
+export interface Topic {
+  slug: string;
+  title: string;
+  intro: Block[];
+  sections: { h: string; blocks: Block[] }[];
+  faq: { q: string; a: Block[] }[];
+}
 type Item = { year: string; title: string; place: string };
 
 export interface Content {
@@ -32,8 +43,6 @@ export interface Content {
     licenseLabel: string;
     specialistLicenseLabel: string;
     verifyLicense: string;
-    languageName: string;
-    switchLanguage: string;
     faqTitle: string;
     insuranceTitle: string;
     credentialsTitle: string;
@@ -71,6 +80,8 @@ export interface Content {
     shortBio: string;
     bio: string[];
     philosophy: string;
+    /** Longer sections on the about page, e.g. "האני מאמין שלי". Empty list hides them. */
+    sections: { title: string; paragraphs: string[] }[];
     education: Item[];
     positions: Item[];
     memberships: string[];
@@ -112,6 +123,14 @@ export interface Content {
   images: Record<string, string>;
   statement: Statement;
   privacy: { title: string; updated: string; sections: { h: string; p: string[] }[] };
+  /** Surgery pages, served at /surgery/<slug>/. */
+  surgeries: Topic[];
+  /** Parent-guide pages, served at /guides/<slug>/. */
+  guides: Topic[];
+  /** Closing block at the end of every parent-guide page. */
+  guidesClosing: { title: string; text: string; cta: string };
+  /** Labels for the surgery / guide pages. */
+  topicLabels: Record<'surgeriesTitle' | 'surgeriesIntro' | 'guidesTitle' | 'guidesIntro' | 'backToServices' | 'breadcrumb' | 'surgeryLabel' | 'guideLabel' | 'faqTitle' | 'listAria', string>;
   /** Texts used only by the Journey layout. */
   journey: {
     heroLabel: string;

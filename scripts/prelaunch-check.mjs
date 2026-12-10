@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname;
-const files = ['src/site.config.ts', 'src/content/he.ts', 'src/content/en.ts'];
+const files = ['src/site.config.ts', 'src/content/he.ts'];
 const errors = [];
 const warnings = [];
 
@@ -39,7 +39,7 @@ for (const f of files) {
   });
 }
 
-for (const f of ['src/content/he.ts', 'src/content/en.ts']) {
+for (const f of ['src/content/he.ts']) {
   if (readFileSync(join(root, f), 'utf8').includes('UPDATE after testing'))
     warnings.push(`${f}  statement.tested: list only the browsers and screen readers really tested, then delete the UPDATE comment`);
 }

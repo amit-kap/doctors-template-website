@@ -1,0 +1,90 @@
+---
+/**
+ * D · JOURNEY — one surgery page (/surgery/<slug>/) or parent guide (/guides/<slug>/).
+ * Article column: label + h1 + intro, h2 sections, grouped FAQ; guides end with the closing block.
+ */
+import { bookLink, href, type Ctx } from '../../i18n';
+import type { Topic } from '../../content/types';
+import Blocks from '../../components/Blocks.astro';
+import Faq from '../../components/Faq.astro';
+import Arrow from './Arrow.astro';
+import JourneyCta from './Cta.astro';
+
+interface Props { ctx: Ctx; topic: Topic }
+const { ctx, topic } = Astro.props;
+const { t, lang } = ctx;
+const L = t.topicLabels;
+const isGuide = ctx.topic?.kind === 'guides';
+const book = bookLink(ctx);
+const closing = t.guidesClosing;
+---
+<article class="tp">
+  <header class="tp-head">
+    <div class="wrap tp-col">
+      <nav aria-label={L.breadcrumb}>
+        <a class="tp-back" href={href(ctx, 'services')}><Arrow />{L.backToServices}</a>
+      </nav>
+      <p class="jh-label">{isGuide ? L.guideLabel : L.surgeryLabel}</p>
+      <h1 class="tp-h1">{topic.title}</h1>
+      <div class="tp-intro"><Blocks blocks={topic.intro} {lang} /></div>
+    </div>
+  </header>
+
+  {topic.sections.map((s, i) => (
+    <section class="tp-sec" aria-labelledby={`tp-s${i}`}>
+      <div class="wrap tp-col">
+        <h2 id={`tp-s${i}`} class="tp-h2">{s.h}</h2>
+        <div class="tp-body"><Blocks blocks={s.blocks} {lang} /></div>
+      </div>
+    </section>
+  ))}
+
+  {topic.faq.length > 0 && (
+    <section class="tp-sec" aria-labelledby="tp-faq">
+      <div class="wrap tp-col">
+        <h2 id="tp-faq" class="tp-h2">{L.faqTitle}</h2>
+        <div class="tp-faq"><Faq ctx={ctx} items={topic.faq} /></div>
+      </div>
+    </section>
+  )}
+
+  {isGuide && (
+    <section class="tp-sec" aria-labelledby="tp-close">
+      <div class="wrap tp-col">
+        <div class="tp-close">
+          <h2 id="tp-close" class="tp-h2">{closing.title}</h2>
+          <p>{closing.text}</p>
+          <a class="btn jh-pill jh-pill-dark" href={book.href} target={book.external ? '_blank' : undefined} rel={book.external ? 'noopener' : undefined}>
+            {closing.cta}<Arrow />{book.external && <span class="visually-hidden"> {t.ui.newWindow}</span>}
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
+</article>
+
+{!isGuide && <JourneyCta ctx={ctx} />}
+
+<style>
+  .tp-head { padding-block: var(--j-sec-s) var(--space-xl); }
+  .tp-col { display: grid; gap: var(--space-l); justify-items: start; max-inline-size: 48rem; margin-inline: auto; }
+  .tp-back { display: inline-flex; align-items: center; gap: 0.5rem; min-block-size: 2.75rem; color: var(--muted); font-size: var(--j-small); font-weight: var(--j-w-strong); text-decoration: none; }
+  .tp-back :global(svg) { rotate: 180deg; }
+  .tp-back:hover { color: var(--fg); text-decoration: underline; }
+  .tp-h1 { font-size: var(--j-h2); font-weight: var(--j-w-display); line-height: var(--j-lh-h2); letter-spacing: var(--j-tr-h2); text-wrap: balance; overflow-wrap: anywhere; }
+  .tp-intro, .tp-body { display: grid; gap: var(--space-m); max-inline-size: 42em; font-size: var(--j-lead); line-height: var(--j-lh-lead); }
+  .tp-intro { color: var(--muted); }
+  .tp-body { font-size: 1.0625rem; line-height: 1.75; }
+
+  .tp-sec { padding-block: var(--space-xl); }
+  .tp-sec .wrap { padding-block-start: var(--space-xl); border-block-start: 1px solid var(--j-hair); }
+  .tp-h2 { font-size: var(--j-statement); font-weight: var(--j-w-display); line-height: var(--j-lh-h3); letter-spacing: var(--j-tr-h3); text-wrap: balance; }
+  .tp-faq { inline-size: 100%; padding: 0.5rem; border-radius: var(--j-r-l); background: var(--jr-sage); }
+  .tp-faq :global(.faq) { gap: 0.5rem; }
+  .tp-faq :global(.faq details) { border-color: transparent; border-radius: var(--j-r-m); }
+
+  .tp-close { display: grid; gap: var(--space-l); justify-items: start; padding: clamp(1.5rem, 1rem + 2vw, 3rem); border-radius: var(--j-r-l); background: var(--jr-sage); }
+  .tp-close p { max-inline-size: 38em; color: var(--fg); }
+  .tp-body :global(a), .tp-intro :global(a) { text-decoration: underline; }
+  @media (forced-colors: active) { .tp-faq, .tp-close { border: 1px solid CanvasText; } }
+</style>

@@ -39,10 +39,12 @@ const steps = t.visit;
 const phases = j.pathPhases ?? [];
 const pad = (n: number) => String(n).padStart(2, '0');
 // Step 1 (booking) shows the ways to book instead of a photo. The other steps get one photo each, cycled.
-const stepImages = ['interior-detail', 'exam-otoscope', 'detail-stethoscope'];
-const stepFocus = ['70% 60%', '42% 55%', '50% 40%'];
+const stepImages = ['microscope-surgery', 'conference-lecture', 'conference-2021'];
+const stepFocus = ['50% 40%', '50% 35%', '50% 35%'];
 const treatments = t.services.slice(0, 3);
 const moreTreatments = t.services.slice(3);
+const hasHours = site.hours.length > 0;
+const hasInsurance = t.insurance.items.length > 0;
 const physical = Object.entries(site.accessibility.physical) as [keyof typeof t.statement.physicalLabels, boolean][];
 const alternatives = t.statement.physicalAlternatives as Partial<Record<string, string>>;
 ---
@@ -51,11 +53,11 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
 <section class="jh-hero" aria-labelledby="hero-h" data-jh-hero>
   <div class="jh-stage">
     <div class="jh-bg" aria-hidden="true">
-      <Img ctx={ctx} name="kids-corner" decorative eager width={2000} height={1333} sizes="100vw" />
+      <Img ctx={ctx} name="microscope-surgery" decorative eager sizes="100vw" />
     </div>
 
     <div class="jh-body">
-      <p class="jh-label jh-in" style="--d:0">{j.heroLabel}<span class="jh-sep" aria-hidden="true"></span>{t.address.city}</p>
+      {j.heroLabel && <p class="jh-label jh-in" style="--d:0">{j.heroLabel}<span class="jh-sep" aria-hidden="true"></span>{t.address.city}</p>}
       <h1 id="hero-h" class="jh-h1">
         {j.heroLines.map((line, i) => (
           <><span class="jh-line"><span style={`--i:${i}`}>{line}</span></span>{i < j.heroLines.length - 1 ? ' ' : ''}</>
@@ -87,15 +89,23 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
         <span class="jh-fact-v">{t.address.street}, {t.address.city}</span>
         <a class="jh-fact-a" href={wazeHref()} target="_blank" rel="noopener">{t.ui.openWaze}<Arrow /><span class="visually-hidden"> {t.ui.newWindow}</span></a>
       </li>
+      {hasHours && (
+        <li>
+          <span class="jh-fact-k">{t.ui.hours}</span>
+          <OpenNow ctx={ctx} class="jh-fact-v jh-open" />
+          <a class="jh-fact-a" href="#jx-hours">{j.allHours}</a>
+        </li>
+      )}
       <li>
-        <span class="jh-fact-k">{t.ui.hours}</span>
-        <OpenNow ctx={ctx} class="jh-fact-v jh-open" />
-        <a class="jh-fact-a" href="#jx-hours">{j.allHours}</a>
+        <span class="jh-fact-k">{t.ui.call}</span>
+        <a class="jh-fact-v" href={`tel:${site.contact.phoneHref}`}><span dir="ltr">{site.contact.phone}</span></a>
       </li>
-      <li>
-        <span class="jh-fact-k">{t.ui.insuranceTitle}</span>
-        <span class="jh-fact-v jh-fact-ins">{t.insurance.items.map((item, i) => <><span class="jh-nw">{item}</span>{i < t.insurance.items.length - 1 ? ' · ' : ''}</>)}</span>
-      </li>
+      {hasInsurance && (
+        <li>
+          <span class="jh-fact-k">{t.ui.insuranceTitle}</span>
+          <span class="jh-fact-v jh-fact-ins">{t.insurance.items.map((item, i) => <><span class="jh-nw">{item}</span>{i < t.insurance.items.length - 1 ? ' · ' : ''}</>)}</span>
+        </li>
+      )}
     </ul>
   </div>
 </section>
@@ -140,10 +150,12 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
         <li class="jx-card" data-rise style={`--k:${i}`}>
           <div class="jx-card-art" data-tone={i % 3} aria-hidden="true"><Orb variant={i} /></div>
           <h3>{s.title}</h3>
-          <p class="jx-card-sum">{s.summary}</p>
-          <ul class="jx-card-list" role="list">
-            {s.details.slice(0, 3).map((x) => <li>{x}</li>)}
-          </ul>
+          {s.summary && <p class="jx-card-sum">{s.summary}</p>}
+          {s.details.length > 0 && (
+            <ul class="jx-card-list" role="list">
+              {s.details.slice(0, 3).map((x) => <li>{x}</li>)}
+            </ul>
+          )}
           <a class="jx-link" href={href(ctx, 'services', ctx.lang, `#${s.id}`)}>
             {t.ui.readMore}<span class="visually-hidden">: {s.title}</span><Arrow />
           </a>
@@ -248,26 +260,26 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
         <h3>{t.ui.credentialsTitle}</h3>
         <ul class="jx-rows" role="list">
           {d.education.map((e) => (
-            <li><span class="jx-year"><span dir="ltr">{e.year}</span></span><span class="jx-row-main"><span class="jx-row-t" set:html={latin(e.title, ctx.lang)} /><span class="jx-row-p">{e.place}</span></span></li>
+            <li><span class="jx-year"><span dir="ltr">{e.year}</span></span><span class="jx-row-main"><span class="jx-row-t" set:html={latin(e.title, ctx.lang)} /><span class="jx-row-p" set:html={latin(e.place, ctx.lang)} /></span></li>
           ))}
         </ul>
       </div>
-      <div class="jx-group jx-split" data-rise>
+      {d.positions.length > 0 && <div class="jx-group jx-split" data-rise>
         <h3>{t.ui.positionsTitle}</h3>
         <ul class="jx-rows" role="list">
           {d.positions.map((e) => (
             <li><span class="jx-year">{e.year}</span><span class="jx-row-main"><span class="jx-row-t">{e.title}</span><span class="jx-row-p">{e.place}</span></span></li>
           ))}
         </ul>
-      </div>
+      </div>}
       <div class="jx-group jx-split" data-rise>
         <h3>{t.ui.membershipsTitle}</h3>
-        <ul class="jx-rows jx-rows-plain" role="list">{d.memberships.map((m) => <li>{m}</li>)}</ul>
+        <ul class="jx-rows jx-rows-plain" role="list">{d.memberships.map((m) => <li set:html={latin(m, ctx.lang)} />)}</ul>
       </div>
-      <div class="jx-group jx-split" data-rise>
+      {d.languages.length > 0 && <div class="jx-group jx-split" data-rise>
         <h3>{t.ui.languagesSpoken}</h3>
         <ul class="jx-tags" role="list">{d.languages.map((l) => <li>{l}</li>)}</ul>
-      </div>
+      </div>}
     </div>
   </div>
 </section>
@@ -295,7 +307,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
     <div class="jx-split jx-loc-grid">
       <figure class="jx-loc-photo">
         <div class="jx-mask" data-wipe data-par>
-          <Img ctx={ctx} name="building-tlv" decorative width={1200} height={1500} sizes="(max-width: 56rem) 92vw, 30rem" />
+          <Img ctx={ctx} name="conference-lecture" decorative width={1200} height={1500} sizes="(max-width: 56rem) 92vw, 30rem" />
         </div>
       </figure>
       <div class="jx-book">
@@ -303,7 +315,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
           <h3>{t.ui.address}</h3>
           <div class="jx-entry-body">
             <p class="jx-big">{t.address.street}, {t.address.city}</p>
-            <p class="jx-muted">{t.address.notes}</p>
+            {t.address.notes && <p class="jx-muted">{t.address.notes}</p>}
             <div class="jx-pills">
               <a class="btn jh-pill jh-pill-dark" href={wazeHref()} target="_blank" rel="noopener">{t.ui.openWaze}<Arrow /><span class="visually-hidden"> {t.ui.newWindow}</span></a>
               <a class="btn jh-pill jh-pill-line" href={mapsHref()} target="_blank" rel="noopener">{t.ui.openMaps}<Arrow /><span class="visually-hidden"> {t.ui.newWindow}</span></a>
@@ -311,10 +323,10 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
           </div>
         </div>
         <div class="jx-entry" id="jx-hours" tabindex="-1" data-rise>
-          <h3>{t.ui.hours}</h3>
+          <h3>{hasHours ? t.ui.hours : t.ui.call}</h3>
           <div class="jx-entry-body">
-            <OpenNow ctx={ctx} class="jx-open" />
-            <Hours ctx={ctx} />
+            {hasHours && <OpenNow ctx={ctx} class="jx-open" />}
+            {hasHours && <Hours ctx={ctx} />}
             <a class="jx-phone" href={`tel:${site.contact.phoneHref}`}><Icon name="phone" /><span class="visually-hidden">{t.ui.callFull}: </span><span dir="ltr">{site.contact.phone}</span></a>
           </div>
         </div>
@@ -359,7 +371,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
     </div>
     <figure class="jx-cta-photo">
       <div class="jx-mask" data-par>
-        <Img ctx={ctx} name="teddy-otoscope" width={1600} height={900} sizes="(max-width: 56rem) 92vw, 34rem" />
+        <Img ctx={ctx} name="microtia-lecture" width={1600} height={900} sizes="(max-width: 56rem) 92vw, 34rem" />
       </div>
     </figure>
   </div>
