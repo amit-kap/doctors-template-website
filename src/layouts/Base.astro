@@ -1,5 +1,8 @@
 ---
 import '../styles/glaze.css';
+// Heebo's Hebrew and Latin files load with the HTML, so text does not reflow when they arrive.
+import heeboHebrew from '@fontsource-variable/heebo/files/heebo-hebrew-wght-normal.woff2?url';
+import heeboLatin from '@fontsource-variable/heebo/files/heebo-latin-wght-normal.woff2?url';
 import '../styles/base.css';
 import '../styles/themes.css';
 import '../styles/a11y.css';
@@ -24,6 +27,8 @@ const canonical = new URL(ctx.topic ? topicHref(ctx, ctx.topic.kind, ctx.topic.s
 <html lang={lang} dir={dirOf(lang)} data-template="journey" style={brandStyle || undefined}>
   <head>
     <meta charset="utf-8" />
+    <link rel="preload" href={heeboHebrew} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={heeboLatin} as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
     <title>{pageTitle}</title>
