@@ -73,7 +73,7 @@ export const site = {
   },
 
   /** Photo behind the home hero (a key in images below). '' shows the site's sage with the logo icon as a faint mark. */
-  heroImage: 'ai-or-microscope-4',
+  heroImage: 'hero-playroom',
   /**
    * Ory's photos, placed as in ref/assets/preview.jpg and readme-he.txt; originals are in ref/assets/.
    * Alt texts live in src/content/he.ts → images.
@@ -88,6 +88,8 @@ export const site = {
     /** 04 and 05 are cut from ref/assets/preview.jpg until Ory sends the full-size files (T25). */
     'surgical-team': { src: '/images/04-surgical-team.webp', width: 318, height: 211 },
     'operating-room': { src: '/images/05-operating-room.webp', width: 318, height: 211 },
+    /** Unsplash License (free, no credit required): https://unsplash.com/photos/eVm3qlRnf_Y */
+    'hero-playroom': { src: '/images/hero-playroom.webp', width: 2400, height: 1600, credit: 'Roman Kravtsov / Unsplash' },
     /** AI-made operating-room images from Ory (the "ChatGPT Image" files). */
     'ai-or-portrait-1': { src: '/images/ai-or-portrait-1.webp', width: 1000, height: 1249 },
     'ai-or-portrait-2': { src: '/images/ai-or-portrait-2.webp', width: 1000, height: 1249 },

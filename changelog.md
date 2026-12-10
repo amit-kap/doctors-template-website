@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **T43** `ux` Warm hero photo: a colourful kids' playroom from Unsplash (Roman Kravtsov, Unsplash License) replaces the operating-room image.
 - **T42** `ux` Simpler hero: the label has no dash before the area, the facts card under the buttons is gone, and the hero photo is set in site.config.ts.
 - **T41** `ux` Home hero is about the clinic again: label, "אף אוזן גרון לילדים" headline and a clinic paragraph, so it no longer repeats the doctor bio below it.
 - **T40** `ux` Header logo in the site colours: the icon in ink and sage, the name in ink and the line in the site grey.
