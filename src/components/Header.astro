@@ -11,7 +11,6 @@ const { ctx } = Astro.props;
 const { t } = ctx;
 const items: PageId[] = ['home', 'about', 'services', 'appointment'];
 const book = bookLink(ctx);
-const navLink = cn(buttonVariants({ variant: 'ghost', size: 'lg' }), 'block whitespace-nowrap rounded-full px-3 py-2 font-normal text-foreground hover:bg-secondary');
 ---
 <header class="site-header">
   <div class="wrap header-row">
@@ -30,13 +29,13 @@ const navLink = cn(buttonVariants({ variant: 'ghost', size: 'lg' }), 'block whit
       <ul class="nav-list" role="list">
         {items.map((p) => (
           <li class={p === 'appointment' ? 'nav-appt' : undefined}>
-            <a class={navLink} href={href(ctx, p)} aria-current={ctx.page === p ? (ctx.topic ? 'true' : 'page') : undefined}>{t.ui.nav[p]}</a>
+            <LinkButton tone="ghost" href={href(ctx, p)} aria-current={ctx.page === p ? (ctx.topic ? 'true' : 'page') : undefined}>{t.ui.nav[p]}</LinkButton>
           </li>
         ))}
         <li class="nav-a11y">
-          <a class={navLink} href={href(ctx, 'accessibility')} aria-current={ctx.page === 'accessibility' ? 'page' : undefined}>
+          <LinkButton tone="ghost" href={href(ctx, 'accessibility')} aria-current={ctx.page === 'accessibility' ? 'page' : undefined}>
             {t.ui.nav.accessibility}
-          </a>
+          </LinkButton>
         </li>
       </ul>
     </nav>
@@ -45,7 +44,7 @@ const navLink = cn(buttonVariants({ variant: 'ghost', size: 'lg' }), 'block whit
       <LinkButton class="btn-book" size="pill" href={book.href} external={book.external} newWindow={t.ui.newWindow}>
         <CalendarDays aria-hidden="true" /><span>{t.ui.book}</span>
       </LinkButton>
-      <button class={cn(buttonVariants({ variant: 'outline', size: 'icon-lg' }), 'menu-toggle size-11 bg-card hover:bg-card')} type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+      <button class={cn(buttonVariants({ variant: 'outline', size: 'icon-lg' }), 'menu-toggle size-12 rounded-full bg-card hover:bg-card')} type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
         <Menu className="i-open" aria-hidden="true" />
         <X className="i-close" aria-hidden="true" />
         <span class="sr-only">{t.ui.menu}</span>

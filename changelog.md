@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **T35** `ux` One button style in the header: menu links, the book button and the menu toggle are all 48px pills with centred text, like the site's other buttons.
 - **T34** `ux` Remove the duplicate appointment menu link: the header's book button covers it; the phone menu keeps it, where that button is hidden.
 
 ## 1.1 (2026-12-10)

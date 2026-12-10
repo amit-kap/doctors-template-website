@@ -216,7 +216,7 @@ html { scroll-padding-block: 6rem 5rem; }
     box-shadow: var(--shadow);
   }
   .site-nav[data-open] .nav-list { flex-direction: column; }
-  .site-nav[data-open] .nav-list a { padding-block: 0.8rem; font-size: var(--step-1); }
+  .site-nav[data-open] .nav-list a { justify-content: flex-start; font-size: var(--step-1); }
 }
 @media (max-width: 30rem) {
   .header-actions .btn-book { display: none; }
