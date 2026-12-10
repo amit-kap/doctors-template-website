@@ -16,9 +16,6 @@
 
 ### M2 Built on Glaze
 Goal: Every part of the site is built from Glaze components and themed through Glaze, and it is still static, accessible and right-to-left.
-- **T26** `chore` Add React and Glaze to the build
-  Add `@astrojs/react`, Tailwind CSS 4 and `@amit-kap/glaze` from npm (0.6.0). Astro still writes plain HTML; a component ships JavaScript only when it is marked as an island.
-  Done when: `npm run build` passes and a Glaze `Button` renders as static HTML with no JavaScript sent for it.
 - **T27** `ux` Make Journey a Glaze theme
   Move the Journey colors, fonts, radii and spacing from `themes.css` into a Glaze theme (`glaze.config.json`, made in Studio or by hand), light mode only.
   Done when: the home page looks the same as before at 375px and 1280px, and the Journey block in `themes.css` is gone.

@@ -1,0 +1,3 @@
+/* Glaze: Tailwind, tokens and the Nova theme. base.css, not globals.css, so Nova's Geist font stays out; the site sets its own Hebrew fonts. */
+@import "@amit-kap/glaze/base.css";
+@source "../";
