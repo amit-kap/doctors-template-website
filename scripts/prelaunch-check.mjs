@@ -56,5 +56,5 @@ if (!/coordinatorPhone:\s*'[^']+'/.test(cfg) || !/coordinatorEmail:\s*'[^']+'/.t
 const out = (label, list) => list.length && console.log(`\n${label} (${list.length})\n  ${list.join('\n  ')}`);
 out('✗ Must fix before launch', errors);
 out('! Confirm with a person', warnings);
-console.log(errors.length ? '\nNot ready to launch.\n' : '\nNo blocking issues. Also run the manual checks in README.md.\n');
+console.log(errors.length ? '\nNot ready to launch.\n' : '\nNo blocking issues. Also run the manual checks in docs/guide.md.\n');
 process.exit(errors.length ? 1 : 0);

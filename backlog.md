@@ -1,23 +1,30 @@
-# Doctors template website: backlog
-What is left to do. The format and the rules are in `~/Personal/Projects/_process/develop.md`.
+# Backlog
 
 ## Inbox
-- `prd.md` says three layouts; `README.md` and the code have four (Landing, Profile, Family, Journey). Update the prd once Amit has reviewed them. (Develop flow, 2026-12-03)
+- **T7** `chore` Make the layout count match everywhere
+  The brief's acceptance criterion 2 says three layouts and the guide says five, but the code has four.
+  Done when: `docs/prd.md` and `docs/guide.md` say four layouts everywhere.
 
 ## Open items
+- **T2** `feat` Show version and build in showcase
+  (was V1) Show "Doctors template website 1.0 (build N)" in the showcase bar and in a `<meta name="generator">` tag, never on a clinic's visible pages.
+  Done when: the showcase bar shows the version from `concept.md` and the build from `git rev-list --count main`.
 
-- [ ] **V1** `feat` Show version and build in the app
-  Show "Doctors template website 0.1 (build N)" in the showcase bar and a `<meta name="generator">` tag (not on a clinic's visible pages). The version is `MAJOR.MINOR` from `concept.md` (manifests get `MAJOR.MINOR.0`); the build number is `git rev-list --count main`, computed at build time and never stored (`_process/develop.md`, Version).
-
-## In progress
-
-## Needs input
+### M2 One finished site
+Goal: One layout is chosen, finished with all its content, and live.
+- **T3** `chore` Choose the layout to finish
+  The four layouts are built: Landing, Profile, Family and Journey. One of them is finished first.
+  Done when: Amit's choice is written in `docs/prd.md`.
+  Question: Which layout do you choose: Landing, Profile, Family or Journey?
+- **T4** `feat` Finish the chosen layout with content
+  Every page of the chosen layout gets its final content and photos, in Hebrew and in English.
+  Done when: no demo value or placeholder photo is left and `npm run check:launch` passes.
+- **T5** `chore` Deploy the finished site
+  Put the finished site live.
+  Done when: the site opens on its own address in both languages.
+  Question: On which address does it go live?
 
 ## Parked
-
-## Milestones
-Details are in `plan.md`. Milestones 1 and 2 are done.
-
-- **M3** Amit's review of the four layouts and the open questions in `prd.md`.
-- **M4** First real clinic: content, photos, form backend, deploy, screen-reader pass.
-- **M5** Optional CMS.
+- **T6** `feat` Add a user-friendly CMS
+  (was M5) A very user-friendly way to edit the site's content without touching files. To think about after the site is live.
+  Done when: a text change made in the CMS shows on the live site in both languages.
