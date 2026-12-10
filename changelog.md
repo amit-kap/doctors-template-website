@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **T41** `ux` Home hero is about the clinic again: label, "אף אוזן גרון לילדים" headline and a clinic paragraph, so it no longer repeats the doctor bio below it.
 - **T40** `ux` Header logo in the site colours: the icon in ink and sage, the name in ink and the line in the site grey.
 - **T39** `ux` Header logo: Ory's own icon with his name and "אף | אוזן | גרון" set beside it as real text in the site font (Heebo), in the logo's navy and teal.
 - **T38** `ux` Remove the extra bio paragraph from the home about section: the intro and the "more about" button remain.

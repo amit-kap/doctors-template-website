@@ -63,13 +63,13 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
     </div>
 
     <div class="jh-body">
-      {j.heroLabel && <p class="jh-label jh-in" style="--d:0">{j.heroLabel}<span class="jh-sep" aria-hidden="true"></span>{t.address.city}</p>}
+      {j.heroLabel && <p class="jh-label jh-in" style="--d:0">{j.heroLabel}<span class="jh-sep" aria-hidden="true"></span>{j.heroPlace || t.address.city}</p>}
       <h1 id="hero-h" class="jh-h1">
         {j.heroLines.map((line, i) => (
           <><span class="jh-line"><span style={`--i:${i}`}>{line}</span></span>{i < j.heroLines.length - 1 ? ' ' : ''}</>
         ))}
       </h1>
-      <p class="jh-intro jh-in" style="--d:1">{d.intro}</p>
+      <p class="jh-intro jh-in" style="--d:1">{j.heroIntro}</p>
       <div class="jh-cta jh-in" style="--d:2">
         <LinkButton tone="dark" href={book.href} external={book.external} newWindow={t.ui.newWindow}>{j.bookFirst}<Arrow /></LinkButton>
         <LinkButton tone="line" href={`tel:${site.contact.phoneHref}`}><Phone aria-hidden="true" /><span class="sr-only">{t.ui.callFull}: </span><span dir="ltr">{site.contact.phone}</span></LinkButton>
@@ -82,7 +82,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
     <ul class="jh-facts jh-in" style="--d:3" role="list" aria-label={j.factsLabel}>
       <li>
         <span class="jh-fact-k">{j.specialtyLabel}</span>
-        <span class="jh-fact-v">{d.specialty}</span>
+        <span class="jh-fact-v">{j.heroFocus}</span>
       </li>
       <li>
         <span class="jh-fact-k">{t.ui.address}</span>
