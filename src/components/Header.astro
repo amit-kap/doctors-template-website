@@ -29,7 +29,7 @@ const navLink = cn(buttonVariants({ variant: 'ghost', size: 'lg' }), 'block whit
     <nav class="site-nav" id="site-nav" aria-label={t.ui.mainNav}>
       <ul class="nav-list" role="list">
         {items.map((p) => (
-          <li>
+          <li class={p === 'appointment' ? 'nav-appt' : undefined}>
             <a class={navLink} href={href(ctx, p)} aria-current={ctx.page === p ? (ctx.topic ? 'true' : 'page') : undefined}>{t.ui.nav[p]}</a>
           </li>
         ))}

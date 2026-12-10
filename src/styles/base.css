@@ -195,6 +195,8 @@ html { scroll-padding-block: 6rem 5rem; }
 .header-actions { display: flex; align-items: center; gap: var(--space-xs); }
 
 .menu-toggle { display: none; }
+/* The book button links to the appointment page, so the menu repeats it only on phones, where that button is hidden. */
+.nav-appt { display: none; }
 /* Accessibility settings opener (on the accessibility statement page). */
 .a11y-open { display: inline-flex; align-items: center; gap: 0.6em; font: inherit; }
 .a11y-open svg { inline-size: 1.4em; block-size: 1.4em; }
@@ -218,6 +220,7 @@ html { scroll-padding-block: 6rem 5rem; }
 }
 @media (max-width: 30rem) {
   .header-actions .btn-book { display: none; }
+  .nav-appt { display: block; }
 }
 
 /* Text enlarged from the accessibility panel: rem media queries do not react to it, so let the header wrap. */

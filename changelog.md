@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **T34** `ux` Remove the duplicate appointment menu link: the header's book button covers it; the phone menu keeps it, where that button is hidden.
 
 ## 1.1 (2026-12-10)
 - **T32** `chore` Remove the old site styles: site CSS cut from 984 to 618 lines, element defaults moved into `@layer base` so Glaze wins without workarounds, `Icon.astro` removed.
