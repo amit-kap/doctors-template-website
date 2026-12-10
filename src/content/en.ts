@@ -55,7 +55,6 @@ const en: Content = {
     languageName: 'English',
     switchLanguage: 'עברית',
     faqTitle: 'Frequently asked questions',
-    visitTitle: 'What a visit looks like',
     insuranceTitle: 'Reimbursement and insurance',
     credentialsTitle: 'Education and training',
     positionsTitle: 'Positions',
@@ -69,7 +68,6 @@ const en: Content = {
     medicalDisclaimer:
       'The information on this site is general and does not replace medical advice, diagnosis or treatment. In an emergency, call Magen David Adom at 101 or go to an emergency room.',
     photoCredit: 'Sample photos: Unsplash / Pexels',
-    showcaseLabel: 'Display template',
     notFoundTitle: 'Page not found',
     notFoundText: 'The link may be wrong, or the page may have been removed.',
     openNow: 'Open now',
@@ -78,7 +76,6 @@ const en: Content = {
     opens: 'Opens',
     today: 'today',
     tomorrow: 'tomorrow',
-    trustTitle: 'License, specialty and insurance',
     backHome: 'Back to the home page',
   },
 
@@ -110,7 +107,6 @@ const en: Content = {
     fullName: 'Dr. Michal Oren',
     /** Use "Specialist in …" ONLY with an approved specialist title. Otherwise e.g. "Physician practicing …" */
     specialty: 'Specialist in Otolaryngology (ENT)',
-    headline: 'Ear, nose and throat care for children and adults, in a private clinic in Tel Aviv',
     intro:
       'At the clinic I diagnose and treat hearing problems, ear conditions, sinus problems, tonsil problems and breathing difficulties during sleep. Visits are scheduled at a time that suits you, with time for your questions.',
     shortBio:
@@ -139,7 +135,6 @@ const en: Content = {
       'Lectures at continuing education courses for pediatricians and family physicians',
     ],
     languages: ['Hebrew', 'English'],
-    highlights: ['Children and adults', 'No referral needed', 'Reimbursement from supplementary and private insurance', 'Accessible clinic'],
   },
 
   serviceGroups: [
@@ -388,7 +383,6 @@ const en: Content = {
     ],
   },
 
-  templates: { landing: 'Landing', editorial: 'Profile', warm: 'Family', journey: 'Journey' },
 
   journey: {
     heroLabel: 'Private ENT clinic',

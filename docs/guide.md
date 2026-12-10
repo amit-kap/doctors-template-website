@@ -1,6 +1,6 @@
 # Doctor clinic website template
 
-A white-label website for a doctor's private clinic in Israel. Hebrew first (RTL), English second, four layouts, built to Israeli accessibility law.
+A white-label website for a doctor's private clinic in Israel. Hebrew first (RTL), English second, one layout (Journey), built to Israeli accessibility law.
 
 ## Run it
 
@@ -9,26 +9,21 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:4321. The bar at the top switches between the four layouts (showcase mode).
+Open http://localhost:4321.
 
-## The four layouts
+## The layout
 
-| | Layout | Best for | Reference |
-| --- | --- | --- | --- |
-| A | **Landing** (`landing`) | Default. Booking first: book button, facts and trust bar up front | drgrubermaayan.co.il |
-| B | **Profile** (`editorial`) | Senior or academic doctors whose CV sells: serif, timeline, index | royhod.com, remermd.com |
-| C | **Family** (`warm`) | Paediatric and family practices: soft shapes, clinic access up front | katzclinic.co.il |
-| D | **Journey** (`journey`) | Calm premium look, soft colour washes, scroll-driven first-visit path | reference video in `ref/` |
+**Journey**: a calm premium look, soft colour washes and a scroll-driven first-visit path (reference video in `ref/`). Its home, about, services and appointment pages live in `src/templates/`; the accessibility statement and privacy policy are in `src/views/`.
 
-All four share the inner pages: about, services, appointment, accessibility statement, privacy policy. Journey has its own about, services and appointment pages (`src/templates/journey/`).
+Landing, Profile and Family were removed on 2026-12-10 (`docs/decisions.md` 5). They are in git history before that date.
 
 ## Make a site for a clinic
 
-1. **`src/site.config.ts`**: pick `template`, set `showcase: false`, fill phones, license numbers, hours, address, accessibility contact and physical access.
+1. **`src/site.config.ts`**: fill phones, license numbers, hours, address, accessibility contact and physical access.
 2. **`src/content/he.ts`** and **`src/content/en.ts`**: every text on the site. TypeScript flags anything missing.
 3. **Photos**: put the clinic's own photos in `public/images/` and point `images` in the config at them (`src: '/images/portrait.jpg'`). The starter photos are hotlinked from Unsplash (free licence) and are placeholders only.
 4. **Form**: set `contact.formEndpoint` (Formspree, Web3Forms or your own API), or `contact.bookingUrl` to link to the clinic's own booking system (Israeli options: Medform, Klinix, Tipulog; name it in `contact.bookingProvider`). Every book button then opens it in a new window; embeds are not recommended because their accessibility is unverified. With neither, book buttons go to our request form, which opens an email draft.
-5. **Check**: `npm run check:launch`. It fails on leftover demo values or showcase mode, and warns on wording the advertising rules forbid.
+5. **Check**: `npm run check:launch`. It fails on leftover demo values and warns on wording the advertising rules forbid.
 6. **Build**: `npm run build` → static files in `dist/`, ready for any static host (Netlify, Vercel, Cloudflare Pages).
 
 Optional: a brand colour in `site.brand.primary` (keep 4.5:1 contrast with white).
@@ -41,14 +36,14 @@ Built in:
 
 - `lang` and `dir` on every page; logical CSS so one stylesheet serves RTL and LTR.
 - Skip link, landmarks, one `h1` per page, visible focus, 44px targets.
-- Text contrast 4.5:1 or more in all five palettes.
+- Text contrast 4.5:1 or more in the Journey palette.
 - Reflows at 320px and at 200% text with no horizontal scroll; respects reduced motion.
 - Accessible form: labels, text errors tied to fields, error summary, no CAPTCHA.
 - Accessibility statement page with the reg. 35ה contents, linked from the header, footer and panel.
 - Clear "accessible site" indication: a footer badge and a header link to the accessibility statement, which also opens the display-settings panel.
 - A native accessibility panel (text size, contrast, greyscale, links, readable font, spacing, stop motion, focus). No third-party overlay: the Commission says toolbars are optional and never replace real compliance.
 
-Verified: axe-core finds 0 WCAG 2.0–2.2 A/AA violations on the home pages of all five layouts in both languages, plus the shared inner pages.
+Verified: axe-core finds 0 WCAG 2.0–2.2 A/AA violations on all 12 pages (6 pages × 2 languages), checked 2026-12-10.
 
 Still needed before launch (manual):
 
@@ -74,14 +69,14 @@ The form collects only name, phone, topic and preferred time, with a notice and 
 ## Files
 
 ```
-src/site.config.ts      one file per clinic: data, template, images
+src/site.config.ts      one file per clinic: data, images
 src/content/he.ts, en.ts all text, one file per language
-src/templates/          the four home layouts
-src/views/              shared inner pages
+src/templates/          Journey home, about, services, appointment
+src/views/              accessibility statement, privacy policy
 src/components/         header, footer, accessibility panel, form, …
 src/styles/base.css     reset, tokens, accessibility modes
-src/styles/themes.css   the four palettes and type
-src/pages/[...path].astro  one router: page × language × template
+src/styles/themes.css   the Journey palette and type
+src/pages/[...path].astro  one router: page × language
 scripts/prelaunch-check.mjs
 ```
 

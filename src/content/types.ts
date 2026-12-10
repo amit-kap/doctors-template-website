@@ -35,7 +35,6 @@ export interface Content {
     languageName: string;
     switchLanguage: string;
     faqTitle: string;
-    visitTitle: string;
     insuranceTitle: string;
     credentialsTitle: string;
     positionsTitle: string;
@@ -48,7 +47,6 @@ export interface Content {
     rights: string;
     medicalDisclaimer: string;
     photoCredit: string;
-    showcaseLabel: string;
     notFoundTitle: string;
     notFoundText: string;
     backHome: string;
@@ -58,7 +56,6 @@ export interface Content {
     opens: string;
     today: string;
     tomorrow: string;
-    trustTitle: string;
   };
   a11y: Record<
     | 'open' | 'title' | 'close' | 'textSize' | 'smaller' | 'larger' | 'contrast' | 'monochrome'
@@ -70,7 +67,6 @@ export interface Content {
     name: string;
     fullName: string;
     specialty: string;
-    headline: string;
     intro: string;
     shortBio: string;
     bio: string[];
@@ -80,7 +76,6 @@ export interface Content {
     memberships: string[];
     publications: string[];
     languages: string[];
-    highlights: string[];
   };
   serviceGroups: { id: string; title: string }[];
   services: { id: string; group: string; title: string; summary: string; details: string[] }[];
@@ -117,8 +112,7 @@ export interface Content {
   images: Record<string, string>;
   statement: Statement;
   privacy: { title: string; updated: string; sections: { h: string; p: string[] }[] };
-  templates: Record<'landing' | 'editorial' | 'warm' | 'journey', string>;
-  /** Texts used only by the "journey" home layout. */
+  /** Texts used only by the Journey layout. */
   journey: {
     heroLabel: string;
     /** The hero headline, one entry per line (two short lines). */

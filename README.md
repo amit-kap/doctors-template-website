@@ -8,7 +8,7 @@
 npm run dev
 ```
 
-Open http://localhost:4321. The bar at the top switches between the four layouts.
+Open http://localhost:4321.
 
 How to make a site for a clinic, and the accessibility, advertising and privacy rules it follows: `docs/guide.md`.
 

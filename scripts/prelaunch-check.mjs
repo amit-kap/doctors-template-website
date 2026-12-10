@@ -45,7 +45,6 @@ for (const f of ['src/content/he.ts', 'src/content/en.ts']) {
 }
 
 const cfg = readFileSync(join(root, 'src/site.config.ts'), 'utf8');
-if (/showcase:\s*true/.test(cfg)) errors.push('site.config.ts  showcase: true – turn it off for a real clinic');
 if (/images\.unsplash\.com|images\.pexels\.com/.test(cfg)) warnings.push('site.config.ts  stock photos are still hotlinked – use the clinic\'s own photos in /public/images');
 if (/formEndpoint:\s*''/.test(cfg) && /bookingUrl:\s*''/.test(cfg)) warnings.push('site.config.ts  no formEndpoint or bookingUrl – the form will open an email draft');
 const date = cfg.match(/statementUpdated:\s*'(\d{4}-\d{2}-\d{2})'/)?.[1];

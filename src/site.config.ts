@@ -1,31 +1,21 @@
 /**
  * THE ONE FILE TO EDIT PER CLINIC.
  *
- * - Non-language data (phones, license numbers, images, template choice) lives here.
+ * - Non-language data (phones, license numbers, images) lives here.
  * - Texts live in src/content/<lang>.ts (one file per language, same shape).
  * - Everything marked PLACEHOLDER must be replaced before going live.
  */
 
-export type TemplateId = 'landing' | 'editorial' | 'warm' | 'journey';
 export type Lang = 'he' | 'en';
 
 export const site = {
-  /** Which of the four layouts this clinic uses. */
-  template: 'landing' as TemplateId,
-
-  /**
-   * Showcase mode builds all four templates side by side under /t/<template>/
-   * and shows a small template switcher. Turn OFF for a real clinic.
-   */
-  showcase: true,
-
   /** First language is the default (served at /). Others get a prefix: /en/ */
   languages: ['he', 'en'] as Lang[],
 
   /** Public URL, used for canonical and hreflang links. */
   url: 'https://example-clinic.co.il', // PLACEHOLDER
 
-  /** Optional brand override. Leave empty to use the template's palette. */
+  /** Optional brand override. Leave empty to use the default palette. */
   brand: {
     // primary: 'oklch(45% 0.09 200)',
   } as { primary?: string; accent?: string },

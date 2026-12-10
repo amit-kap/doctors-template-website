@@ -16,7 +16,7 @@ A developer or agent can launch a compliant two-language clinic site in under a 
 4. Anyone can open the accessibility panel or statement from every page.
 
 ## Included
-- Four home layouts (Landing, Profile, Family, Journey) sharing inner pages. Landing is the booking-first default.
+- One layout: Journey (chosen 2026-12-10). Landing, Profile and Family were removed.
 - Pages: home, about, services, appointment, accessibility statement, privacy policy, 404.
 - Hebrew (RTL, default) and English (LTR), hreflang, language switch on every page.
 - Native accessibility panel and statement generated from config.
@@ -35,11 +35,11 @@ A developer or agent can launch a compliant two-language clinic site in under a 
 
 ## Acceptance criteria
 1. Every page has correct `lang` and `dir`; switching language keeps the same page.
-2. axe-core reports 0 WCAG 2.0–2.2 A/AA violations on all pages, three layouts, two languages. **Met.**
+2. axe-core reports 0 WCAG 2.0–2.2 A/AA violations on all pages in both languages. **Met** (12 pages, 2026-12-10).
 3. Text resized to 200% and width 320px show no horizontal scroll. **Met.**
 4. The accessibility statement includes level, adjustments, tested assistive tech, gaps, physical access, contact and update date.
 5. The form shows text errors tied to each field and a summary, and collects no health data.
-6. `npm run check:launch` fails while demo values or showcase mode remain.
+6. `npm run check:launch` fails while demo values remain.
 7. Empty states: no WhatsApp number hides WhatsApp; no booking URL shows the form; no form endpoint opens an email draft.
 
 ## Budget and success test

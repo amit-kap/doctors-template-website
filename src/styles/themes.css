@@ -1,99 +1,10 @@
 /* ==========================================================================
-   Template tokens. One block per template; set by data-template on <html>.
+   Journey tokens, set by data-template="journey" on <html> (Base.astro).
    Every text/background pair here meets WCAG AA (4.5:1). Check again if you change them.
    A clinic brand colour can override --primary from site.config.ts → brand.
    ========================================================================== */
 
-/* B · Editorial — academic profile. Paper, ink, one deep accent. */
-:root[data-template='editorial'] {
-  --bg: oklch(97.3% 0.011 85);
-  --surface: oklch(99% 0.006 85);
-  --surface-2: oklch(93.6% 0.017 80);
-  --fg: oklch(21% 0.012 60);
-  --muted: oklch(43% 0.016 60);
-  --line: color-mix(in oklch, var(--fg) 18%, transparent);
-  --primary: oklch(40% 0.115 25);
-  --accent: oklch(40% 0.115 25);
-  --radius: 0px;
-  --radius-s: 0px;
-  --btn-radius: 0px;
-  --shadow: none;
-  --font-body: 'Assistant', system-ui, sans-serif;
-  --font-display: 'Frank Ruhl Libre', 'Times New Roman', serif;
-  --display-weight: 500;
-  --display-tracking: -0.01em;
-  --footer-bg: oklch(21% 0.012 60);
-  --footer-fg: oklch(95% 0.012 85);
-}
-
-/* C · Warm — family / paediatric practice. Sand, sage, soft shapes. */
-:root[data-template='warm'] {
-  --bg: oklch(97.4% 0.014 80);
-  --surface: oklch(99.5% 0.006 80);
-  --surface-2: oklch(93.5% 0.03 145);
-  --fg: oklch(26% 0.03 165);
-  --muted: oklch(43% 0.03 165);
-  --primary: oklch(44% 0.08 162);
-  --accent: oklch(70% 0.12 48);
-  --accent-text: oklch(49% 0.13 42);
-  --radius: 22px;
-  --radius-s: 14px;
-  --btn-radius: 999px;
-  --font-body: 'Rubik Variable', system-ui, sans-serif;
-  --font-display: 'Rubik Variable', system-ui, sans-serif;
-  --display-weight: 600;
-  --display-tracking: -0.01em;
-  --footer-bg: oklch(30% 0.045 165);
-  --footer-fg: oklch(96.5% 0.015 80);
-}
-
-/* Template-specific touches on shared components */
-:root[data-template='editorial'] .site-header { background: var(--bg); backdrop-filter: none; }
-:root[data-template='editorial'] .brand-name { font-size: var(--step-2); }
-:root[data-template='editorial'] .nav-list a[aria-current='page'] { box-shadow: none; text-decoration: underline; text-underline-offset: 0.35em; }
-:root[data-template='editorial'] .faq details { border-inline: 0; border-block-start: 0; background: transparent; }
-:root[data-template='editorial'] .card { box-shadow: none; }
-
-:root[data-template='warm'] .site-header { border-block-end: 0; }
-:root[data-template='warm'] .nav-list a { border-radius: 999px; }
-:root[data-template='warm'] .nav-list a[aria-current='page'] { box-shadow: none; background: var(--surface-2); color: var(--fg); }
-:root[data-template='warm'] .chip { background: var(--surface); border: 1px solid var(--line); }
-
-/* A · Landing — SaaS-style conversion page. White, one confident medical blue.
-   Contrast (WCAG 2.x): fg/bg 17.3:1 · fg/surface-2 16.0:1 · muted/bg 7.4:1 · muted/surface-2 6.9:1 ·
-   primary/bg 6.9:1 · primary/surface-2 6.4:1 · white on primary 6.9:1 · footer 15.4:1. */
-:root[data-template='landing'] {
-  --bg: oklch(100% 0 none);
-  --surface: oklch(100% 0 none);
-  --surface-2: oklch(97.2% 0.008 250);
-  --fg: oklch(22% 0.025 255);
-  --muted: oklch(45% 0.02 255);
-  --line: oklch(90% 0.012 255);
-  --primary: oklch(47% 0.14 255);
-  --primary-hover: oklch(40% 0.13 255);
-  --primary-tint: oklch(95% 0.02 255);
-  --accent: oklch(47% 0.14 255);
-  --radius: 14px;
-  --radius-s: 10px;
-  --btn-radius: 10px;
-  --shadow: 0 1px 2px oklch(22% 0.025 255 / 0.06), 0 12px 32px -16px oklch(22% 0.025 255 / 0.18);
-  --font-body: 'IBM Plex Sans Hebrew', system-ui, sans-serif;
-  --font-display: 'IBM Plex Sans Hebrew', system-ui, sans-serif;
-  --display-weight: 700;
-  --display-tracking: -0.02em;
-  --footer-bg: oklch(22% 0.03 255);
-  --footer-fg: oklch(96% 0.01 250);
-}
-:root[data-template='landing'] .site-header { background: color-mix(in oklch, var(--bg) 94%, transparent); }
-/* Landing keeps the book button in the header on small phones too: icon only, the label stays for screen readers. */
-@media (max-width: 30rem) {
-  :root[data-template='landing'] .header-actions .btn-book { display: inline-flex; inline-size: 2.75rem; padding-inline: 0; }
-  :root[data-template='landing'] .header-actions .btn-book > span:not(.visually-hidden) {
-    clip-path: inset(50%); block-size: 1px; inline-size: 1px; overflow: hidden; position: absolute; white-space: nowrap;
-  }
-}
-
-/* D · Journey — calm premium page: off-white, sage / lilac / pale-yellow tones, no dark panels, thin type, dark pill buttons.
+/* Journey — calm premium page: off-white, sage / lilac / pale-yellow tones, no dark panels, thin type, dark pill buttons.
    Contrast (WCAG 2.x): fg/bg 15.7:1 · muted/bg 7.2:1 · muted/sage 6.5:1 · muted/sage-2 6.1:1 · muted/lilac 6.3:1 ·
    muted/yellow 6.9:1 · white on primary 16.5:1 · primary/bg 15.3:1 · footer fg/footer bg 14.5:1.
    Hero text (fg) sits on a photo under a light veil of at least 54%: calculated worst case, a black pixel in the photo, 4.8:1. */

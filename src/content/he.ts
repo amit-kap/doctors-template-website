@@ -55,7 +55,6 @@ const he: Content = {
     languageName: 'עברית',
     switchLanguage: 'Switch to English',
     faqTitle: 'שאלות נפוצות',
-    visitTitle: 'איך מתנהל ביקור',
     insuranceTitle: 'החזרים וביטוחים',
     credentialsTitle: 'השכלה והכשרה',
     positionsTitle: 'תפקידים',
@@ -69,7 +68,6 @@ const he: Content = {
     medicalDisclaimer:
       'המידע באתר הוא מידע כללי ואינו מחליף ייעוץ, אבחון או טיפול רפואי. במקרה חירום יש לפנות למד״א 101 או לחדר מיון.',
     photoCredit: 'צילומים לדוגמה: Unsplash / Pexels',
-    showcaseLabel: 'תבנית תצוגה',
     notFoundTitle: 'הדף לא נמצא',
     notFoundText: 'ייתכן שהקישור שגוי או שהדף הוסר.',
     backHome: 'חזרה לדף הראשי',
@@ -79,7 +77,6 @@ const he: Content = {
     opens: 'נפתח',
     today: 'היום',
     tomorrow: 'מחר',
-    trustTitle: 'רישוי, מומחיות וביטוחים',
   },
 
   a11y: {
@@ -110,7 +107,6 @@ const he: Content = {
     fullName: 'ד״ר מיכל אורן',
     /** Use "מומחית ב…" ONLY with an approved specialist title. Otherwise e.g. "רופאה, עוסקת ב…" */
     specialty: 'מומחית ברפואת אף אוזן גרון',
-    headline: 'אף אוזן גרון לילדים ולמבוגרים, במרפאה פרטית בתל אביב',
     intro:
       'במרפאה אני מאבחנת ומטפלת בבעיות שמיעה, אוזניים, סינוסים, שקדים ונשימה בשינה. ביקור נקבע בזמן שנוח לכם, עם זמן לשאלות.',
     shortBio:
@@ -136,7 +132,6 @@ const he: Content = {
       'הרצאות בהשתלמויות לרופאי ילדים ורופאי משפחה',
     ],
     languages: ['עברית', 'אנגלית'],
-    highlights: ['ילדים ומבוגרים', 'אין צורך בהפניה', 'החזרים מביטוח משלים ופרטי', 'מרפאה נגישה'],
   },
 
   serviceGroups: [
@@ -385,7 +380,6 @@ const he: Content = {
     ],
   },
 
-  templates: { landing: 'נחיתה', editorial: 'פרופיל', warm: 'משפחתי', journey: 'מסע' },
 
   journey: {
     heroLabel: 'מרפאה פרטית לאף אוזן גרון',
