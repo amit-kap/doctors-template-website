@@ -85,7 +85,7 @@
 :root[data-template='journey'] body { font-size: var(--j-body); line-height: var(--j-lh-body); }
 :root[data-template='journey'] .site-header { border-block-end-color: transparent; }
 :root[data-template='journey'] .brand-name { font-weight: 400; }
-:root[data-template='journey'] .nav-list a[aria-current='page'] { background: var(--jr-sage); color: var(--fg); }
+:root[data-template='journey'] :is(.nav-list a, .btn-book)[aria-current='page'] { background: var(--jr-sage); color: var(--fg); }
 :root[data-template='journey'] .site-footer { border-block-start: 1px solid var(--line); }
 
 /* Journey label, shared by the home and the Journey inner pages.

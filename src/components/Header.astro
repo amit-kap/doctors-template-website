@@ -41,7 +41,7 @@ const book = bookLink(ctx);
     </nav>
 
     <div class="header-actions">
-      <LinkButton class="btn-book" size="pill" href={book.href} external={book.external} newWindow={t.ui.newWindow}>
+      <LinkButton class="btn-book" size="pill" aria-current={ctx.page === 'appointment' && !book.external ? 'page' : undefined} href={book.href} external={book.external} newWindow={t.ui.newWindow}>
         <CalendarDays aria-hidden="true" /><span>{t.ui.book}</span>
       </LinkButton>
       <button class={cn(buttonVariants({ variant: 'outline', size: 'icon-lg' }), 'menu-toggle size-12 rounded-full bg-card hover:bg-card')} type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
