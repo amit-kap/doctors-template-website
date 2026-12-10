@@ -45,8 +45,8 @@ const steps = t.visit;
 const phases = j.pathPhases ?? [];
 const pad = (n: number) => String(n).padStart(2, '0');
 // Step 1 (booking) shows the ways to book instead of a photo. The other steps get one photo each, cycled.
-const stepImages = ['ai-or-portrait-1', 'ai-or-portrait-2', 'ai-or-headlight-5'];
-const stepFocus = ['50% 40%', '50% 35%', '50% 35%'];
+const stepImages = ['step-call-mom', 'step-drive-city', 'step-exam', 'step-followup'];
+const stepFocus = ['50% 30%', '50% 60%', '50% 35%', '50% 45%'];
 const treatments = t.services.slice(0, 3);
 const moreTreatments = t.services.slice(3);
 const hasHours = site.hours.length > 0;
@@ -84,11 +84,11 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
 </section>
 
 <section class="jx-about" aria-labelledby="about-h">
-  <div class="jx-ghost" aria-hidden="true" data-decor data-word={d.name}></div>
   <div class="wrap jx-about-grid">
     <div class="jx-about-text">
       <h2 id="about-h" class="jh-label" data-rise>{j.aboutLabel}</h2>
       <p class="jx-statement" data-rise style="--k:1">{d.shortBio}</p>
+      <p class="jx-bio-more" data-rise style="--k:1.5">{d.shortBioMore}</p>
       <div class="jx-about-foot" data-rise style="--k:2">
         <div class="jx-about-act">
           <LinkButton tone="primary" href={href(ctx, 'about')}>{t.ui.aboutMore}<Arrow /></LinkButton>
@@ -96,8 +96,8 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
         </div>
       </div>
     </div>
-    <figure class="jx-portrait">
-      <div class="jx-mask" data-wipe>
+    <figure class="jx-portrait" data-rise>
+      <div class="jx-mask">
         <Img ctx={ctx} name={site.doctor.portrait} width={900} height={1100} sizes="(max-width: 48rem) 92vw, 32rem" />
       </div>
       <figcaption data-rise>
@@ -186,19 +186,9 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
               <p>{s.text}</p>
             </div>
           </div>
-          {i === 0 ? (
-            <div class="jv-media jv-ways">
-              <LinkButton tone="primary" href={book.href} external={book.external} newWindow={t.ui.newWindow}>{t.ui.book}<Arrow /></LinkButton>
-              <LinkButton tone="secondary" href={`tel:${site.contact.phoneHref}`}><Phone aria-hidden="true" /><span class="sr-only">{t.ui.callFull}: </span><span dir="ltr">{site.contact.phone}</span></LinkButton>
-              {wa && (
-                <LinkButton tone="whatsapp" href={wa} external newWindow={t.ui.newWindow}><WhatsAppIcon />{t.ui.whatsapp}</LinkButton>
-              )}
-            </div>
-          ) : (
-            <div class="jv-media" style={`--pos:${stepFocus[(i - 1) % stepFocus.length]}`}>
-              <Img ctx={ctx} name={stepImages[(i - 1) % stepImages.length]} decorative width={800} height={1000} sizes="(max-width: 48rem) 92vw, 18rem" />
-            </div>
-          )}
+          <div class="jv-media" style={`--pos:${stepFocus[i % stepFocus.length]}`}>
+            <Img ctx={ctx} name={stepImages[i % stepImages.length]} decorative width={800} height={1000} sizes="(max-width: 48rem) 92vw, 18rem" />
+          </div>
         </li>
       ))}
     </ol>
@@ -219,8 +209,12 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
       </div>
       <p class="jx-cred-quote">{d.philosophy}</p>
     </div>
+    <div class="jx-split jx-cred-body">
+      {site.doctor.credPhoto && <figure class="jx-cred-photo" data-rise>
+        <div class="jx-mask"><Img ctx={ctx} name={site.doctor.credPhoto} width={1000} height={1249} sizes="(max-width: 56rem) 92vw, 30rem" /></div>
+      </figure>}
     <div class="jx-ledger">
-      <div class="jx-group jx-split" data-rise>
+      <div class="jx-group" data-rise>
         <h3>{t.ui.credentialsTitle}</h3>
         <ul class="jx-rows" role="list">
           {d.education.map((e) => (
@@ -228,7 +222,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
           ))}
         </ul>
       </div>
-      {d.positions.length > 0 && <div class="jx-group jx-split" data-rise>
+      {d.positions.length > 0 && <div class="jx-group" data-rise>
         <h3>{t.ui.positionsTitle}</h3>
         <ul class="jx-rows" role="list">
           {d.positions.map((e) => (
@@ -236,14 +230,15 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
           ))}
         </ul>
       </div>}
-      <div class="jx-group jx-split" data-rise>
+      <div class="jx-group" data-rise>
         <h3>{t.ui.membershipsTitle}</h3>
         <ul class="jx-rows jx-rows-plain" role="list">{d.memberships.map((m) => <li set:html={latin(m, ctx.lang)} />)}</ul>
       </div>
-      {d.languages.length > 0 && <div class="jx-group jx-split" data-rise>
+      {d.languages.length > 0 && <div class="jx-group" data-rise>
         <h3>{t.ui.languagesSpoken}</h3>
         <ul class="jx-tags" role="list">{d.languages.map((l) => <li><span class={tag}>{l}</span></li>)}</ul>
       </div>}
+    </div>
     </div>
   </div>
 </section>
@@ -511,46 +506,21 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
       html:root:not([data-a11y-motion]) .jh-bg :global(img) { animation-timeline: auto, scroll(root); animation-range: normal, 0 100svh; }
     }
   }
-  @keyframes jh-parallax { to { translate: 0 10%; } }
+  /* The photo drifts down at about a third of the scroll speed, so it trails the page (parallax). */
+  @keyframes jh-parallax { to { translate: 0 30%; } }
 
   /* ==========================================================================
      2 · About
      ========================================================================== */
   .jx-about { position: relative; isolation: isolate; overflow: clip; padding-block: var(--j-sec); }
-  /* Big faded display word behind the section (the doctor's name). Drawn from an attribute, so it is
-     never read out or selected. Drifts sideways with the scroll. */
-  .jx-ghost {
-    --j-dir: 1;
-    position: absolute;
-    z-index: -1;
-    inset-block-start: clamp(1rem, 3vw, 3rem);
-    inset-inline: 0;
-    display: flex;
-    justify-content: center;
-    pointer-events: none;
-    user-select: none;
-  }
-  :global([dir='rtl']) .jx-ghost { --j-dir: -1; }
-  .jx-ghost::before {
-    content: attr(data-word);
-    flex: none;
-    font-size: clamp(4.5rem, 19vw, 19rem);
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: var(--j-tr-display);
-    white-space: nowrap;
-    color: oklch(90% 0.028 190);
-    -webkit-mask-image: linear-gradient(#000 15%, transparent 92%);
-    mask-image: linear-gradient(#000 15%, transparent 92%);
-  }
   .jx-about-grid {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: var(--space-2xl) var(--j-gap);
-    align-items: end;
-    padding-block-start: clamp(3rem, 8.5vw, 8.5rem);
+    align-items: start;
   }
   .jx-about-text { display: grid; gap: var(--space-l); }
+  .jx-bio-more { max-inline-size: 34em; color: var(--j-muted); font-size: var(--j-lead); line-height: var(--j-lh-lead); }
   .jx-statement {
     font-size: var(--j-statement);
     font-weight: var(--j-w-display);
@@ -571,8 +541,9 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
   .jx-about-act :global(.license) { display: flex; flex-wrap: wrap; gap: 0 1rem; color: var(--j-muted); font-size: var(--j-small); line-height: 1.5; }
   .jx-about-act :global(.license a) { color: var(--fg); min-block-size: 2.75rem; display: inline-flex; align-items: center; text-underline-offset: 0.3em; }
   .jx-portrait { display: grid; gap: var(--space-s); }
-  .jx-portrait .jx-mask { aspect-ratio: 4 / 5; }
-  .jx-portrait :global(img) { object-position: 50% 12%; }
+  .jx-portrait .jx-mask { aspect-ratio: 420 / 482; } /* the photo's own shape, so none of it is cropped */
+  /* Portrait: still, framed head and shoulders with a little room above the head. */
+  .jx-portrait .jx-mask :global(img) { object-position: 50% 0%; } /* on phones the frame is wider: keep the head */
   .jx-portrait figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--space-m); padding-inline: 0.25rem; }
   .jx-cap-n { font-weight: var(--j-w-strong); }
   .jx-cap-s { color: var(--j-muted); font-size: var(--j-small); }
@@ -710,15 +681,6 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
   .jv-copy p { color: var(--j-muted); max-inline-size: 30em; }
   .jv-media { position: relative; overflow: clip; border-radius: calc(var(--j-r-m) - 0.5rem); background: var(--jr-sage); }
   .jv-media :global(img) { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
-  .jv-ways {
-    --focus: oklch(50% 0.2 260);
-    display: grid;
-    align-content: center;
-    gap: var(--space-xs);
-    padding: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
-    background: var(--jr-yellow);
-  }
-  .jv-ways > :global(a) { inline-size: 100%; }
 
   .jv-end {
     display: flex;
@@ -759,7 +721,13 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
      ========================================================================== */
   .jx-cred { padding-block: 0 var(--j-sec); }
   .jx-cred-quote { font-size: var(--j-statement); font-weight: var(--j-w-display); line-height: calc(var(--j-lh-h3) + 0.03); letter-spacing: var(--j-tr-h3); max-inline-size: 20em; }
+  /* Photo in the title's column, ledger in the quote's column; the photo stays in view while the list scrolls. */
+  .jx-cred-body { align-items: start; }
+  .jx-cred-photo { position: sticky; inset-block-start: 7rem; margin: 0; }
+  .jx-cred-photo .jx-mask { aspect-ratio: 4 / 5; }
+  .jx-cred-photo :global(img) { object-position: 50% 30%; }
   .jx-ledger { border-block-end: 1px solid var(--j-hair); }
+  .jx-group { display: grid; gap: var(--space-m); }
   .jx-group { padding-block: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem); border-block-start: 1px solid var(--j-hair); }
   .jx-group h3 { font-family: var(--font-body); font-size: var(--j-body); font-weight: var(--j-w-strong); letter-spacing: 0; line-height: 1.5; color: var(--fg); }
   .jx-rows { display: grid; gap: var(--space-l); }
@@ -848,6 +816,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
     .jx-portrait .jx-mask { aspect-ratio: 5 / 4; }
     .jx-loc-photo .jx-mask { aspect-ratio: 16 / 10; }
     .jx-group.jx-split { gap: var(--space-s); }
+    .jx-cred-photo { position: static; inline-size: min(100%, 26rem); }
     .jv-progress { display: none; }
     .jv-steps { position: relative; padding-inline-start: 1.25rem; }
     .jv-steps::before, .jv-steps::after {
@@ -868,7 +837,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
     .jx-cards { grid-template-columns: minmax(0, 1fr); }
     .jx-card-art { aspect-ratio: 2 / 1; }
     .jv-step { grid-template-columns: minmax(0, 1fr); min-block-size: 0; }
-    .jv-step .jv-media:not(.jv-ways) { aspect-ratio: 3 / 2; order: -1; }
+    .jv-step .jv-media { aspect-ratio: 3 / 2; order: -1; }
     .jv-body { gap: var(--space-l); }
     .jx-entry { grid-template-columns: minmax(0, 1fr); }
     .jx-rows li { grid-template-columns: minmax(0, 1fr); }
@@ -909,8 +878,6 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
       :root.jh-js:not([data-a11y-motion]) [data-grow] { animation: jx-grow linear both; }
       html:root.jh-js:not([data-a11y-motion]) [data-grow] { animation-timeline: view(); animation-range: entry 0% entry 70%; }
 
-      :root.jh-js:not([data-a11y-motion]) .jx-ghost::before { animation: jx-drift linear both; }
-      html:root.jh-js:not([data-a11y-motion]) .jx-ghost::before { animation-timeline: view(); animation-range: cover 0% cover 100%; }
 
 
       :root.jh-js:not([data-a11y-motion]) .jx-card-art :global(.orb-spin) { animation: jx-turn linear both; }
@@ -927,11 +894,9 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
   @keyframes jx-settle { from { scale: 1.14; } }
   @keyframes jx-grow { from { transform: scale(0.93); } }
   @keyframes jx-par { from { translate: 0 -5%; } to { translate: 0 5%; } }
-  @keyframes jx-drift { from { translate: calc(var(--j-dir) * -7%) 0; } to { translate: calc(var(--j-dir) * 7%) 0; } }
   @keyframes jx-turn { from { rotate: -24deg; scale: 0.94; } to { rotate: 24deg; scale: 1.04; } }
 
   @media (forced-colors: active) {
     .jv-node-dot { forced-color-adjust: none; }
-    .jx-ghost { display: none; }
   }
 </style>

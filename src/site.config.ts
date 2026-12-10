@@ -30,6 +30,8 @@ export const site = {
     /** Keys in images below. */
     portrait: 'portrait-home',
     aboutPortrait: 'portrait-about',
+    /** Photo beside the home credentials list. '' hides it. */
+    credPhoto: 'ai-or-headlight-5',
   },
 
   contact: {
@@ -79,7 +81,8 @@ export const site = {
    * Alt texts live in src/content/he.ts → images.
    */
   images: {
-    'portrait-home': { src: '/images/01-home-portrait.webp', width: 830, height: 945 },
+    /** Swapped 2026-12-10 for the light-shirt photo Amit sent (420px only; ask Ory for the full-size file). The blue-background one is 01-home-portrait.webp. */
+    'portrait-home': { src: '/images/01b-home-portrait-light.webp', width: 420, height: 482 },
     'portrait-about': { src: '/images/02-about-portrait.webp', width: 1280, height: 1600 },
     'microscope-surgery': { src: '/images/03-microscope-surgery.webp', width: 864, height: 1080 },
     'conference-2021': { src: '/images/06-international-conference-2021.webp', width: 750, height: 960 },
@@ -90,6 +93,14 @@ export const site = {
     'operating-room': { src: '/images/05-operating-room.webp', width: 318, height: 211 },
     /** Unsplash License (free, no credit required): https://unsplash.com/photos/eVm3qlRnf_Y */
     'hero-playroom': { src: '/images/hero-playroom.webp', width: 2400, height: 1600, credit: 'Roman Kravtsov / Unsplash' },
+    /** Pexels License (free, no credit required): https://www.pexels.com/photo/7282613/ */
+    'step-call-mom': { src: '/images/step-call-mom.webp', width: 999, height: 1500, credit: 'Sarah Chai / Pexels' },
+    /** Pexels License: https://www.pexels.com/photo/32458407/ */
+    'step-drive-city': { src: '/images/step-drive-city.webp', width: 1000, height: 1333, credit: 'Ahmet Emre Usta / Pexels' },
+    /** Pexels License: https://www.pexels.com/photo/7447006/ */
+    'step-exam': { src: '/images/step-exam.webp', width: 1000, height: 1500, credit: 'Gustavo Fring / Pexels' },
+    /** Pexels License: https://www.pexels.com/photo/6210292/ */
+    'step-followup': { src: '/images/step-followup.webp', width: 1000, height: 1500, credit: 'Yan Krukau / Pexels' },
     /** AI-made operating-room images from Ory (the "ChatGPT Image" files). */
     'ai-or-portrait-1': { src: '/images/ai-or-portrait-1.webp', width: 1000, height: 1249 },
     'ai-or-portrait-2': { src: '/images/ai-or-portrait-2.webp', width: 1000, height: 1249 },

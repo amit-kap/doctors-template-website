@@ -151,9 +151,17 @@ html { scroll-padding-block: 6rem 5rem; }
   position: sticky;
   inset-block-start: 0;
   z-index: 40;
-  background: color-mix(in oklch, var(--bg) 92%, transparent);
+  background: color-mix(in srgb, var(--bg) 92%, transparent); /* srgb: mixing with transparent in oklch lost the hue and tinted the bar pink */
   backdrop-filter: blur(10px);
   border-block-end: 1px solid var(--line);
+  /* A soft shadow lifts the bar off the page once it scrolls. */
+  --header-shadow: 0 1px 0 oklch(23% 0.012 280 / 0.06), 0 8px 24px -12px oklch(23% 0.012 280 / 0.22);
+  box-shadow: var(--header-shadow);
+}
+/* Where the browser supports scroll-driven animation (no JavaScript), the shadow fades in over the first 64px of scroll. */
+@supports (animation-timeline: scroll()) {
+  .site-header { animation: header-lift linear both; animation-timeline: scroll(root); animation-range: 0 64px; }
+  @keyframes header-lift { from { box-shadow: none; } to { box-shadow: var(--header-shadow); } }
 }
 .header-row {
   display: flex;

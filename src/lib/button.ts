@@ -7,7 +7,7 @@
  *   primary   – dark pill, the main action (book, send)
  *   secondary – white pill with a thin border (call, maps, menu toggle)
  *   ghost     – no fill until hover (menu links)
- *   whatsapp  – secondary with the WhatsApp-green icon
+ *   whatsapp  – WhatsApp green with white text
  * Sizes:
  *   md   – text button
  *   icon – 48px round icon button
@@ -34,8 +34,8 @@ const tones: Record<BtnTone, string> = {
   primary: 'text-primary-foreground',
   secondary,
   ghost: 'text-foreground hover:bg-secondary',
-  // #128c7e: WhatsApp's own green, 4.1:1 on white (the icon needs 3:1).
-  whatsapp: cn(secondary, '[&_svg]:text-[#128c7e]'),
+  // #008069: WhatsApp's own button green. White text on it is 4.9:1 (AA); the brighter #25d366 is only 2:1 with white.
+  whatsapp: 'bg-[#008069] border-[#008069] text-white hover:bg-[#006e5a] hover:text-white',
 };
 
 export const btn = (tone: BtnTone = 'primary', size: BtnSize = 'md', extra?: string) =>

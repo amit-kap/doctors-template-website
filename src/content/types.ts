@@ -82,6 +82,8 @@ export interface Content {
     brandLine: string;
     intro: string;
     shortBio: string;
+    /** Second home paragraph under shortBio, in the same third person. */
+    shortBioMore: string;
     bio: string[];
     philosophy: string;
     /** Longer sections on the about page, e.g. "האני מאמין שלי". Empty list hides them. */

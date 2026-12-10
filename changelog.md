@@ -1,6 +1,14 @@
 # Changelog
 
 ## Unreleased
+- **T52** `ux` Visit steps get photos: a mom calling with her baby, a city road, a child's exam and a happy mom and son (Pexels, credits in site.config.ts); the step-1 button panel is gone.
+- **T51** `ux` Credentials photo: a tall surgery photo sits beside the lists, set as credPhoto in site.config.ts.
+- **T50** `ux` More space between sections on every page: both section spacing values went up about 25–30%.
+- **T49** `bug` Top bar matches the page colour: mixing with transparent in oklch lost the hue and tinted it pink.
+- **T48** `ux` Home about section: the "על המומחה" label is back, a second bio paragraph, text aligned to the top, a still portrait with a simple fade, and no floating name.
+- **T47** `ux` New home portrait: the light-shirt photo Amit sent, and the credentials label reads "אודות הרופא".
+- **T46** `ux` Parallax and shadow: the hero photo moves more, and the top bar gets a soft shadow once the page scrolls.
+- **T45** `ux` Green WhatsApp buttons: WhatsApp-style green (#008069) with white text.
 - **T44** `ux` One button style set: every button and button link uses src/lib/button.ts (primary, secondary, ghost, whatsapp), matching the top bar; WhatsApp buttons are white with the green icon.
 - **T43** `ux` Warm hero photo: a colourful kids' playroom from Unsplash (Roman Kravtsov, Unsplash License) replaces the operating-room image.
 - **T42** `ux` Simpler hero: the label has no dash before the area, the facts card under the buttons is gone, and the hero photo is set in site.config.ts.

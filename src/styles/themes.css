@@ -57,8 +57,8 @@
   --j-tr-label: 0.09em;
 
   /* Layout rhythm: two section paddings, one column gap, two radii, one hairline. */
-  --j-sec: clamp(4.5rem, 2.6rem + 7.6vw, 9.5rem);
-  --j-sec-s: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);
+  --j-sec: clamp(5.5rem, 3.2rem + 9.4vw, 12rem);
+  --j-sec-s: clamp(3.25rem, 2.1rem + 4.6vw, 6.5rem);
   --j-gap: clamp(1.5rem, 0.4rem + 4.4vw, 5.5rem);
   --j-inset: clamp(0.5rem, 0.2rem + 1vw, 1rem);
   --j-r-l: clamp(20px, 0.9rem + 1.1vw, 32px);
