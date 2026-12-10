@@ -10,12 +10,12 @@ const wa = whatsappHref();
 ---
 <div class="fab-contact" role="group" aria-label={t.appointment.title}>
   {wa && (
-    <LinkButton tone="wa" size="icon" class="border-2 border-[#075e54]" href={wa} external>
+    <LinkButton tone="whatsapp" size="fab" href={wa} external>
       <WhatsAppIcon class="size-6" />
       <span class="sr-only">{t.ui.whatsappFull} {t.ui.newWindow}</span>
     </LinkButton>
   )}
-  <LinkButton tone="dark" size="icon" href={`tel:${site.contact.phoneHref}`}>
+  <LinkButton tone="primary" size="fab" href={`tel:${site.contact.phoneHref}`}>
     <Phone className="size-6" aria-hidden="true" />
     <span class="sr-only">{t.ui.callFull}</span>
   </LinkButton>

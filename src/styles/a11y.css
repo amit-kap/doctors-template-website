@@ -157,4 +157,4 @@ html[data-a11y-focus] :focus {
 /* High contrast: the current menu item drops Journey's light sage fill (white text on it was unreadable) and is marked by a thick underline. */
 html[data-a11y-contrast][data-a11y-contrast] :is(.nav-list a, .btn-book)[aria-current] { background: transparent; color: var(--fg); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
 html[data-a11y-contrast][data-a11y-contrast] .jh-bg::after { background: oklch(0% 0 none / 0.8); }
-html[data-a11y-contrast][data-a11y-contrast] a[data-tone='line'] { background: black; }
+html[data-a11y-contrast][data-a11y-contrast] a[data-tone='secondary'] { background: black; }

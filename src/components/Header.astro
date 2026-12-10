@@ -2,8 +2,7 @@
 import { site } from '../site.config';
 import { href, BASE, type Ctx, type PageId, bookLink } from '../i18n';
 import { CalendarDays, Menu, X } from 'lucide-react';
-import { buttonVariants } from '@amit-kap/glaze/components/button';
-import { cn } from '@amit-kap/glaze/lib/utils';
+import { btn } from '../lib/button';
 import LinkButton from './LinkButton.astro';
 
 interface Props { ctx: Ctx }
@@ -38,10 +37,10 @@ const book = bookLink(ctx);
     </nav>
 
     <div class="header-actions">
-      <LinkButton class="btn-book" size="pill" aria-current={ctx.page === 'appointment' && !book.external ? 'page' : undefined} href={book.href} external={book.external} newWindow={t.ui.newWindow}>
+      <LinkButton class="btn-book" aria-current={ctx.page === 'appointment' && !book.external ? 'page' : undefined} href={book.href} external={book.external} newWindow={t.ui.newWindow}>
         <CalendarDays aria-hidden="true" /><span>{t.ui.book}</span>
       </LinkButton>
-      <button class={cn(buttonVariants({ variant: 'outline', size: 'icon-lg' }), 'menu-toggle size-12 rounded-full bg-card hover:bg-card')} type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+      <button class={btn('secondary', 'icon', 'menu-toggle')} type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
         <Menu className="i-open" aria-hidden="true" />
         <X className="i-close" aria-hidden="true" />
         <span class="sr-only">{t.ui.menu}</span>

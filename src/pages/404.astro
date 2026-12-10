@@ -11,6 +11,6 @@ const ctx: Ctx = { lang, page: 'home', t };
   <section class="wrap page-head stack">
     <h1>{t.ui.notFoundTitle}</h1>
     <p class="lead">{t.ui.notFoundText}</p>
-    <p><LinkButton class="btn-cta" size="default" href={href(ctx, 'home')}>{t.ui.backHome}</LinkButton></p>
+    <p><LinkButton href={href(ctx, 'home')}>{t.ui.backHome}</LinkButton></p>
   </section>
 </Base>

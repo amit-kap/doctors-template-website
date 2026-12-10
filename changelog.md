@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **T44** `ux` One button style set: every button and button link uses src/lib/button.ts (primary, secondary, ghost, whatsapp), matching the top bar; WhatsApp buttons are white with the green icon.
 - **T43** `ux` Warm hero photo: a colourful kids' playroom from Unsplash (Roman Kravtsov, Unsplash License) replaces the operating-room image.
 - **T42** `ux` Simpler hero: the label has no dash before the area, the facts card under the buttons is gone, and the hero photo is set in site.config.ts.
 - **T41** `ux` Home hero is about the clinic again: label, "אף אוזן גרון לילדים" headline and a clinic paragraph, so it no longer repeats the doctor bio below it.

@@ -28,11 +28,11 @@ const wa = whatsappHref();
     <h1 id="jp-h1" class="jp-h1">{a.title}</h1>
     <p class="jp-lead">{a.intro}</p>
     <div class="jp-pills">
-      <LinkButton tone="line" href={`tel:${site.contact.phoneHref}`}><Phone aria-hidden="true" /><span class="sr-only">{t.ui.callFull}: </span><span dir="ltr">{site.contact.phone}</span></LinkButton>
+      <LinkButton tone="secondary" href={`tel:${site.contact.phoneHref}`}><Phone aria-hidden="true" /><span class="sr-only">{t.ui.callFull}: </span><span dir="ltr">{site.contact.phone}</span></LinkButton>
       {wa && (
-        <LinkButton tone="wa" href={wa} external newWindow={t.ui.newWindow}><WhatsAppIcon />{t.ui.whatsapp}</LinkButton>
+        <LinkButton tone="whatsapp" href={wa} external newWindow={t.ui.newWindow}><WhatsAppIcon />{t.ui.whatsapp}</LinkButton>
       )}
-      <LinkButton tone="line" href={`mailto:${site.contact.email}`}><Mail aria-hidden="true" /><span class="sr-only">{t.ui.email}: </span><span dir="ltr">{site.contact.email}</span></LinkButton>
+      <LinkButton tone="secondary" href={`mailto:${site.contact.email}`}><Mail aria-hidden="true" /><span class="sr-only">{t.ui.email}: </span><span dir="ltr">{site.contact.email}</span></LinkButton>
     </div>
   </div>
 </section>
@@ -43,7 +43,7 @@ const wa = whatsappHref();
       {book.external ? (
         <div class="jp-ext">
           <h2>{a.externalTitle}</h2>
-          <LinkButton tone="dark" href={book.href} external newWindow={t.ui.newWindow}>{a.externalText}<Arrow /></LinkButton>
+          <LinkButton tone="primary" href={book.href} external newWindow={t.ui.newWindow}>{a.externalText}<Arrow /></LinkButton>
         </div>
       ) : <AppointmentForm ctx={ctx} />}
     </div>
@@ -53,8 +53,8 @@ const wa = whatsappHref();
         <p class="jp-big">{t.address.street}, {t.address.city}</p>
         {t.address.notes && <p class="jp-muted">{t.address.notes}</p>}
         <div class="jp-pills">
-          <LinkButton tone="dark" href={wazeHref()} external newWindow={t.ui.newWindow}>{t.ui.openWaze}<Arrow /></LinkButton>
-          <LinkButton tone="line" href={mapsHref()} external newWindow={t.ui.newWindow}>{t.ui.openMaps}<Arrow /></LinkButton>
+          <LinkButton tone="primary" href={wazeHref()} external newWindow={t.ui.newWindow}>{t.ui.openWaze}<Arrow /></LinkButton>
+          <LinkButton tone="secondary" href={mapsHref()} external newWindow={t.ui.newWindow}>{t.ui.openMaps}<Arrow /></LinkButton>
         </div>
       </div>
       {site.hours.length > 0 && (
@@ -90,7 +90,6 @@ const wa = whatsappHref();
   .jp-form :global(.appt-title), .jp-ext h2 { font-size: var(--j-h3); font-weight: var(--j-w-strong); line-height: var(--j-lh-h3); letter-spacing: var(--j-tr-h3); }
   .jp-form :global(.field label) { font-weight: var(--j-w-strong); }
   .jp-form :global(.appt-notice) { border-radius: var(--j-r-m); background: var(--jr-sage); color: var(--fg); }
-  .jp-form :global(.appt-submit) { border-radius: 999px; background: var(--fg); color: #fff; }
   .jp-ext { display: grid; gap: var(--space-l); justify-items: start; }
 
   .jp-side { display: grid; border-block-end: 1px solid var(--j-hair); }

@@ -146,22 +146,6 @@ html { scroll-padding-block: 6rem 5rem; }
 /* Latin runs inside Hebrew text (3.1.2) */
 .lt { unicode-bidi: isolate; }
 
-/* Call-to-action size for a Glaze button on a page (form submit, 404): the site's 44px target, pill. */
-.btn-cta {
-  block-size: auto;
-  min-block-size: 2.75rem;
-  padding-block: 0.55em;
-  padding-inline: 1.25em;
-  border-width: 2px;
-  font-size: var(--step-0);
-  font-weight: 600;
-  line-height: 1.2;
-  /* Wraps instead of widening its column when text is enlarged. */
-  flex-shrink: 1;
-  max-inline-size: 100%;
-  white-space: normal;
-}
-
 /* ---------- Header ---------- */
 .site-header {
   position: sticky;
@@ -204,7 +188,7 @@ html[style*='--a11y-scale'] .brand { min-inline-size: 0; }
 /* The book button links to the appointment page, so the menu repeats it only on phones, where that button is hidden. */
 .nav-appt { display: none; }
 /* Accessibility settings opener (on the accessibility statement page). */
-.a11y-open { display: inline-flex; align-items: center; gap: 0.6em; font: inherit; }
+.a11y-open { gap: 0.6em; }
 .a11y-open svg { inline-size: 1.4em; block-size: 1.4em; }
 .menu-toggle svg { inline-size: 1.4rem; block-size: 1.4rem; }
 

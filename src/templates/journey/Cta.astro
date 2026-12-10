@@ -22,10 +22,10 @@ const book = bookLink(ctx);
         <p>{j.ctaText}</p>
       </div>
       <div class="jc-pills">
-        <LinkButton tone="dark" href={book.href} external={book.external} newWindow={t.ui.newWindow}>{j.bookFirst}<Arrow /></LinkButton>
-        <LinkButton tone="line" href={`tel:${site.contact.phoneHref}`}><Phone aria-hidden="true" /><span class="sr-only">{t.ui.callFull}: </span><span dir="ltr">{site.contact.phone}</span></LinkButton>
+        <LinkButton tone="primary" href={book.href} external={book.external} newWindow={t.ui.newWindow}>{j.bookFirst}<Arrow /></LinkButton>
+        <LinkButton tone="secondary" href={`tel:${site.contact.phoneHref}`}><Phone aria-hidden="true" /><span class="sr-only">{t.ui.callFull}: </span><span dir="ltr">{site.contact.phone}</span></LinkButton>
         {wa && (
-          <LinkButton tone="wa" href={wa} external newWindow={t.ui.newWindow}><WhatsAppIcon />{t.ui.whatsapp}</LinkButton>
+          <LinkButton tone="whatsapp" href={wa} external newWindow={t.ui.newWindow}><WhatsAppIcon />{t.ui.whatsapp}</LinkButton>
         )}
       </div>
     </div>

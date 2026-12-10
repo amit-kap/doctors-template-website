@@ -7,7 +7,7 @@
 import { site } from '../site.config';
 import { href, type Ctx } from '../i18n';
 import { Field, FieldLabel, FieldDescription } from '@amit-kap/glaze/components/field';
-import { Button } from '@amit-kap/glaze/components/button';
+import { btn } from '../lib/button';
 import { Input } from '@amit-kap/glaze/components/input';
 import { NativeSelect } from '@amit-kap/glaze/components/native-select';
 interface Props { ctx: Ctx }
@@ -76,7 +76,7 @@ const a = t.appointment;
     <input id="f-hp" name="website_hp" type="text" tabindex="-1" autocomplete="off" />
   </div>
 
-  <Button type="submit" className="btn-cta appt-submit">{a.submit}</Button>
+  <button type="submit" class={btn('primary', 'md', 'appt-submit')}>{a.submit}</button>
 </form>
 
 <style>

@@ -27,7 +27,7 @@ import LinkButton from '../components/LinkButton.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import { Phone, Check, X } from 'lucide-react';
 import { badgeVariants } from '@amit-kap/glaze/components/badge';
-import { buttonVariants } from '@amit-kap/glaze/components/button';
+import { btn } from '../lib/button';
 import { cn } from '@amit-kap/glaze/lib/utils';
 import Arrow from './journey/Arrow.astro';
 import Orb from './journey/Orb.astro';
@@ -40,7 +40,7 @@ const j = t.journey;
 const wa = whatsappHref();
 const book = bookLink(ctx);
 const tag = cn(badgeVariants({ variant: 'secondary' }), 'h-auto px-4 py-1.5 text-caption font-strong whitespace-normal');
-const chip = cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'shrink max-w-full whitespace-normal text-start py-2 h-auto min-h-11 rounded-full px-5 gap-2.5 font-strong bg-transparent border-foreground/35 hover:border-foreground');
+const chip = btn('secondary', 'md', 'text-start');
 const steps = t.visit;
 const phases = j.pathPhases ?? [];
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -72,10 +72,10 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
       </h1>
       <p class="jh-intro jh-in" style="--d:1">{j.heroIntro}</p>
       <div class="jh-cta jh-in" style="--d:2">
-        <LinkButton tone="dark" href={book.href} external={book.external} newWindow={t.ui.newWindow}>{j.bookFirst}<Arrow /></LinkButton>
-        <LinkButton tone="line" href={`tel:${site.contact.phoneHref}`}><Phone aria-hidden="true" /><span class="sr-only">{t.ui.callFull}: </span><span dir="ltr">{site.contact.phone}</span></LinkButton>
+        <LinkButton tone="primary" href={book.href} external={book.external} newWindow={t.ui.newWindow}>{j.bookFirst}<Arrow /></LinkButton>
+        <LinkButton tone="secondary" href={`tel:${site.contact.phoneHref}`}><Phone aria-hidden="true" /><span class="sr-only">{t.ui.callFull}: </span><span dir="ltr">{site.contact.phone}</span></LinkButton>
         {wa && (
-          <LinkButton tone="wa" href={wa} external newWindow={t.ui.newWindow}><WhatsAppIcon />{t.ui.whatsapp}</LinkButton>
+          <LinkButton tone="whatsapp" href={wa} external newWindow={t.ui.newWindow}><WhatsAppIcon />{t.ui.whatsapp}</LinkButton>
         )}
       </div>
     </div>
@@ -91,7 +91,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
       <p class="jx-statement" data-rise style="--k:1">{d.shortBio}</p>
       <div class="jx-about-foot" data-rise style="--k:2">
         <div class="jx-about-act">
-          <LinkButton tone="dark" href={href(ctx, 'about')}>{t.ui.aboutMore}<Arrow /></LinkButton>
+          <LinkButton tone="primary" href={href(ctx, 'about')}>{t.ui.aboutMore}<Arrow /></LinkButton>
           <License ctx={ctx} />
         </div>
       </div>
@@ -188,10 +188,10 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
           </div>
           {i === 0 ? (
             <div class="jv-media jv-ways">
-              <LinkButton tone="dark" href={book.href} external={book.external} newWindow={t.ui.newWindow}>{t.ui.book}<Arrow /></LinkButton>
-              <LinkButton tone="line" href={`tel:${site.contact.phoneHref}`}><Phone aria-hidden="true" /><span class="sr-only">{t.ui.callFull}: </span><span dir="ltr">{site.contact.phone}</span></LinkButton>
+              <LinkButton tone="primary" href={book.href} external={book.external} newWindow={t.ui.newWindow}>{t.ui.book}<Arrow /></LinkButton>
+              <LinkButton tone="secondary" href={`tel:${site.contact.phoneHref}`}><Phone aria-hidden="true" /><span class="sr-only">{t.ui.callFull}: </span><span dir="ltr">{site.contact.phone}</span></LinkButton>
               {wa && (
-                <LinkButton tone="line" href={wa} external newWindow={t.ui.newWindow}><WhatsAppIcon />{t.ui.whatsapp}</LinkButton>
+                <LinkButton tone="whatsapp" href={wa} external newWindow={t.ui.newWindow}><WhatsAppIcon />{t.ui.whatsapp}</LinkButton>
               )}
             </div>
           ) : (
@@ -206,7 +206,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
 
   <div class="wrap jv-end" data-rise>
     <p>{j.pathEnd}</p>
-    <LinkButton tone="dark" href={book.href} external={book.external} newWindow={t.ui.newWindow}>{j.bookFirst}<Arrow /></LinkButton>
+    <LinkButton tone="primary" href={book.href} external={book.external} newWindow={t.ui.newWindow}>{j.bookFirst}<Arrow /></LinkButton>
   </div>
 </section>
 
@@ -281,8 +281,8 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
             <p class="jx-big">{t.address.street}, {t.address.city}</p>
             {t.address.notes && <p class="jx-muted">{t.address.notes}</p>}
             <div class="jx-pills">
-              <LinkButton tone="dark" href={wazeHref()} external newWindow={t.ui.newWindow}>{t.ui.openWaze}<Arrow /></LinkButton>
-              <LinkButton tone="line" href={mapsHref()} external newWindow={t.ui.newWindow}>{t.ui.openMaps}<Arrow /></LinkButton>
+              <LinkButton tone="primary" href={wazeHref()} external newWindow={t.ui.newWindow}>{t.ui.openWaze}<Arrow /></LinkButton>
+              <LinkButton tone="secondary" href={mapsHref()} external newWindow={t.ui.newWindow}>{t.ui.openMaps}<Arrow /></LinkButton>
             </div>
           </div>
         </div>
@@ -320,10 +320,10 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
       <h2 id="cta-h" data-rise style="--k:1">{j.ctaTitle}</h2>
       <p class="jx-cta-text" data-rise style="--k:2">{j.ctaText}</p>
       <div class="jx-pills" data-rise style="--k:3">
-        <LinkButton tone="dark" href={book.href} external={book.external} newWindow={t.ui.newWindow}>{j.bookFirst}<Arrow /></LinkButton>
-        <LinkButton tone="line" href={`tel:${site.contact.phoneHref}`}><Phone aria-hidden="true" /><span class="sr-only">{t.ui.callFull}: </span><span dir="ltr">{site.contact.phone}</span></LinkButton>
+        <LinkButton tone="primary" href={book.href} external={book.external} newWindow={t.ui.newWindow}>{j.bookFirst}<Arrow /></LinkButton>
+        <LinkButton tone="secondary" href={`tel:${site.contact.phoneHref}`}><Phone aria-hidden="true" /><span class="sr-only">{t.ui.callFull}: </span><span dir="ltr">{site.contact.phone}</span></LinkButton>
         {wa && (
-          <LinkButton tone="line" href={wa} external newWindow={t.ui.newWindow}><WhatsAppIcon />{t.ui.whatsapp}</LinkButton>
+          <LinkButton tone="whatsapp" href={wa} external newWindow={t.ui.newWindow}><WhatsAppIcon />{t.ui.whatsapp}</LinkButton>
         )}
       </div>
     </div>
@@ -493,7 +493,6 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
   .jh-line > span { display: inline-block; }
   .jh-intro { max-inline-size: 33em; color: var(--fg); font-size: var(--j-lead); line-height: var(--j-lh-lead); }
   .jh-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs); margin-block-start: var(--space-xs); }
-  .jh-cta > :global([data-tone='line']) { background: oklch(100% 0 none / 0.78); }
 
 
   /* Hero motion: lines rise from behind a mask, then the rest follows; the photo settles and drifts slowly on scroll. */
@@ -719,7 +718,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
     padding: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
     background: var(--jr-yellow);
   }
-  .jv-ways > :global(a) { inline-size: 100%; padding-inline: 0.9em; }
+  .jv-ways > :global(a) { inline-size: 100%; }
 
   .jv-end {
     display: flex;
@@ -880,7 +879,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
     .jh-body .jh-label { justify-content: flex-start; }
     .jh-cta { inline-size: 100%; justify-content: flex-start; }
     .jh-cta > :global(a) { flex: 1 1 8.5rem; padding-inline: 0.75em; }
-    .jh-cta > :global([data-tone='dark']) { flex-basis: 100%; }
+    .jh-cta > :global([data-tone='primary']) { flex-basis: 100%; }
     .jx-pills { display: grid; inline-size: 100%; }
     .jx-pills > :global(a) { inline-size: 100%; }
     .jx-portrait .jx-mask { aspect-ratio: 1; }
