@@ -38,7 +38,7 @@ export const site = {
     phone: '055-2636320',
     phoneHref: '+972552636320',
     whatsapp: '972552636320', // digits only, or '' to hide
-    email: 'clinic@example.co.il', // PLACEHOLDER
+    email: 'drorymadgar@gmail.com',
     /** External booking system (Doctoronline, Calendly, Zimmer…). '' = use the built-in request form. */
     bookingUrl: '',
     /** Name of that booking system, for documentation only (not shown yet): 'Medform', 'Klinix', 'Tipulog'. */
@@ -53,17 +53,17 @@ export const site = {
 
   accessibility: {
     /** Required by regulation 35: name and contact of the accessibility coordinator. */
-    coordinatorPhone: '055-2636320', // the clinic phone; confirm with Ory
-    coordinatorEmail: 'access@example.co.il', // PLACEHOLDER
+    coordinatorPhone: '055-2636320', // Ory is the coordinator (his email, 2026-12-11)
+    coordinatorEmail: 'drorymadgar@gmail.com',
     /** Date the accessibility statement was last reviewed (YYYY-MM-DD). */
-    statementUpdated: '2026-11-24',
+    statementUpdated: '2026-12-12',
     /** Physical clinic accessibility – shown in the statement and contact page. */
     physical: {
-      stepFreeEntrance: true,
+      stepFreeEntrance: true, // not confirmed by Ory yet
       elevator: true,
       accessibleParking: true,
-      accessibleRestroom: false,
-      hearingLoop: false,
+      accessibleRestroom: true,
+      hearingLoop: true, // a Sonova hearing-assist system
       serviceAnimalsWelcome: true,
     },
   },
@@ -88,9 +88,6 @@ export const site = {
     'conference-2021': { src: '/images/06-international-conference-2021.webp', width: 750, height: 960 },
     'conference-lecture': { src: '/images/07-conference-lecture.webp', width: 830, height: 1137 },
     'microtia-lecture': { src: '/images/08-microtia-lecture-2019.webp', width: 1250, height: 980 },
-    /** 04 and 05 are cut from ref/assets/preview.jpg until Ory sends the full-size files (T25). */
-    'surgical-team': { src: '/images/04-surgical-team.webp', width: 318, height: 211 },
-    'operating-room': { src: '/images/05-operating-room.webp', width: 318, height: 211 },
     /** Unsplash License (free, no credit required): https://unsplash.com/photos/eVm3qlRnf_Y */
     'hero-playroom': { src: '/images/hero-playroom.webp', width: 2400, height: 1600, credit: 'Roman Kravtsov / Unsplash' },
     /** Pexels License (free, no credit required): https://www.pexels.com/photo/7282613/ */

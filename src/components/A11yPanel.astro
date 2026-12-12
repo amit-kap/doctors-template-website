@@ -7,7 +7,7 @@
  */
 import { href, type Ctx } from '../i18n';
 import { buttonVariants } from '@amit-kap/glaze/components/button';
-import { Blend, CirclePause, Contrast, Focus, Link, MoveHorizontal, RotateCcw, Type, X } from 'lucide-react';
+import { Accessibility, Blend, CirclePause, Contrast, Focus, Link, MoveHorizontal, RotateCcw, Type, X } from 'lucide-react';
 interface Props { ctx: Ctx }
 const { ctx } = Astro.props;
 const { a11y } = ctx.t;
@@ -26,6 +26,12 @@ const toggles = [
   { key: 'focus', icon: Focus, label: a11y.focus },
 ];
 ---
+
+<!-- Side button on every page (Ory asked for one, 2026-12-11). Sits at the inline start, opposite the contact buttons. -->
+<button class={btn('default', 'icon', 'a11y-fab size-14 rounded-pill [&_svg]:size-7!')} type="button" aria-haspopup="dialog" aria-controls="a11y-dialog" data-a11y-open>
+  <Accessibility aria-hidden="true" />
+  <span class="visually-hidden">{a11y.open}</span>
+</button>
 
 <dialog
   data-ui

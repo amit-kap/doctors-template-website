@@ -8,7 +8,7 @@ import type { Topic } from './types';
 export const surgeries: Topic[] = [
   {
     "slug": "tonsils",
-    "image": "surgical-team",
+    "image": "ai-or-portrait-2",
     "title": "כריתת שקדים והקטנת שקדים בילדים",
     "intro": [
       {
@@ -151,7 +151,7 @@ export const surgeries: Topic[] = [
   },
   {
     "slug": "adenoids",
-    "image": "operating-room",
+    "image": "ai-or-headlight-5",
     "title": "ניתוח שקד שלישי בילדים – אדנואידקטומיה",
     "intro": [
       {
@@ -583,7 +583,7 @@ export const surgeries: Topic[] = [
   },
   {
     "slug": "tongue-tie",
-    "image": "operating-room",
+    "image": "ai-or-portrait-1",
     "title": "לשון קשורה בילדים ובתינוקות – אבחון וטיפול",
     "intro": [
       {
@@ -740,7 +740,7 @@ export const surgeries: Topic[] = [
   },
   {
     "slug": "thyroglossal-cyst",
-    "image": "surgical-team",
+    "image": "ai-or-microscope-4",
     "title": "ציסטה תירוגלוסלית בילדים – אבחון וטיפול ניתוחי",
     "intro": [
       {
@@ -899,7 +899,7 @@ export const surgeries: Topic[] = [
   },
   {
     "slug": "branchial-cyst",
-    "image": "surgical-team",
+    "image": "ai-or-portrait-2",
     "title": "ציסטה ברנכיאלית בילדים – גוש מולד בצוואר",
     "intro": [
       {

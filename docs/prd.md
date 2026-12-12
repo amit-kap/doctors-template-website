@@ -13,7 +13,7 @@ A developer or agent can launch a compliant two-language clinic site in under a 
 1. A new patient lands on the home page and sees, above the fold: specialty, one "book a first appointment" button, call/WhatsApp, address and today's hours.
 2. Reads about the doctor and the services.
 3. Books: phone, WhatsApp, request form or external booking link.
-4. Anyone can open the accessibility panel or statement from every page.
+4. Anyone can open the accessibility panel from a fixed side button on every page (bottom, inline start; added 2026-12-12 at Ory's request), and the statement from the footer.
 
 ## Included
 - One layout: Journey (chosen 2026-12-10). Landing, Profile and Family were removed.
