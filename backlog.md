@@ -57,7 +57,7 @@ Goal: The Journey design is finished for Ory Madgar's clinic and the site goes l
 
 ## Parked
 
-### Simple CMS
+### M4 Simple CMS
 Goal: The clinic edits its own texts and photos in a very simple editor, without touching files.
 
 - **T6** `feat` **Add a very simple CMS**
