@@ -42,6 +42,8 @@ export interface Content {
     directions: string;
     openWaze: string;
     openMaps: string;
+    /** Accessible name of the embedded map (iframe title). */
+    mapTitle: string;
     licenseLabel: string;
     specialistLicenseLabel: string;
     verifyLicense: string;

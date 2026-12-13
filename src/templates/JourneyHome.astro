@@ -17,7 +17,7 @@
  * No testimonials, numbers, prices or superlatives (Physicians Regulations, Prohibited Advertising, 2008).
  */
 import { site } from '../site.config';
-import { BASE, href, latin, whatsappHref, wazeHref, mapsHref, type Ctx, bookLink } from '../i18n';
+import { BASE, href, latin, whatsappHref, wazeHref, mapsHref, mapsEmbedSrc, mapsStaticSrc, type Ctx, bookLink } from '../i18n';
 import Img from '../components/Img.astro';
 import OpenNow from '../components/OpenNow.astro';
 import Hours from '../components/Hours.astro';
@@ -264,11 +264,19 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
       <h2 id="loc-h" class="jx-h2">{t.ui.directions}</h2>
     </div>
     <div class="jx-split jx-loc-grid">
-      <figure class="jx-loc-photo">
-        <div class="jx-mask" data-wipe data-par>
-          <Img ctx={ctx} name="ai-or-microscope-3" decorative width={1200} height={1500} sizes="(max-width: 56rem) 92vw, 30rem" />
+      <div class="jx-loc-photo">
+        <!-- Google map (decisions.md): a static image when a key is set, else the live embed. No parallax: it would crop Google's logo. -->
+        <div class="jx-mask" data-wipe>
+          {site.contact.mapsStaticKey ? (
+            <picture>
+              <source media="(max-width: 56rem)" srcset={mapsStaticSrc(ctx.lang, 480, 480)} />
+              <img src={mapsStaticSrc(ctx.lang, 480, 600)} alt={t.ui.mapTitle} width="480" height="600" loading="lazy" decoding="async" />
+            </picture>
+          ) : (
+            <iframe class="jx-map" src={mapsEmbedSrc(ctx.lang)} title={t.ui.mapTitle} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          )}
         </div>
-      </figure>
+      </div>
       <div class="jx-book">
         <div class="jx-entry" data-rise>
           <h3>{t.ui.address}</h3>
@@ -751,7 +759,8 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
      ========================================================================== */
   .jx-loc { padding-block: var(--j-sec); }
   .jx-loc-photo .jx-mask { aspect-ratio: 4 / 5; }
-  .jx-loc-photo :global(img) { object-position: 42% 50%; }
+  /* Fills the frame exactly, so Google centres the pin in it. Google's own card and controls stay as they are. */
+  .jx-map { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border: 0; }
   .jx-book { display: grid; border-block-end: 1px solid var(--j-hair); }
   .jx-entry { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: var(--space-s) var(--space-l); padding-block: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem); border-block-start: 1px solid var(--j-hair); }
   .jx-entry:focus { outline: none; }
@@ -814,7 +823,7 @@ const alternatives = t.statement.physicalAlternatives as Partial<Record<string, 
     .jx-about-grid { align-items: start; }
     .jx-portrait { order: -1; }
     .jx-portrait .jx-mask { aspect-ratio: 5 / 4; }
-    .jx-loc-photo .jx-mask { aspect-ratio: 16 / 10; }
+    .jx-loc-photo .jx-mask { aspect-ratio: 1 / 1; }
     .jx-group.jx-split { gap: var(--space-s); }
     .jx-cred-photo { position: static; inline-size: min(100%, 26rem); }
     .jv-progress { display: none; }

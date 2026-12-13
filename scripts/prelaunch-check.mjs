@@ -28,6 +28,9 @@ const ADS = [
   ['אחוזי הצלחה', 'success rates need Ministry approval'], ['success rate', 'success rates need Ministry approval'],
 ];
 
+if (/mapsStaticKey: ''/.test(readFileSync(join(root, 'src/site.config.ts'), 'utf8')))
+  warnings.push('src/site.config.ts  mapsStaticKey is empty: the home page shows the live Google map with its controls');
+
 for (const f of files) {
   const lines = readFileSync(join(root, f), 'utf8').split('\n');
   lines.forEach((line, i) => {

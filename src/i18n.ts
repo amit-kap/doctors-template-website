@@ -49,6 +49,15 @@ export const whatsappHref = (text = '') =>
 
 export const mapsHref = () =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.contact.mapsQuery)}`;
+/** Google Maps embed (no API key). Loads Google's map in an iframe. */
+export const mapsEmbedSrc = (lang: string) =>
+  `https://maps.google.com/maps?q=${encodeURIComponent(site.contact.mapsQuery)}&z=17&hl=${lang}&output=embed`;
+/** Google Static Maps image: our own pin, no controls, shop labels hidden. Size is in CSS pixels (max 640), scale 2 for sharp screens. */
+export const mapsStaticSrc = (lang: string, w: number, h: number) => {
+  const q = encodeURIComponent(site.contact.mapsQuery);
+  return `https://maps.googleapis.com/maps/api/staticmap?center=${q}&zoom=${site.contact.mapZoom}&size=${w}x${h}&scale=2`
+    + `&language=${lang}&markers=color:0x1b1b1f%7C${q}&style=feature:poi.business%7Cvisibility:off&key=${site.contact.mapsStaticKey}`;
+};
 export const wazeHref = () => `https://waze.com/ul?q=${encodeURIComponent(site.contact.mapsQuery)}&navigate=yes`;
 export const registerHref = () => 'https://www.gov.il/he/service/licensed-medical-practitioners';
 

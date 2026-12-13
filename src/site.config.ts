@@ -29,7 +29,7 @@ export const site = {
     specialistLicenseNumber: '',
     /** Keys in images below. */
     portrait: 'portrait-home',
-    aboutPortrait: 'portrait-about',
+    aboutPortrait: 'ai-or-portrait-2', // AI operating-room photo (Amit, 2026-12-13); the suit photo is portrait-about
     /** Photo beside the home credentials list. '' hides it. */
     credPhoto: 'ai-or-headlight-5',
   },
@@ -45,7 +45,11 @@ export const site = {
     bookingProvider: '',
     /** Where the request form posts. Formspree / Web3Forms / own endpoint. '' = opens an email draft. */
     formEndpoint: '',
-    mapsQuery: 'ברודצקי 40, תל אביב', // used for Google Maps / Waze links
+    mapsQuery: 'מרכז רפואי רמת אביב, איינשטיין 40, תל אביב', // used for Google Maps / Waze links and the map
+    /** Google Static Maps API key (public by design: restrict it to the site's domain in Google Cloud).
+     *  Set: the home page shows a static map with no controls. '' = the live Google Maps embed instead. */
+    mapsStaticKey: '',
+    mapZoom: 17,
   },
 
   /** Opening hours, 0 = Sunday … 6 = Saturday, 24h strings, e.g. { day: 0, open: '08:00', close: '16:00' }. [] hides hours everywhere (Ory asked to hide them). */
