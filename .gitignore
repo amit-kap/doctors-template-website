@@ -4,3 +4,6 @@ dist
 .DS_Store
 .taste-skill/
 .impeccable/
+test-results/
+test-report/
+playwright/.cache/

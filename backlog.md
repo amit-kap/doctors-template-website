@@ -7,12 +7,6 @@
 ### M6 v2 design
 Goal: The site looks and moves like the v2 Duet design on every page at 1440 and 390, with 0 axe violations. Spec: docs/v2-plan.md
 
-- **T53** `chore` **v2 tokens and type**
-
-  Replace the v1 sage theme with the v2 colours, type, radii, side margins and panel width as CSS custom properties in `src/styles/`. Values come from the v2 Duet page.
-
-  Done when: `npm run check && npm run build` passes and every colour pair in use passes AA contrast.
-
 - **T54** `feat` **Graphic kit components**
 
   One set of arch, disc, orbit and markers, and the four compositions from the graphic-language sheet, written with logical properties. Every page uses this one kit.

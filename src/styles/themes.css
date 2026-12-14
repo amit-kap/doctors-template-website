@@ -27,14 +27,14 @@
   --radius-s: 12px;
   --btn-radius: 999px;
   --shadow: 0 1px 2px oklch(23% 0.012 280 / 0.05), 0 18px 40px -24px oklch(23% 0.012 280 / 0.25);
-  --font-body: 'Heebo Variable', 'Heebo', system-ui, sans-serif;
-  --font-display: 'Heebo Variable', 'Heebo', system-ui, sans-serif;
+  --font-body: var(--v2-font);
+  --font-display: var(--v2-font);
   --display-weight: 450;
   --display-tracking: -0.02em;
   --footer-bg: oklch(94.6% 0.014 160);
   --footer-fg: #1b1b1f;
 
-  /* Type scale (Heebo Variable, one family for Hebrew and Latin so both scripts share proportions).
+  /* Type scale (Rubik Variable, one family for Hebrew and Latin so both scripts share proportions).
      Seven roles. Display and h2 are light and tight; body is open. Hebrew values are set below. */
   --j-display: clamp(1.75rem, 0.5rem + 6.2vw, 6.5rem);
   --j-h2: clamp(1.85rem, 1.2rem + 2.9vw, 3.75rem);

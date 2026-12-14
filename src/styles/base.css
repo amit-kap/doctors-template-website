@@ -6,7 +6,6 @@
    The accessibility modes are in a11y.css; the Glaze token mapping is in journey-glaze.css.
    ========================================================================== */
 
-@import '@fontsource-variable/heebo/wght.css';
 
 /* Smooth page-to-page navigation without JavaScript: the browser crossfades the pages
    and keeps the header in place. Off when the visitor or the accessibility panel asks for less motion. */
