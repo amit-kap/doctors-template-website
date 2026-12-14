@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **T8** `ux` Finish the Journey design: dropped, v2 replaced the Journey design.
+- **T25** `chore` Get full-size photos 04 and 05: dropped, v2 does not use those photos.
 
 ## 1.2 (2026-12-14)
 - **T63** `chore` v2 accessibility pass and review: axe, keyboard, focus and the accessibility panel pass on every v2 page, the home page and footer sit in the centred column on wide screens, and Amit approved each page against Duet.

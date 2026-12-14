@@ -12,20 +12,11 @@
 
 ## Parked
 
-### M3 Finished and customized
-Goal: The Journey design is finished for Ory Madgar's clinic and the site goes live.
-
 - **T23** `chore` **Review the remaining template texts with Ory**
 
   The visit steps, the home FAQ, the clinic access details and some home section texts are still the template's generic copy, not Ory's.
 
   Done when: Ory confirms or replaces each of them.
-
-- **T25** `chore` **Get full-size photos 04 and 05**
-
-  Photos 04 (surgical team) and 05 (operating room) were not in Ory's zip. They are cut from `preview.jpg` at 318×211, so they look soft on large screens.
-
-  Done when: the full-size files replace the crops in `public/images/`.
 
 - **T22** `chore` **Clinic email and accessibility contact**
 
@@ -34,14 +25,6 @@ Goal: The Journey design is finished for Ory Madgar's clinic and the site goes l
   Done when: `check:launch` reports no demo values.
 
   Question: Which email should the clinic and the accessibility contact use, and is Ory the accessibility contact?
-
-- **T8** `ux` **Finish the Journey design**
-
-  Polish the Journey pages (home, about, services, appointment, accessibility, privacy) so the design is final.
-
-  Done when: Amit approves every page at 375px and 1280px, and axe still reports 0 violations.
-
-  Question: What in the current design is not finished yet?
 
 - **T5** `chore` **Deploy the finished site**
 
