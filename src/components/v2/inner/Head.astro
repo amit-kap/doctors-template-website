@@ -16,7 +16,7 @@ const { ctx, head } = Astro.props;
 const v = head.visual;
 ---
 <header class:list={['head', v?.kind ?? 'none', { article: head.article, statement: head.statement, narrow: head.narrow }]} data-duet="head">
-  <div class="text" data-duet="head.text">
+  <div class="text" data-duet="head.text" data-reveal-kids>
     {head.back && (
       <a class="back" href={head.back.href} data-duet="head.back">
         <ArrowRight className="back-icon" aria-hidden="true" {...{ 'data-duet': 'head.back-icon' }} />
@@ -34,10 +34,10 @@ const v = head.visual;
   </div>
   {v?.kind === 'doctor' && (
     <Figure ctx={ctx} preset="doctor" presetSm={v.short ? 'doctorSmShort' : 'doctorSm'} image={v.image} tint="mint"
-      focus={v.focus} focusSm={v.focusSm ?? v.focus} duet="head.visual" eager class="visual" />
+      focus={v.focus} focusSm={v.focusSm ?? v.focus} duet="head.visual" eager class="visual" reveal />
   )}
   {v?.kind === 'scene' && (
-    <Figure ctx={ctx} preset="head" image={v.image} tint={v.tint} crop={v.crop} duet="head.visual" eager class="visual scene-visual" />
+    <Figure ctx={ctx} preset="head" image={v.image} tint={v.tint} crop={v.crop} duet="head.visual" eager class="visual scene-visual" reveal />
   )}
 </header>
 

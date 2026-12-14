@@ -14,7 +14,7 @@ const access = (Object.entries(site.accessibility.physical) as [keyof typeof lab
 ---
 <section class="loc" aria-labelledby="loc-h" data-duet="loc">
   <div class="panel" data-duet="loc.panel">
-    <div class="top" data-duet="loc.details">
+    <div class="top" data-duet="loc.details" data-reveal>
       <Label duet="loc.label" tint="sky" tintSm="mint">{t.journey.locationLabel}</Label>
       <h2 id="loc-h" class="title" data-duet="loc.title">{t.ui.directions}</h2>
       <p class="address" data-duet="loc.address">{t.address.street}, {t.address.city}</p>
@@ -35,7 +35,7 @@ const access = (Object.entries(site.accessibility.physical) as [keyof typeof lab
       )}
     </div>
     {access.length > 0 && (
-      <div class="access" data-duet="loc.access">
+      <div class="access" data-duet="loc.access" data-reveal>
         <h3 class="access-title" data-duet="loc.access-title">{t.journey.accessTitle}</h3>
         <ul class="access-list" role="list" data-duet="loc.access-list">
           {access.map((a) => (

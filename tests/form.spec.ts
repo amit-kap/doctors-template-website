@@ -185,6 +185,16 @@ test.describe('axe on the form states: 0 A/AA violations', () => {
     test(`errors and sent at ${width}`, async ({ page }) => {
       await open(page, width);
       const axe = async (when: string) => {
+        // Let the section reveal (T64) finish: axe would read text mid-fade as low contrast.
+        // A scroll (focus, error summary) can start a new reveal a frame later, so settle until nothing runs.
+        await page.evaluate(async () => {
+          for (let i = 0; i < 5; i++) {
+            await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+            const running = document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity);
+            if (!running.length) break;
+            await Promise.all(running.map((a) => a.finished.catch(() => undefined)));
+          }
+        });
         const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
         const v = r.violations.map((x) => `${x.id}: ${x.help}\n  ${x.nodes.slice(0, 3).map((n) => n.target.join(' ')).join('\n  ')}`);
         expect(v, `${when}\n${v.join('\n')}`).toEqual([]);

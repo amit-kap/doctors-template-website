@@ -20,7 +20,7 @@ const DONE = 2; // steps drawn as done
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <section class="visit" aria-labelledby="visit-h" data-duet="visit" data-visit>
-  <div class="head" data-duet="visit.head">
+  <div class="head" data-duet="visit.head" data-reveal>
     <Label duet="visit.label" tint="sky">{j.pathLabel}</Label>
     <h2 id="visit-h" class="title" data-duet="visit.title">{j.pathTitle}</h2>
     <p class="lead" data-duet="visit.lead">{j.visitIntro}</p>
@@ -51,7 +51,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </ol>
     <span class="marker" aria-hidden="true" data-marker data-duet="visit.marker"><span class="marker-dot" data-duet="visit.marker-dot"></span></span>
   </div>
-  <div class="end" data-duet="visit.end">
+  <div class="end" data-duet="visit.end" data-reveal>
     <p class="end-text" data-duet="visit.end-text">{j.pathEnd}</p>
     <Button variant="primary" href={book.href} external={book.external} extra={book.external ? t.ui.newWindow : undefined} duet="visit.cta">{j.bookFirst}</Button>
   </div>

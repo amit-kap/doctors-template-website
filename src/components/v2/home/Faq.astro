@@ -12,11 +12,11 @@ const { ctx } = Astro.props;
 const { t } = ctx;
 ---
 <section class="faq" aria-labelledby="faq-h" data-duet="faq">
-  <div class="head" data-duet="faq.head">
+  <div class="head" data-duet="faq.head" data-reveal-kids>
     <Label duet="faq.label" tint="mint" tintSm="lilac">{t.journey.faqLabel}</Label>
     <h2 id="faq-h" class="title" data-duet="faq.title">{t.ui.faqTitle}</h2>
   </div>
-  <div class="accordion" data-duet="faq.accordion" data-faq>
+  <div class="accordion" data-duet="faq.accordion" data-faq data-reveal>
     {t.faq.map((f, i) => (
       <details class="item" open={i === 0} data-duet="faq.item">
         <summary class="q-row" data-duet={i === 0 ? 'faq.row' : undefined}>

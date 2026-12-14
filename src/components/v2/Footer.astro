@@ -25,7 +25,7 @@ const links: { page: PageId; href: string; external?: boolean }[] = [
 const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') : undefined);
 ---
 <footer class="v2-footer" data-duet="footer">
-  <div class="columns" data-duet="footer.columns">
+  <div class="columns" data-duet="footer.columns" data-reveal-kids>
     <div class="brand-col" data-duet="footer.brand-col">
       <div class="brand" data-duet="footer.brand">
         <span class="tile" data-duet="footer.logo-tile">
@@ -71,7 +71,7 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
     </div>
   </div>
 
-  <div class="dock" data-duet="footer.dock">
+  <div class="dock" data-duet="footer.dock" data-reveal-kids>
     <div class="dock-row" data-duet="footer.dock-row">
       <div class="badge" data-duet="footer.badge">
         <span class="spot spot-a11y" aria-hidden="true" data-fab-spot="a11y"></span>

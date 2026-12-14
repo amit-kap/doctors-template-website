@@ -6,10 +6,12 @@ import Blocks from './Blocks.astro';
 
 interface Props { ctx: Ctx; row: InnerRow; id: string }
 const { ctx, row, id } = Astro.props;
+/** A row of treatment cards reveals card by card, so its content block does not also rise (one entrance per container). */
+const hasCards = row.blocks.some((b) => b.type === 'cards');
 ---
 <section class:list={['row', { large: row.large }]} aria-labelledby={id} data-duet="row">
-  <h2 class="heading" id={id} data-duet="row.heading">{row.heading}</h2>
-  <div class="content" data-duet="row.content"><Blocks ctx={ctx} blocks={row.blocks} /></div>
+  <h2 class="heading" id={id} data-duet="row.heading" data-reveal>{row.heading}</h2>
+  <div class="content" data-duet="row.content" data-reveal={hasCards ? undefined : ''}><Blocks ctx={ctx} blocks={row.blocks} /></div>
 </section>
 
 <style>

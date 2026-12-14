@@ -55,23 +55,38 @@ if (root.classList.contains('v2-motion') && allowed.matches) {
     });
   });
 
+  /* Hero figure (T65): its slow loops pause off screen; the photo follows the scroll (the CSS applies it on desktop only). */
+  const heroVisual = document.querySelector<HTMLElement>('[data-hero-visual]');
+  if (heroVisual) {
+    new IntersectionObserver(([e]) => heroVisual.toggleAttribute('data-off', !e.isIntersecting)).observe(heroVisual);
+    scrub(heroVisual, 1, 0, () => heroVisual.style.setProperty('--hp', String(clamp(scrollY / Math.max(1, heroVisual.offsetHeight)))));
+  }
+
   /* Closing panel. */
   $$('[data-cta-panel]').forEach((panel) => scrub(panel, 1, 0.5, (v) => panel.style.setProperty('--p', String(v))));
 
-  /* ---- Enter the screen: reveal (cards, bubbles) and the map wipe. ---- */
+  /* ---- Enter the screen: reveal (section blocks, cards, bubbles, page tops, footer) and the map wipe. ---- */
   const io = new IntersectionObserver((entries) => {
     // An element with no box yet (first layout not done) is not "on screen": wait for the next change.
     const entering = entries.filter((e) => e.boundingClientRect.height > 0 && (e.isIntersecting || e.boundingClientRect.top < 0));
     entering.sort((a, b) => (a.target.compareDocumentPosition(b.target) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
-    entering.forEach((e, k) => {
+    // Each section staggers its own blocks 60ms apart (heading, then body), sections entering together start together,
+    // the eighth and later arrive with the seventh, and blocks already scrolled past (a jump) come in at once.
+    const count = new Map<Element, number>();
+    entering.forEach((e) => {
       const el = e.target as HTMLElement;
       io.unobserve(el);
       if (el.hasAttribute('data-map')) { el.addEventListener('transitionend', () => el.classList.add('done'), { once: true }); }
-      else el.style.transitionDelay = `${k * 80}ms`;
+      else {
+        const sec = el.closest('section, header, footer') ?? document.body;
+        const k = count.get(sec) ?? 0;
+        count.set(sec, k + 1);
+        el.style.transitionDelay = e.isIntersecting ? `${Math.min(k, 6) * 60}ms` : '0ms';
+      }
       el.classList.add('in');
     });
   }, { rootMargin: '0px 0px -8% 0px' });
-  $$('[data-reveal], [data-map]').forEach((el) => io.observe(el));
+  $$('[data-reveal], [data-reveal-kids] > *, [data-map]').forEach((el) => io.observe(el));
 
   /* ---- Visit path: the dotted line fills and the marker travels with the scroll. ---- */
   type Mode = { svg: SVGSVGElement; path: SVGPathElement; vbY: number; vbH: number; endX: number; endY: number; total: number; clip: SVGRectElement; cap?: boolean };

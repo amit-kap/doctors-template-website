@@ -38,7 +38,8 @@ async function openWaiting(browser: Browser, route: string, o: Opts, sel: string
   }
 }
 const frames = (page: Page) => page.evaluate(() => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => r())))));
-const finishAll = (page: Page) => page.evaluate(async () => { await Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))); });
+/** The hero figure's ambient loops (T65) never finish; the helpers below leave them out. */
+const finishAll = (page: Page) => page.evaluate(async () => { await Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => undefined))); });
 /** Scroll so the top of `sel` sits at `frac` of the viewport height. */
 async function place(page: Page, sel: string, frac: number) {
   await page.evaluate(([s, f]) => { const el = document.querySelector(s as string)!; scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * (f as number), behavior: 'instant' }); }, [sel, frac] as const);
@@ -63,7 +64,7 @@ const timing = (page: Page, sel: string, n = 0, name?: string) => page.evaluate(
 }, [sel, n, name ?? ''] as const);
 /** Jump the nth match's animation (the first, or the named one) to `ms` and hold it there. */
 const freeze = (page: Page, sel: string, ms: number, n = 0) => page.evaluate(([s, t, i]) => { const a = document.querySelectorAll(s as string)[i as number].getAnimations()[0]; a.pause(); a.currentTime = t as number; }, [sel, ms, n] as const);
-const running = (page: Page) => page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length);
+const running = (page: Page) => page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.getTiming().iterations !== Infinity).length);
 
 test.describe('hero, on load', () => {
   test('lines rise 16px 80ms apart, the photo fades in at 96%, then the marker wipes in (ease-out, 600ms)', async ({ browser }) => {
@@ -142,47 +143,93 @@ test.describe('hero, on load', () => {
 });
 async function page_waitFor(page: Page) { await page.waitForFunction(() => document.documentElement.hasAttribute('data-v2-ready')); }
 
-test.describe('header bar', () => {
-  for (const [name, vp, full] of [['desktop', DESKTOP, 72], ['phone', PHONE, 64]] as const) {
-    test(`${name}: past 80px it shrinks ${full} to 56px and the shadow deepens (200ms), without moving the page`, async ({ browser }) => {
+test.describe('hero figure (T65)', () => {
+  /** Centre of the visible orbit and of a figure part, in viewport px. */
+  const centres = (page: Page, part: string) => page.evaluate((p) => {
+    const fig = document.querySelector('[data-hero-visual] .fig')!;
+    const orbit = Array.from(fig.querySelectorAll('svg.orbit')).find((o) => o.getBoundingClientRect().width > 0)!;
+    const c = (r: DOMRect) => ({ x: r.x + r.width / 2, y: r.y + r.height / 2 });
+    return { o: c(orbit.getBoundingClientRect()), p: c(fig.querySelector(p)!.getBoundingClientRect()) };
+  }, part);
+  const dist = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
+  /** Pause every loop and jump it to `ms`. */
+  const at = (page: Page, ms: number) => page.evaluate((t) => document.getAnimations().filter((a) => a.effect?.getTiming().iterations === Infinity).forEach((a) => { a.pause(); a.currentTime = t; }), ms);
+
+  for (const [name, vp] of [['desktop', DESKTOP], ['phone', PHONE]] as const) {
+    test(`${name}: the dot and the teal circle turn along their rings behind the photo, the disc drifts 8px, slow loops`, async ({ browser }) => {
       const { ctx, page } = await open(browser, '/', { viewport: vp });
       await page_waitFor(page);
-      const bar = '.v2-header .bar';
-      expect((await box(page, bar)).h).toBe(full);
-      await finishAll(page);
-      const shadow0 = await css(page, bar, 'box-shadow');
-      const headerH = (await box(page, '.v2-header')).h;
-      const sectionY = (await box(page, '[data-about]')).y;
-      await scrollBy(page, 70);
-      expect((await box(page, bar)).h).toBe(full); // not yet
-      await scrollBy(page, 90);
-      expect(await timing(page, bar, 0, 'height')).toMatchObject({ duration: 200 });
-      expect(await timing(page, bar, 0, 'box-shadow')).toMatchObject({ duration: 200 });
-      await finishAll(page);
-      await page.waitForFunction(() => document.querySelector('.v2-header .bar')!.getBoundingClientRect().height === 56);
-      expect((await box(page, bar)).h).toBe(56);
-      expect(await css(page, bar, 'box-shadow')).not.toBe(shadow0);
-      expect((await box(page, '.v2-header')).h, 'the header keeps its box').toBe(headerH);
-      expect((await box(page, '[data-about]')).y, 'the page does not move').toBe(sectionY);
-      expect(await css(page, '.v2-header', 'position')).toBe('sticky');
-      await scrollBy(page, 0);
-      await finishAll(page);
-      await page.waitForFunction((f) => document.querySelector('.v2-header .bar')!.getBoundingClientRect().height === f, full);
-      expect((await box(page, bar)).h).toBe(full);
-      expect(await css(page, bar, 'box-shadow')).toBe(shadow0);
+      expect(await timing(page, '[data-hero-visual] .fig > .dot', 0, 'v2-turn')).toMatchObject({ duration: 60000, iterations: Infinity, easing: 'linear' });
+      expect(await timing(page, '[data-hero-visual] .fig > .teal', 0, 'v2-turn')).toMatchObject({ duration: 80000, iterations: Infinity, easing: 'linear' });
+      expect(await timing(page, '[data-hero-visual] .fig > .disc', 0, 'v2-turn')).toMatchObject({ duration: 24000, iterations: Infinity, easing: 'linear' });
+      // Each circle starts on its drawn spot, keeps its distance to the rings' centre all the way round (it moves on its ring),
+      // and passes behind the photo (the arch is stacked above it).
+      for (const [part, cycle] of [['.dot', 60000], ['.teal', 80000]] as const) {
+        await at(page, 0);
+        const a = await centres(page, part);
+        for (const f of [0.25, 0.5, 0.75]) {
+          await at(page, cycle * f);
+          const b = await centres(page, part);
+          near(dist(b.o, b.p), dist(a.o, a.p), 1);
+          expect(dist(a.p, b.p), `${part} at ${f}`).toBeGreaterThan(20);
+        }
+        expect(Number(await css(page, '[data-hero-visual] .fig > .arch', 'z-index'))).toBeGreaterThan(Number(await css(page, `[data-hero-visual] .fig > ${part}`, 'z-index')) || 0);
+      }
+      // The disc's centre moves on a small circle (8px, scaled with the figure).
+      await at(page, 0);
+      const d0 = await centres(page, '.disc');
+      await at(page, 12000);
+      const d1 = await centres(page, '.disc');
+      const zoom = await page.evaluate(() => (document.querySelector('[data-hero-visual] .fig') as HTMLElement).getBoundingClientRect().width / (document.querySelector('[data-hero-visual] .fig') as HTMLElement).offsetWidth);
+      near(dist(d0.p, d1.p), 16 * zoom, 1);
       await ctx.close();
     });
   }
 
-  test('reduced motion and "stop animations": the bar never shrinks', async ({ browser }) => {
-    for (const o of [{ reduced: true }, { stopped: true }]) {
-      const { ctx, page } = await open(browser, '/', o);
-      await scrollBy(page, 400);
-      expect((await box(page, '.v2-header .bar')).h).toBe(72);
-      expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
-      await ctx.close();
-    }
+  test('the loops pause while the hero is off screen', async ({ browser }) => {
+    const { ctx, page } = await open(browser, '/');
+    await page_waitFor(page);
+    await scrollBy(page, 2400);
+    await page.waitForFunction(() => document.querySelector('[data-hero-visual]')!.hasAttribute('data-off'));
+    expect(await page.evaluate(() => document.querySelector('[data-hero-visual] .fig > .dot')!.getAnimations()[0].playState)).toBe('paused');
+    await scrollBy(page, 0);
+    await page.waitForFunction(() => !document.querySelector('[data-hero-visual]')!.hasAttribute('data-off'));
+    expect(await page.evaluate(() => document.querySelector('[data-hero-visual] .fig > .dot')!.getAnimations()[0].playState)).toBe('running');
+    await ctx.close();
   });
+
+  test('desktop: the photo slides down to 20px inside its arch as the hero scrolls away; none on phones', async ({ browser }) => {
+    const photo = '[data-hero-visual] .arch .photo';
+    const { ctx, page } = await open(browser, '/');
+    await page_waitFor(page);
+    await scrollBy(page, 0);
+    expect((await matrix(page, photo)).ty).toBeCloseTo(0, 1);
+    expect((await matrix(page, photo)).sx).toBeCloseTo(1.08, 3);
+    await scrollBy(page, 300);
+    const mid = (await matrix(page, photo)).ty;
+    expect(mid).toBeGreaterThan(2); expect(mid).toBeLessThan(20);
+    await scrollBy(page, 3000);
+    expect((await matrix(page, photo)).ty).toBeCloseTo(20, 1);
+    await ctx.close();
+    const m = await open(browser, '/', { viewport: PHONE });
+    await page_waitFor(m.page);
+    await scrollBy(m.page, 300);
+    expect(await css(m.page, photo, 'transform')).toBe('none');
+    await m.ctx.close();
+  });
+});
+
+test.describe('header bar', () => {
+  // The bar does not change height on scroll (Amit removed the T57 shrink on 2026-12-14).
+  for (const [name, vp, full] of [['desktop', DESKTOP, 72], ['phone', PHONE, 64]] as const) {
+    test(`${name}: the bar stays ${full}px when the page scrolls`, async ({ browser }) => {
+      const { ctx, page } = await open(browser, '/', { viewport: vp });
+      await page.evaluate(() => scrollTo(0, 400));
+      await page.waitForTimeout(300);
+      expect(await page.evaluate(() => document.querySelector('.v2-header .bar')!.getBoundingClientRect().height)).toBe(full);
+      await ctx.close();
+    });
+  }
 
   test('phone menu drops from the bar in 200ms', async ({ browser }) => {
     const { ctx, page } = await open(browser, '/', { viewport: PHONE });
@@ -238,8 +285,8 @@ test.describe('about statement', () => {
 });
 
 test.describe('treatment cards and guide bubbles', () => {
-  for (const [name, vp, rise] of [['desktop', DESKTOP, 24], ['phone', PHONE, 16]] as const) {
-    test(`${name}: cards rise ${rise}px and fade in 80ms apart as they enter`, async ({ browser }) => {
+  for (const [name, vp, rise] of [['desktop', DESKTOP, 12], ['phone', PHONE, 8]] as const) {
+    test(`${name}: cards rise ${rise}px and fade in 60ms apart as they enter`, async ({ browser }) => {
       const { ctx, page } = await openWaiting(browser, '/', { viewport: vp }, '[data-cards] li');
       expect(await css(page, '[data-cards] li', 'opacity')).toBe('0');
       expect((await matrix(page, '[data-cards] li')).ty).toBe(rise);
@@ -248,15 +295,15 @@ test.describe('treatment cards and guide bubbles', () => {
       const t = [] as { duration: number; delay: number }[];
       for (let i = 0; i < 4; i++) { const x = await timing(page, '[data-cards] li', i); if (x) t.push(x); }
       expect(t.length).toBeGreaterThanOrEqual(2);
-      for (const x of t) expect(x.duration).toBe(600);
-      for (let i = 1; i < t.length; i++) expect(t[i].delay - t[i - 1].delay).toBe(80);
+      for (const x of t) expect(x.duration).toBe(500);
+      for (let i = 1; i < t.length; i++) expect(t[i].delay - t[i - 1].delay).toBe(60);
       await finishAll(page);
       for (let i = 0; i < 4; i++) { expect(await css(page, '[data-cards] li', 'opacity', i)).toBe('1'); expect((await matrix(page, '[data-cards] li', i)).ty).toBe(0); }
       // Guide bubbles do the same.
       expect(await css(page, '[data-bubbles] li', 'opacity')).toBe('0');
       await page.evaluate(() => document.querySelector('[data-bubbles]')!.scrollIntoView({ block: 'center', behavior: 'instant' }));
       await page.waitForFunction(() => document.querySelector('[data-bubbles] li')!.getAnimations().length > 0);
-      expect(await timing(page, '[data-bubbles] li')).toMatchObject({ duration: 600 });
+      expect(await timing(page, '[data-bubbles] li')).toMatchObject({ duration: 500 });
       await finishAll(page);
       expect(await css(page, '[data-bubbles] li', 'opacity', 3)).toBe('1');
       await ctx.close();
@@ -315,7 +362,7 @@ test.describe('treatment cards and guide bubbles', () => {
     const last = await page.evaluate(() => document.querySelectorAll('[data-reveal]').length - 1);
     expect(last).toBeGreaterThan(2);
     // Below the fold the card waits at opacity 0 (WebKit may already be revealing it if its first layout was taller).
-    if ((await css(page, '[data-reveal]', 'opacity', last)) !== '0') expect(await timing(page, '[data-reveal]', last)).toMatchObject({ duration: 600 });
+    if ((await css(page, '[data-reveal]', 'opacity', last)) !== '0') expect(await timing(page, '[data-reveal]', last)).toMatchObject({ duration: 500 });
     await page.evaluate((i) => document.querySelectorAll('[data-reveal]')[i].scrollIntoView({ block: 'center', behavior: 'instant' }), last);
     await page.waitForFunction((i) => document.querySelectorAll('[data-reveal]')[i].classList.contains('in'), last);
     await finishAll(page);
@@ -348,7 +395,7 @@ test.describe('visit path', () => {
       }
       expect(seen.some((s) => s.done > 0 && s.done < 4)).toBe(true);
       expect(seen[seen.length - 1].y).toBeGreaterThan(seen[0].y + 200); // it travelled
-      // The finished steps are in (risen) and the transition uses the sheet's 600ms.
+      // The finished steps are in (risen) and the transition uses the reveal timing (500ms, T64).
       await finishAll(page);
       for (let i = 0; i < 4; i++) expect(await css(page, '[data-step]', 'opacity', i)).toBe('1');
       // Back to the top of the section.
@@ -357,12 +404,12 @@ test.describe('visit path', () => {
       await ctx.close();
     });
 
-    test(`${name}: each step rises ${name === 'desktop' ? 24 : 16}px and fades in over 600ms, a badge fills in 300ms`, async ({ browser }) => {
+    test(`${name}: each step rises ${name === 'desktop' ? 12 : 8}px and fades in over 500ms, a badge fills in 300ms`, async ({ browser }) => {
       const { ctx, page } = await openWaiting(browser, '/', { viewport: vp }, '[data-step]', 1);
-      expect((await matrix(page, '[data-step]', 1)).ty).toBe(name === 'desktop' ? 24 : 16);
+      expect((await matrix(page, '[data-step]', 1)).ty).toBe(name === 'desktop' ? 12 : 8);
       await place(page, '[data-visit] .stage', 0.1);
       await page.waitForFunction(() => document.querySelector('[data-step]')!.getAnimations().length > 0);
-      expect(await timing(page, '[data-step]', 0, 'opacity')).toMatchObject({ duration: 600 });
+      expect(await timing(page, '[data-step]', 0, 'opacity')).toMatchObject({ duration: 500 });
       expect(await css(page, '[data-step] .badge', 'transition-property')).toContain('background-color');
       expect(await css(page, '[data-step] .badge', 'transition-duration')).toContain('0.3s');
       expect((await states(page))[0]).toBe('done');
@@ -532,6 +579,74 @@ test.describe('map and closing panel', () => {
   }
 });
 
+test.describe('section reveal (T64)', () => {
+  const EASE = 'cubic-bezier(0.23, 1, 0.32, 1)';
+
+  test('home: a section heading rises 12px, its body follows 60ms later (500ms, strong ease-out)', async ({ browser }) => {
+    const { ctx, page } = await openWaiting(browser, '/', {}, '[data-duet="faq.title"]');
+    expect((await matrix(page, '[data-duet="faq.title"]')).ty).toBe(12);
+    expect(await css(page, '[data-faq]', 'opacity')).toBe('0');
+    await place(page, '[data-duet="faq"]', 0.3);
+    await page.waitForFunction(() => document.querySelector('[data-faq]')!.getAnimations().length > 0);
+    const head = await timing(page, '[data-duet="faq.title"]', 0, 'opacity');
+    const body = await timing(page, '[data-faq]', 0, 'opacity');
+    expect(head).toMatchObject({ duration: 500, easing: EASE });
+    expect(body!.delay - head!.delay).toBe(60);
+    await finishAll(page);
+    for (const s of ['[data-duet="faq.title"]', '[data-faq]']) { expect(await css(page, s, 'opacity')).toBe('1'); expect((await matrix(page, s)).ty).toBe(0); }
+    await ctx.close();
+  });
+
+  test('phone: the rise is 8px', async ({ browser }) => {
+    const { ctx, page } = await openWaiting(browser, '/', { viewport: PHONE }, '[data-duet="faq.title"]');
+    expect((await matrix(page, '[data-duet="faq.title"]')).ty).toBe(8);
+    await ctx.close();
+  });
+
+  test('every revealed block has a box, so it can move (no display: contents)', async ({ browser }) => {
+    for (const viewport of [DESKTOP, PHONE]) {
+      for (const route of ['/', '/about/', '/services/', '/appointment/']) {
+        const { ctx, page } = await open(browser, route, { viewport });
+        const boxless = await page.evaluate(() => Array.from(document.querySelectorAll('[data-reveal], [data-reveal-kids] > *')).filter((e) => getComputedStyle(e).display === 'contents').map((e) => e.getAttribute('data-duet')));
+        expect(boxless, `${route} ${viewport.width}`).toEqual([]);
+        await ctx.close();
+      }
+    }
+  });
+
+  test('inner page top: the head lines and the photo rise in on load', async ({ browser }) => {
+    const { ctx, page } = await open(browser, '/about/');
+    await page_waitFor(page);
+    const kids = await page.evaluate(() => document.querySelectorAll('[data-duet="head.text"] > *').length);
+    expect(kids).toBeGreaterThan(1);
+    await page.waitForFunction(() => document.querySelector('[data-duet="head.visual"]')!.classList.contains('in'));
+    await finishAll(page);
+    for (let i = 0; i < kids; i++) expect(await css(page, '[data-duet="head.text"] > *', 'opacity', i)).toBe('1');
+    expect(await css(page, '[data-duet="head.visual"]', 'opacity')).toBe('1');
+    await ctx.close();
+  });
+
+  test('footer: its columns and dock rise in at the end of the page', async ({ browser }) => {
+    const { ctx, page } = await openWaiting(browser, '/about/', {}, '[data-duet="footer.columns"] > *');
+    expect(await css(page, '[data-duet="footer.columns"] > *', 'opacity')).toBe('0');
+    await scrollBy(page, await page.evaluate(() => document.documentElement.scrollHeight));
+    await page.waitForFunction(() => document.querySelector('[data-duet="footer.dock-row"]')!.classList.contains('in'));
+    await finishAll(page);
+    expect(await css(page, '[data-duet="footer.columns"] > *', 'opacity', 2)).toBe('1');
+    expect(await css(page, '[data-duet="footer.dock-row"]', 'opacity')).toBe('1');
+    await ctx.close();
+  });
+
+  test('one entrance per container: no revealed block holds another', async ({ browser }) => {
+    for (const route of ['/', '/about/', '/services/', '/appointment/']) {
+      const { ctx, page } = await open(browser, route);
+      const nested = await page.evaluate(() => Array.from(document.querySelectorAll('[data-reveal], [data-reveal-kids] > *')).filter((e) => e.parentElement!.closest('[data-reveal], [data-reveal-kids] > *, [data-cta-panel]')).length);
+      expect(nested, route).toBe(0);
+      await ctx.close();
+    }
+  });
+});
+
 test.describe('no motion without permission', () => {
   for (const route of ['/', '/about/', '/services/', '/surgery/tonsils/', '/guides/snoring/']) {
     for (const o of [{ reduced: true }, { stopped: true }] as Opts[]) {
@@ -542,7 +657,7 @@ test.describe('no motion without permission', () => {
           await scrollBy(page, y);
           expect(await page.evaluate(() => document.getAnimations().length), `at ${y}`).toBe(0);
         }
-        const hidden = await page.evaluate(() => Array.from(document.querySelectorAll('main *')).filter((e) => { const c = getComputedStyle(e); return c.opacity === '0' && !e.closest('[aria-hidden="true"], [hidden]') && (e as HTMLElement).offsetParent; }).map((e) => e.tagName + '.' + e.className));
+        const hidden = await page.evaluate(() => Array.from(document.querySelectorAll('main *, footer *')).filter((e) => { const c = getComputedStyle(e); return c.opacity === '0' && !e.closest('[aria-hidden="true"], [hidden]') && (e as HTMLElement).offsetParent; }).map((e) => e.tagName + '.' + e.className));
         expect(hidden).toEqual([]);
         await ctx.close();
       });

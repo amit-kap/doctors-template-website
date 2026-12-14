@@ -13,13 +13,13 @@ const d = t.doctor;
 ---
 <section class="about" aria-labelledby="about-h" data-duet="about" data-about>
   <div class="panel" data-duet="about.panel">
-    <Figure ctx={ctx} preset="portrait" presetSm="portraitSm" image={site.doctor.portrait} tint="mint" surface="white" focus="50% 0%" duet="about.figure" decorative>
+    <Figure ctx={ctx} preset="portrait" presetSm="portraitSm" image={site.doctor.portrait} tint="mint" surface="white" focus="50% 0%" duet="about.figure" decorative reveal>
       <div class="cap" data-duet="about.caption">
         <span class="cap-name" data-duet="about.caption-name">{d.fullName}</span>
         <span class="cap-line" data-duet="about.caption-line">{d.specialty}</span>
       </div>
     </Figure>
-    <div class="text" data-duet="about.text">
+    <div class="text" data-duet="about.text" data-reveal>
       <Label as="h2" id="about-h" duet="about.label" tint="mint">{t.journey.aboutLabel}</Label>
       <p class="statement" data-duet="about.statement" data-words>{d.shortBio}</p>
       <p class="more" data-duet="about.more">{d.shortBioMore}</p>

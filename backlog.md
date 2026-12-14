@@ -4,6 +4,18 @@
 
 ## Open items
 
+- **T65** `feat` **Hero section motion**
+
+  The hero figure's coral dot and teal circle turn along their rings behind the photo, the disc drifts gently, and the photo has a scroll parallax on desktop.
+
+  Done when: the loops run slowly, keep the parts on their rings, pause off screen, stop under reduced motion and "stop animations", and the photo moves at most 20px.
+
+- **T64** `feat` **v2 section reveal**
+
+  Every section on every v2 page rises and fades in once as it enters the screen, with one subtle timing for the whole site.
+
+  Done when: home, inner pages, appointment form and footer reveal heading then body (500ms, 12px, 60ms apart), nothing reveals inside another reveal, and reduced motion or "stop animations" shows everything still.
+
 ---
 
 ## Needs input

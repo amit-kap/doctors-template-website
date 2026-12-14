@@ -16,16 +16,16 @@ const all = href(ctx, 'services');
 ---
 <section class="treat" aria-labelledby="treat-h" data-duet="treat">
   <div class="head" data-duet="treat.head">
-    <div class="main" data-duet="treat.head-main">
+    <div class="main" data-duet="treat.head-main" data-reveal-kids>
       <Label duet="treat.label" tint="peach">{t.journey.treatmentsLabel}</Label>
       <h2 id="treat-h" class="title" data-duet="treat.title">{t.journey.treatmentsTitle}</h2>
     </div>
-    <a class="all all-d" href={all} data-duet="treat.all"><span data-duet="treat.all-label">{t.ui.allServices}</span><ArrowIcon class="a" duet="treat.all-arrow" /></a>
+    <a class="all all-d" href={all} data-duet="treat.all" data-reveal><span data-duet="treat.all-label">{t.ui.allServices}</span><ArrowIcon class="a" duet="treat.all-arrow" /></a>
   </div>
   <ul class="cards" role="list" data-duet="treat.cards" data-cards>
     {cards.map((s, i) => <li data-reveal><TreatmentCard ctx={ctx} area={s} index={i} layout="tall" fallbackHref={all} duet="card" /></li>)}
   </ul>
-  <div class="more" data-duet="treat.more" data-more>
+  <div class="more" data-duet="treat.more" data-more data-reveal>
     <h3 class="more-label" data-duet="treat.more-label">{t.journey.alsoLabel}</h3>
     <ul class="list" role="list" data-duet="treat.more-list">
       {more.map((s, i) => (
@@ -37,7 +37,7 @@ const all = href(ctx, 'services');
       ))}
     </ul>
   </div>
-  <a class="all all-m" href={all} data-duet="treat.all"><span data-duet="treat.all-label">{t.ui.allServices}</span><ArrowIcon class="a" duet="treat.all-arrow" /></a>
+  <a class="all all-m" href={all} data-duet="treat.all" data-reveal><span data-duet="treat.all-label">{t.ui.allServices}</span><ArrowIcon class="a" duet="treat.all-arrow" /></a>
 </section>
 
 <style>
