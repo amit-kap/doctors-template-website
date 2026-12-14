@@ -7,6 +7,7 @@
 import type { Ctx } from '../../i18n';
 import Head from '../../components/v2/inner/Head.astro';
 import Row from '../../components/v2/inner/Row.astro';
+import End from '../../components/v2/inner/End.astro';
 import Closing from '../../components/v2/inner/Closing.astro';
 import type { InnerPage } from './types';
 
@@ -17,6 +18,7 @@ const { ctx, page } = Astro.props;
   <Head ctx={ctx} head={page.head}><slot name="head-actions" slot="actions" /></Head>
   <div class="rows" data-duet="rows">
     {page.rows.map((row, i) => <Row ctx={ctx} row={row} id={`row-${i}`} />)}
+    {page.end && <End end={page.end} />}
   </div>
 </div>
 {page.closing !== false && <Closing ctx={ctx} closing={page.closing} />}

@@ -3,7 +3,7 @@
  * All text comes from src/content; nothing is written here.
  */
 import { site } from '../../site.config';
-import { href, topicHref, type Ctx } from '../../i18n';
+import { formatDate, href, topicHref, type Ctx } from '../../i18n';
 import type { Block, Topic } from '../../content/types';
 import type { InnerBlock, InnerPage, InnerRow } from './types';
 
@@ -93,5 +93,73 @@ export function topicPage(ctx: Ctx, topic: Topic): InnerPage {
     rows,
     // Guides end with their own question; surgeries use the clinic's standard closing.
     closing: guide ? { label: t.journey.ctaLabel, title: t.guidesClosing.title, text: t.guidesClosing.text, cta: t.guidesClosing.cta } : undefined,
+  };
+}
+
+/** Accessibility statement (Regulation 35ה): every required part comes from content `statement` and site.config. */
+export function accessibilityPage(ctx: Ctx): InnerPage {
+  const { t } = ctx;
+  const s = t.statement;
+  const acc = site.accessibility;
+  const phys = Object.entries(acc.physical) as [keyof typeof s.physicalLabels, boolean][];
+  const alternatives = phys.filter(([k, v]) => !v && s.physicalAlternatives[k]).map(([k]) => `${s.physicalLabels[k]}: ${s.physicalAlternatives[k]}`);
+  const address = `${t.address.street}, ${t.address.city}`;
+  return {
+    head: {
+      label: t.ui.accessibleSiteLong,
+      labelIcon: 'accessibility',
+      title: s.title,
+      intro: s.intro,
+      statement: true,
+      visual: { kind: 'scene', image: 'v2-head-accessibility', tint: 'lilac', crop: { w: 353, h: 442, x: -28, y: -58 } },
+    },
+    rows: [
+      { heading: s.levelTitle, blocks: [{ type: 'p', text: s.level }] },
+      { heading: s.doneTitle, blocks: [{ type: 'list', items: s.done }] },
+      { heading: s.testedTitle, blocks: [{ type: 'p', text: s.tested }] },
+      { heading: s.toolbarTitle, blocks: [{ type: 'p', text: s.toolbar }, { type: 'a11y-button', label: t.a11y.open }] },
+      { heading: s.gapsTitle, blocks: [{ type: 'list', items: s.gaps }] },
+      {
+        heading: s.physicalTitle,
+        blocks: [
+          { type: 'p', text: `${address}.${t.address.notes ? ` ${t.address.notes}` : ''}` },
+          { type: 'access', items: phys.map(([k, v]) => ({ label: s.physicalLabels[k], yes: v, pill: v ? s.yes : s.no })) },
+          ...(alternatives.length ? [{ type: 'list' as const, items: alternatives }] : []),
+        ],
+      },
+      { heading: s.channelsTitle, blocks: [{ type: 'list', items: s.channels }] },
+      {
+        heading: s.contactTitle,
+        blocks: [
+          { type: 'p', text: s.contactText },
+          {
+            type: 'contact',
+            items: [
+              { icon: 'user-round', text: s.coordinator },
+              { icon: 'phone', text: `${t.ui.call}:`, link: { text: acc.coordinatorPhone, href: `tel:${acc.coordinatorPhone.replace(/[^0-9+]/g, '')}` } },
+              { icon: 'mail', text: `${t.ui.email}:`, link: { text: acc.coordinatorEmail, href: `mailto:${acc.coordinatorEmail}` } },
+              { icon: 'map-pin', text: `${t.ui.address}: ${address}` },
+            ],
+          },
+          { type: 'p', text: s.responseTime },
+        ],
+      },
+    ],
+    closing: false,
+    end: { updated: { label: s.updatedLabel, date: formatDate(acc.statementUpdated, ctx.lang), iso: acc.statementUpdated } },
+  };
+}
+
+export function privacyPage(ctx: Ctx): InnerPage {
+  const { t } = ctx;
+  const p = t.privacy;
+  return {
+    head: { title: p.title, visual: { kind: 'scene', image: 'v2-head-privacy', tint: 'mint', crop: { w: 384, h: 481, x: -69, y: -97 } } },
+    rows: p.sections.map((sec): InnerRow => ({ heading: sec.h, blocks: sec.p.map((text) => ({ type: 'p' as const, text })) })),
+    closing: false,
+    end: {
+      email: { label: t.ui.email, address: site.contact.email },
+      updated: { label: p.updated, date: formatDate(site.accessibility.statementUpdated, ctx.lang), iso: site.accessibility.statementUpdated },
+    },
   };
 }

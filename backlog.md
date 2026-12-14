@@ -19,12 +19,6 @@ Goal: The site looks and moves like the v2 Duet design on every page at 1440 and
 
   Done when: every form state matches `appointment-v2-form-states.jpg`, the form sends, and no corner button covers a field on a phone.
 
-- **T61** `ux` **Accessibility and privacy pages**
-
-  Both pages on the inner layout with a generated-image head and no closing panel.
-
-  Done when: they match their desktop and mobile exports.
-
 - **T62** `chore` **v2 images and icons**
 
   The nine AI placeholder photos as WebP and the ten animal icons inline, after Amit checks the icon licence. Lucide for every other icon.

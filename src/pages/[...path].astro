@@ -9,10 +9,8 @@ import { content, PAGES, type Ctx, type PageId } from '../i18n';
 import Base from '../layouts/Base.astro';
 import Home from '../templates/v2/Home.astro';
 import Inner from '../templates/v2/Inner.astro';
-import { aboutPage, servicesPage, topicPage } from '../templates/v2/pages';
+import { aboutPage, accessibilityPage, privacyPage, servicesPage, topicPage } from '../templates/v2/pages';
 import Appointment from '../templates/journey/Appointment.astro';
-import Accessibility from '../views/Accessibility.astro';
-import Privacy from '../views/Privacy.astro';
 
 export function getStaticPaths() {
   return site.languages.flatMap((lang) => {
@@ -50,6 +48,6 @@ const titles: Record<PageId, string | undefined> = {
   {!topicData && page === 'about' && <Inner ctx={ctx} page={aboutPage(ctx)} />}
   {!topicData && page === 'services' && <Inner ctx={ctx} page={servicesPage(ctx)} />}
   {!topicData && page === 'appointment' && <Appointment ctx={ctx} />}
-  {!topicData && page === 'accessibility' && <Accessibility ctx={ctx} />}
-  {!topicData && page === 'privacy' && <Privacy ctx={ctx} />}
+  {!topicData && page === 'accessibility' && <Inner ctx={ctx} page={accessibilityPage(ctx)} />}
+  {!topicData && page === 'privacy' && <Inner ctx={ctx} page={privacyPage(ctx)} />}
 </Base>

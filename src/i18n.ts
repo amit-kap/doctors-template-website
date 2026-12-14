@@ -76,7 +76,10 @@ export function formatDate(iso: string, lang: Lang) {
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 /** Escape text and mark Latin-script runs as English inside Hebrew (WCAG 3.1.2). Use with set:html. */
 export function latin(text: string, lang: string = 'he') {
-  const safe = esc(text);
-  if (lang !== 'he') return safe;
-  return safe.replace(/[A-Za-z][A-Za-z0-9.\-\/'’&; ]*[A-Za-z0-9.]/g, (m) => `<span class="lt" lang="en" dir="ltr">${m}</span>`);
+  if (lang !== 'he') return esc(text);
+  // Split on the raw text, so an entity such as &quot; is never cut by a Latin run.
+  return text
+    .split(/([A-Za-z][A-Za-z0-9.\-\/'’&; ]*[A-Za-z0-9.])/)
+    .map((part, i) => (i % 2 ? `<span class="lt" lang="en" dir="ltr">${esc(part)}</span>` : esc(part)))
+    .join('');
 }

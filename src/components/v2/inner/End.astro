@@ -1,0 +1,36 @@
+---
+/**
+ * The note under the last row: an optional e-mail line and the date the page was updated
+ * (accessibility statement, privacy policy). Desktop: indented to the content column.
+ */
+import { Mail } from 'lucide-react';
+import type { InnerEnd } from '../../../templates/v2/types';
+
+interface Props { end: InnerEnd }
+const { end } = Astro.props;
+---
+<div class="end" data-duet="end">
+  <div class="end-content" data-duet="end.content">
+    {end.email && (
+      <p class="email" data-duet="end.email">
+        <Mail className="email-icon" aria-hidden="true" {...{ 'data-duet': 'end.email-icon' }} />
+        <span data-duet="end.email-text">{end.email.label}: <a href={`mailto:${end.email.address}`} dir="ltr">{end.email.address}</a></span>
+      </p>
+    )}
+    <p class:list={['updated', { spaced: !!end.email }]} data-duet="end.updated">{end.updated.label}: <time datetime={end.updated.iso}>{end.updated.date}</time></p>
+  </div>
+</div>
+
+<style>
+  .end { box-sizing: border-box; padding-block: 1.5rem 2.5rem; border-block-start: 1px solid var(--v2-hairline); }
+  .email { display: flex; align-items: center; gap: 0.75rem; margin: 0; color: var(--v2-body); font-size: 1rem; line-height: 1.75rem; }
+  .email :global(.email-icon) { flex-shrink: 0; inline-size: 1.25rem; block-size: 1.25rem; color: var(--v2-navy); }
+  .email a { color: var(--v2-link); text-decoration: underline; unicode-bidi: isolate; white-space: nowrap; }
+  .email a:focus-visible { outline: 3px solid var(--v2-navy); outline-offset: 3px; border-radius: 0.25rem; }
+  .updated { margin: 0; color: var(--v2-muted); font-size: 0.9375rem; line-height: 1.5rem; }
+  .updated.spaced { margin-block-start: 1rem; }
+  @media (min-width: 64rem) {
+    .end { padding-block: 2rem 1rem; padding-inline-start: calc(clamp(13rem, 22.22vw, 20rem) + clamp(2rem, 5.55vw, 5rem)); }
+    .email { font-size: 1.125rem; line-height: 2rem; }
+  }
+</style>

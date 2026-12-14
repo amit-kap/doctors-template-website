@@ -27,7 +27,13 @@ export type InnerBlock =
   /** Treatment-area cards (animal icon, tint, orbit); `page` links to the area's page. */
   | { type: 'cards'; items: { id: string; title: string; page?: string }[] }
   /** Accordion; the first item starts open. */
-  | { type: 'faq'; items: { q: string; a: Block[] }[] };
+  | { type: 'faq'; items: { q: string; a: Block[] }[] }
+  /** Yes/no cards (accessibility statement): a label and a pill. */
+  | { type: 'access'; items: { label: string; yes: boolean; pill: string }[] }
+  /** White card of contact rows: an icon circle and a line, with an optional link at its end. */
+  | { type: 'contact'; items: { icon: 'user-round' | 'phone' | 'mail' | 'map-pin'; text: string; link?: { text: string; href: string } }[] }
+  /** A primary button that opens the accessibility menu. */
+  | { type: 'a11y-button'; label: string };
 
 export interface InnerRow { heading: string; blocks: InnerBlock[] }
 
@@ -39,6 +45,8 @@ export type InnerVisual =
 
 export interface InnerHead {
   label?: string;
+  /** An icon inside the label pill. */
+  labelIcon?: 'accessibility';
   title: string;
   /** One paragraph per entry. */
   intro?: string[];
@@ -47,6 +55,14 @@ export interface InnerHead {
   /** Article head: a long title (smaller on phones) with a back link above it. */
   article?: boolean;
   visual?: InnerVisual;
+  /** Statement head (accessibility): the lead is larger and the second paragraph smaller, as drawn. */
+  statement?: boolean;
+}
+
+/** The note under the last row: an optional e-mail line and the date the page was last updated. */
+export interface InnerEnd {
+  email?: { label: string; address: string };
+  updated: { label: string; date: string; iso: string };
 }
 
 export interface InnerClosing { label: string; title: string; text: string; cta: string }
@@ -56,4 +72,5 @@ export interface InnerPage {
   rows: InnerRow[];
   /** `false`: no closing panel (accessibility, privacy). A value replaces the default texts. */
   closing?: InnerClosing | false;
+  end?: InnerEnd;
 }
