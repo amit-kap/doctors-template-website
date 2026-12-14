@@ -1,0 +1,189 @@
+---
+/**
+ * v2 footer, on every page: brand, site links, clinic contact, and a last row ("dock") that leaves the
+ * corner buttons' spots free. The corner buttons are fixed; at the end of the page they rest in those spots.
+ * The spots are empty boxes (aria-hidden): the buttons themselves are in CornerButtons.astro.
+ */
+import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { site } from '../../site.config';
+import { BASE, bookLink, href, whatsappHref, type Ctx, type PageId } from '../../i18n';
+
+interface Props { ctx: Ctx }
+const { ctx } = Astro.props;
+const { t } = ctx;
+const book = bookLink(ctx);
+const wa = whatsappHref();
+const year = new Date().getFullYear();
+const links: { page: PageId; href: string; external?: boolean }[] = [
+  { page: 'home', href: href(ctx, 'home') },
+  { page: 'about', href: href(ctx, 'about') },
+  { page: 'services', href: href(ctx, 'services') },
+  { page: 'appointment', href: book.href, external: book.external },
+  { page: 'accessibility', href: href(ctx, 'accessibility') },
+  { page: 'privacy', href: href(ctx, 'privacy') },
+];
+const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') : undefined);
+---
+<footer class="v2-footer" data-duet="footer">
+  <div class="columns" data-duet="footer.columns">
+    <div class="brand-col" data-duet="footer.brand-col">
+      <div class="brand" data-duet="footer.brand">
+        <span class="tile" data-duet="footer.logo-tile">
+          {site.doctor.logo && <img class="logo" src={`${BASE}${site.doctor.logo}`} alt="" width="40" height="48" data-duet="footer.logo" />}
+        </span>
+        <span class="brand-text" data-duet="footer.brand-text">
+          <span class="name" data-duet="footer.name">{t.doctor.fullName}</span>
+          <span class="line" data-duet="footer.line">{t.doctor.brandLine}</span>
+        </span>
+      </div>
+      <p class="specialty" data-duet="footer.specialty">{t.doctor.specialty}</p>
+    </div>
+
+    <nav class="nav" aria-labelledby="v2-footer-nav" data-duet="footer.nav">
+      <h2 class="col-title" id="v2-footer-nav" data-duet="footer.col-title">{t.ui.footerNav}</h2>
+      <ul class="links" role="list" data-duet="footer.links">
+        {links.map((l) => (
+          <li><a href={l.href} aria-current={current(l.page)} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined} data-duet="footer.link">{t.ui.nav[l.page]}{l.external && <span class="sr-only"> {t.ui.newWindow}</span>}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="clinic" data-duet="footer.clinic">
+      <h2 class="col-title" data-duet="footer.col-title">{t.ui.footerClinic}</h2>
+      <p class="row address" data-duet="footer.address">
+        <MapPin className="row-icon" aria-hidden="true" {...{ 'data-duet': 'footer.row-icon' }} />
+        <span class="row-text" data-duet="footer.address-text">{t.address.street}, {t.address.city}</span>
+      </p>
+      <a class="row phone" href={`tel:${site.contact.phoneHref}`} aria-label={`${t.ui.call}: ${site.contact.phone}`} data-duet="footer.phone">
+        <Phone className="row-icon" aria-hidden="true" {...{ 'data-duet': 'footer.row-icon' }} />
+        <span class="row-text ltr" dir="ltr" data-duet="footer.phone-text">{site.contact.phone}</span>
+      </a>
+      {wa && (
+        <a class="row" href={wa} target="_blank" rel="noopener" aria-label={`${t.ui.whatsappFull} ${t.ui.newWindow}`} data-duet="footer.whatsapp">
+          <MessageCircle className="row-icon" aria-hidden="true" {...{ 'data-duet': 'footer.row-icon' }} />
+          <span class="row-text" data-duet="footer.whatsapp-text">{t.ui.whatsapp}</span>
+        </a>
+      )}
+      <a class="row" href={`mailto:${site.contact.email}`} data-duet="footer.email">
+        <Mail className="row-icon" aria-hidden="true" {...{ 'data-duet': 'footer.row-icon' }} />
+        <span class="row-text ltr" dir="ltr" data-duet="footer.email-text">{site.contact.email}</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="dock" data-duet="footer.dock">
+    <div class="dock-row" data-duet="footer.dock-row">
+      <div class="badge" data-duet="footer.badge">
+        <span class="spot spot-a11y" aria-hidden="true" data-fab-spot="a11y"></span>
+        <p class="badge-text" data-duet="footer.badge-text">
+          <span class="badge-title" data-duet="footer.badge-title">{t.ui.accessibleSite}</span>
+          <span class="badge-detail" data-duet="footer.badge-detail">{t.ui.accessibleSiteLong}</span>
+        </p>
+      </div>
+      <div class="fine" data-duet="footer.fine">
+        <p class="disclaimer" data-duet="footer.disclaimer">{t.ui.medicalDisclaimer}</p>
+        <p class="rights" data-duet="footer.rights">© {year} {t.doctor.fullName}. {t.ui.rights}</p>
+      </div>
+      <span class="spot spot-contact" aria-hidden="true" data-fab-spot="contact"></span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .v2-footer, .v2-footer * { box-sizing: border-box; }
+  .v2-footer {
+    --pad: clamp(1.5rem, 8.333vw, 7.5rem); /* side margin of the content: 120 at the 1440 drawing */
+    display: flex; flex-direction: column;
+    padding: 4rem var(--v2-fab-edge) var(--v2-fab-edge);
+    font-family: var(--v2-font); color: var(--v2-body);
+  }
+  .links { list-style: none; padding: 0; margin: 0; }
+  .v2-footer a { color: inherit; text-decoration: none; }
+  .v2-footer a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+  .v2-footer a:focus-visible { outline: 3px solid var(--v2-navy); outline-offset: 3px; border-radius: 2px; }
+  .sr-only { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* ---- Phone (390 drawing) ---- */
+  .columns { display: flex; flex-direction: column; gap: 2rem; padding-inline: 0.25rem; }
+  .brand-col { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+  .brand { display: flex; align-items: center; gap: 0.5rem; }
+  .tile { display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .logo { flex-shrink: 0; inline-size: 2.5rem; block-size: 3rem; object-fit: contain; }
+  .brand-text { display: flex; flex-direction: column; }
+  .name { font-size: 1rem; line-height: 1.25rem; font-weight: 700; color: var(--v2-navy); }
+  .line { font-size: 0.75rem; line-height: 1rem; font-weight: 400; color: var(--v2-muted); }
+  .specialty { font-size: 0.9375rem; line-height: 1.5rem; color: var(--v2-body); text-wrap: wrap; }
+
+  .nav { display: flex; flex-direction: column; }
+  .col-title { margin-block-end: 0.25rem; font-family: var(--v2-font); font-size: 1rem; line-height: 1.5rem; font-weight: 700; color: var(--v2-navy); letter-spacing: normal; text-wrap: wrap; }
+  .links { display: flex; flex-wrap: wrap; }
+  .links li { inline-size: 50%; }
+  .links a { display: block; padding-block: 0.625rem; font-size: 1rem; line-height: 1.5rem; font-weight: 400; color: var(--v2-body); }
+
+  .clinic { display: flex; flex-direction: column; gap: 0.875rem; }
+  .clinic .col-title { margin-block-end: 0; }
+  .row { display: flex; align-items: flex-start; gap: 0.625rem; font-size: 1rem; line-height: 1.5rem; font-weight: 400; color: var(--v2-body); }
+  .row :global(.row-icon) { flex-shrink: 0; inline-size: 1.125rem; block-size: 1.125rem; margin-block-start: 0.1875rem; color: var(--v2-link); }
+  .row-text { flex: 1; text-wrap: wrap; overflow-wrap: anywhere; }
+  .row-text.ltr { text-align: end; }
+
+  .fine { display: flex; flex-direction: column; gap: 0.5rem; margin-block-start: 2rem; padding: 1.5rem 0.25rem 0; border-block-start: 1px solid var(--v2-hairline); }
+  .disclaimer, .rights { font-size: 0.8125rem; line-height: 1.375rem; color: var(--v2-muted); text-wrap: wrap; }
+
+  /* The last row. On the phone it is a grid: the fine print across the top, the badge and the contact spot under it. */
+  .dock { display: contents; }
+  .dock-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'fine fine' 'badge spot'; justify-content: space-between; align-items: end; row-gap: 1.5rem; grid-template-rows: auto minmax(6.5rem, auto); }
+  .dock-row .fine { grid-area: fine; }
+  .badge { grid-area: badge; justify-self: start; max-inline-size: 100%; display: flex; align-items: center; gap: 0.75rem; }
+  .spot-contact { grid-area: spot; }
+  .spot { display: block; flex-shrink: 0; inline-size: var(--v2-fab); }
+  .spot-a11y { align-self: flex-end; block-size: var(--v2-fab); } /* level with the bottom: the fixed button rests here */
+  .spot-contact { block-size: 6.5rem; }
+  .badge-text { display: flex; flex-direction: column; inline-size: 11.25rem; flex-shrink: 1; min-inline-size: 0; }
+  .badge-title { font-size: 0.9375rem; line-height: 1.375rem; font-weight: 700; color: var(--v2-navy); }
+  .badge-detail { font-size: 0.8125rem; line-height: 1.25rem; font-weight: 400; color: var(--v2-muted); }
+
+  /* ---- Desktop (1440 drawing) ---- */
+  @media (min-width: 64rem) {
+    .v2-footer { padding-block-start: 6rem; }
+    .columns {
+      display: flex; flex-direction: row; align-items: flex-start; justify-content: space-between; gap: clamp(2rem, 4.444vw, 4rem);
+      inline-size: min(100% - 2 * (var(--pad) - var(--v2-fab-edge)), 75rem); margin-inline: auto; padding-inline: 0;
+    }
+    .brand-col { flex: 0 1 22.5rem; align-items: stretch; gap: 1.25rem; }
+    .brand { gap: 1rem; }
+    .tile { inline-size: 4rem; block-size: 4rem; background: var(--v2-white); border-radius: var(--v2-r-s); }
+    .name { font-size: 1.375rem; line-height: 2rem; }
+    .line { font-size: 0.9375rem; line-height: 1.5rem; }
+    .specialty { font-size: 1rem; line-height: 1.75rem; }
+    .nav { flex: none; gap: 0.75rem; }
+    .nav .col-title, .clinic .col-title { margin-block-end: 0.25rem; }
+    .links { flex-direction: column; flex-wrap: nowrap; gap: 0.75rem; }
+    .links li { inline-size: auto; }
+    .links a { padding-block: 0; }
+    .clinic { flex: 0 1 22.5rem; gap: 0.75rem; }
+    .row { align-items: center; gap: 0.75rem; }
+    .row :global(.row-icon) { margin-block-start: 0; }
+    .row.address { align-items: flex-start; }
+    .address :global(.row-icon) { margin-block-start: 0.1875rem; }
+    .row-text { flex: 0 1 auto; overflow-wrap: anywhere; }
+    .address .row-text { flex: 1; }
+    .phone .row-text { font-weight: 700; color: var(--v2-navy); }
+    .row-text.ltr { text-align: start; }
+
+    .dock {
+      display: flex; align-items: flex-end;
+      margin-block-start: 4rem; padding-block-start: 2rem; min-block-size: 7.5rem; border-block-start: 1px solid var(--v2-hairline);
+    }
+    .dock-row { display: flex; flex: 1; align-items: stretch; gap: clamp(2rem, 5.556vw, 5rem); }
+    .dock-row .fine { flex: 1 1 0; margin: 0; padding: 0; border: 0; }
+    .badge { flex: 0 0 20.5rem; align-self: flex-end; gap: 1.5rem; }
+    .badge-text { inline-size: auto; flex: 1; }
+    .badge-title { font-size: 1rem; line-height: 1.5rem; }
+    .badge-detail { font-size: 0.875rem; line-height: 1.25rem; }
+    .spot-a11y { block-size: var(--v2-fab); }
+    .spot-contact { flex-shrink: 0; align-self: flex-end; block-size: 7.5rem; }
+    .disclaimer, .rights { font-size: 0.875rem; line-height: 1.5rem; }
+    .dock-row .disclaimer { align-self: stretch; }
+  }
+</style>

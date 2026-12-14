@@ -1,0 +1,214 @@
+---
+/**
+ * v2 header, on every page. Desktop (64rem and up): a white pill with logo, three links and the filled
+ * booking button. Phone: the pill holds logo, booking button and a menu button; the menu is a white panel
+ * under the bar with the three links, call and WhatsApp, over a dimmed page.
+ * The current page's link is marked (aria-current); on the appointment page no link is, and the booking
+ * button takes the sky ring.
+ */
+import { ArrowLeft, Menu, MessageCircle, Phone, X } from 'lucide-react';
+import { site } from '../../site.config';
+import { BASE, bookLink, href, whatsappHref, type Ctx, type PageId } from '../../i18n';
+
+interface Props { ctx: Ctx }
+const { ctx } = Astro.props;
+const { t } = ctx;
+const items: PageId[] = ['home', 'about', 'services'];
+const book = bookLink(ctx);
+const onBookPage = ctx.page === 'appointment' && !book.external;
+const wa = whatsappHref();
+const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') : undefined);
+---
+<header class="v2-header" data-duet="header">
+  <div class="scrim" data-menu-scrim data-duet="menu.scrim" hidden></div>
+  <div class="bar" data-duet="header.bar">
+    <a class="brand" href={href(ctx, 'home')} aria-current={current('home')} data-duet="header.brand">
+      {site.doctor.logo && <img class="logo" src={`${BASE}${site.doctor.logo}`} alt="" width="40" height="48" data-duet="header.logo" />}
+      <span class="brand-text" data-duet="header.brand-text">
+        <span class="name" data-duet="header.name">{t.doctor.fullName}</span>
+        <span class="line" data-duet="header.line">{t.doctor.brandLine}</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label={t.ui.mainNav} data-duet="header.nav">
+      {items.map((p) => (
+        <a class="nav-item" href={href(ctx, p)} aria-current={current(p)} data-duet="header.nav-item"><span data-duet="header.nav-label">{t.ui.nav[p]}</span></a>
+      ))}
+    </nav>
+
+    <div class="actions" data-duet="header.actions">
+      <a class="book" href={book.href} aria-current={onBookPage ? 'page' : undefined} target={book.external ? '_blank' : undefined} rel={book.external ? 'noopener' : undefined} data-duet="header.book">
+        <span data-duet="header.book-label">{t.ui.book}</span>
+        {book.external && <span class="sr-only">{t.ui.newWindow}</span>}
+        <ArrowLeft className="book-arrow" aria-hidden="true" {...{ 'data-duet': 'header.book-arrow' }} />
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="v2-menu" data-menu-toggle data-duet="header.menu-button">
+        <Menu className="icon i-open" aria-hidden="true" {...{ 'data-duet': 'header.menu-icon' }} />
+        <X className="icon i-close" aria-hidden="true" {...{ 'data-duet': 'header.menu-icon' }} />
+        <span class="sr-only">{t.ui.menu}</span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="menu" id="v2-menu" aria-label={t.ui.mainNav} data-duet="menu.panel" hidden>
+    {items.map((p) => (
+      <a class="menu-link" href={href(ctx, p)} aria-current={current(p)} data-duet="menu.link">
+        <span data-duet="menu.link-label">{t.ui.nav[p]}</span>
+        <ArrowLeft className="menu-arrow" aria-hidden="true" {...{ 'data-duet': 'menu.link-arrow' }} />
+      </a>
+    ))}
+    <div class="menu-contact" data-duet="menu.contact">
+      <div class="menu-row" data-duet="menu.contact-row">
+        <a class="menu-call" href={`tel:${site.contact.phoneHref}`} aria-label={`${t.ui.call}: ${site.contact.phone}`} data-duet="menu.call">
+          <Phone className="menu-icon" aria-hidden="true" {...{ 'data-duet': 'menu.call-icon' }} />
+          <span dir="ltr" data-duet="menu.call-number">{site.contact.phone}</span>
+        </a>
+        {wa && (
+          <a class="menu-wa" href={wa} target="_blank" rel="noopener" aria-label={`${t.ui.whatsappFull} ${t.ui.newWindow}`} data-duet="menu.whatsapp">
+            <MessageCircle className="menu-icon" aria-hidden="true" {...{ 'data-duet': 'menu.whatsapp-icon' }} />
+            <span data-duet="menu.whatsapp-label">{t.ui.whatsapp}</span>
+          </a>
+        )}
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.v2-header');
+  const toggle = root?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = root?.querySelector<HTMLElement>('#v2-menu');
+  const scrim = root?.querySelector<HTMLElement>('[data-menu-scrim]');
+  if (root && toggle && menu && scrim) {
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    const set = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+      scrim.hidden = !open;
+    };
+    toggle.addEventListener('click', () => set(!isOpen()));
+    scrim.addEventListener('click', () => set(false));
+    menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) set(false); });
+    root.addEventListener('focusout', (e) => {
+      if (isOpen() && e.relatedTarget && !root.contains(e.relatedTarget as Node)) set(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) { set(false); toggle.focus(); }
+    });
+    // The menu belongs to the phone layout: close it when the page grows to the desktop layout.
+    matchMedia('(min-width: 64rem)').addEventListener('change', (e) => { if (e.matches) set(false); });
+  }
+</script>
+
+<style>
+  .v2-header, .v2-header * { box-sizing: border-box; }
+  .v2-header {
+    position: sticky; inset-block-start: 0; z-index: 40;
+    display: flex; justify-content: center;
+    padding: 0.75rem 0.75rem 0;
+    font-family: var(--v2-font);
+  }
+  /* The page colour behind the bar: content scrolls under a plain band, not around the pill. */
+  .v2-header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--bg); }
+  .bar {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: space-between;
+    inline-size: 100%; max-inline-size: var(--v2-panel); block-size: 4rem;
+    padding-block: 0; padding-inline: 1rem 0.625rem;
+    background: var(--v2-white); border-radius: var(--v2-r-pill); box-shadow: var(--v2-shadow-card);
+  }
+  .brand { display: flex; align-items: center; gap: 0.5rem; color: var(--v2-navy); text-decoration: none; }
+  .logo { flex-shrink: 0; inline-size: 2rem; block-size: 2.375rem; object-fit: contain; }
+  .brand-text { display: flex; flex-direction: column; }
+  .name { font-size: 1rem; line-height: 1.25rem; font-weight: 700; color: var(--v2-navy); white-space: nowrap; }
+  .line { font-size: 0.75rem; line-height: 1rem; font-weight: 400; color: var(--v2-muted); white-space: nowrap; }
+
+  .nav { display: none; }
+  .nav-item > span, .book > span:not(.sr-only), .menu-link > span, .menu-call > span, .menu-wa > span { display: block; }
+  .actions { display: flex; align-items: center; gap: 0.375rem; }
+  .book {
+    display: flex; align-items: center; flex-shrink: 0; gap: 0.5rem;
+    block-size: 2.75rem; padding-inline: 1rem;
+    border-radius: var(--v2-r-pill); background: var(--v2-navy); color: var(--v2-white);
+    font-size: 0.9375rem; line-height: 1.25rem; font-weight: 700; text-decoration: none; white-space: nowrap;
+  }
+  .book :global(.book-arrow) { display: none; flex-shrink: 0; inline-size: 1.125rem; block-size: 1.125rem; color: var(--v2-white); }
+  .book[aria-current='page'] { box-shadow: 0 0 0 3px var(--v2-sky-ring); }
+  .book:hover:not([aria-current]) { box-shadow: var(--v2-focus-ring); }
+  :global([dir='ltr']) .book :global(.book-arrow) { transform: scaleX(-1); }
+
+  .menu-button {
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    inline-size: 2.75rem; block-size: 2.75rem; padding: 0; border: 0; cursor: pointer;
+    border-radius: var(--v2-r-pill); background: var(--v2-cream); color: var(--v2-navy);
+  }
+  .menu-button :global(.icon) { flex-shrink: 0; inline-size: 1.375rem; block-size: 1.375rem; }
+  .menu-button :global(.i-close), .menu-button[aria-expanded='true'] :global(.i-open) { display: none; }
+  .menu-button[aria-expanded='true'] { background: var(--v2-sky-tint); }
+  .menu-button[aria-expanded='true'] :global(.i-close) { display: block; }
+
+  /* Dimmed page behind the open menu. It sits under the bar and the panel, over the page and the corner buttons. */
+  .scrim { position: fixed; inset: 0; background: rgba(21, 36, 90, 0.4); }
+  .scrim[hidden], .menu[hidden] { display: none; }
+
+  .menu {
+    position: absolute; z-index: 1; inset-inline: 0.75rem; inset-block-start: calc(100% + 0.5rem);
+    display: flex; flex-direction: column; gap: 0.25rem; padding: 0.75rem;
+    background: var(--v2-white); border-radius: var(--v2-r-card);
+    box-shadow: var(--v2-shadow-menu);
+  }
+  .menu-link {
+    display: flex; align-items: center; justify-content: space-between; min-block-size: 3.75rem; padding-inline: 1rem;
+    border-radius: var(--v2-r-s); color: var(--v2-navy); text-decoration: none;
+    font-size: 1.25rem; line-height: 1.75rem; font-weight: 400;
+  }
+  .menu-link[aria-current] { background: var(--v2-sky-tint); font-weight: 700; }
+  .menu-link :global(.menu-arrow) { flex-shrink: 0; inline-size: 1.125rem; block-size: 1.125rem; color: var(--v2-muted); }
+  .menu-link[aria-current] :global(.menu-arrow) { color: var(--v2-navy); }
+  :global([dir='ltr']) .menu-link :global(.menu-arrow) { transform: scaleX(-1); }
+  .menu-contact { display: flex; flex-direction: column; gap: 0.75rem; margin-block-start: 0.5rem; padding: 1rem 0.25rem 0.25rem; border-block-start: 1px solid var(--v2-hairline); }
+  .menu-row { display: flex; gap: 0.75rem; inline-size: 100%; }
+  .menu-call, .menu-wa {
+    display: flex; flex: 1; align-items: center; justify-content: center; gap: 0.5rem; block-size: 3.25rem;
+    border-radius: var(--v2-r-pill); text-decoration: none; font-size: 1rem; line-height: 1.5rem; font-weight: 700;
+  }
+  .menu-call { border: 1px solid var(--v2-hairline); background: var(--v2-white); color: var(--v2-navy); }
+  .menu-wa { background: var(--v2-whatsapp); color: var(--v2-white); }
+  .menu :global(.menu-icon) { flex-shrink: 0; inline-size: 1.125rem; block-size: 1.125rem; }
+
+  .nav-item, .brand, .book, .menu-link, .menu-call, .menu-wa { transition: none; }
+  .nav-item:focus-visible, .brand:focus-visible, .book:focus-visible, .menu-button:focus-visible, .menu-link:focus-visible, .menu-call:focus-visible, .menu-wa:focus-visible {
+    outline: 3px solid var(--v2-navy); outline-offset: 3px; border-radius: var(--v2-r-pill);
+  }
+  .menu-link:focus-visible { border-radius: var(--v2-r-s); }
+  .sr-only { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-a11y-motion])) .menu:not([hidden]) { animation: drop 200ms ease-out; }
+    @keyframes drop { from { opacity: 0; transform: translateY(-0.5rem); } }
+  }
+
+  /* Text enlarged from the accessibility panel: rem media queries do not see it, so the bar wraps instead of overflowing, and unpins. */
+  :global(html[style*='--a11y-scale']) .v2-header { position: static; }
+  :global(html[style*='--a11y-scale']) .bar { block-size: auto; min-block-size: 4rem; flex-wrap: wrap; row-gap: 0.5rem; padding-block: 0.5rem; }
+  :global(html[style*='--a11y-scale']) :is(.name, .line) { white-space: normal; }
+  :global(html[style*='--a11y-scale']) .nav { flex-wrap: wrap; }
+
+  /* Desktop: 1440 drawing. The menu button, the panel and the scrim belong to the phone. */
+  @media (min-width: 64rem) {
+    .v2-header { padding: 1.5rem clamp(1rem, 6.667vw, 6rem) 0; }
+    .bar { block-size: 4.5rem; padding-inline: 0.75rem; }
+    .brand { gap: 0.75rem; padding-inline-start: 0.75rem; }
+    .logo { inline-size: 2.5rem; block-size: 3rem; }
+    .name { font-size: 1.125rem; line-height: 1.5rem; }
+    .line { font-size: 0.8125rem; }
+    .nav { display: flex; align-items: center; gap: 0.25rem; }
+    .nav-item { padding: 0.5rem 1rem; border-radius: var(--v2-r-pill); color: var(--v2-body); text-decoration: none; font-size: 1rem; line-height: 1.5rem; font-weight: 400; }
+    .nav-item:hover { background: var(--v2-sky-tint); }
+    .nav-item[aria-current] { background: var(--v2-sky-tint); color: var(--v2-navy); font-weight: 700; }
+    .book { gap: 0.5rem; block-size: 3rem; padding-inline: 1.5rem; font-size: 1rem; line-height: 1.5rem; }
+    .book :global(.book-arrow) { display: block; }
+    .book[aria-current='page'] { box-shadow: 0 0 0 4px var(--v2-sky-ring); }
+    .menu-button, .menu, .scrim { display: none; }
+  }
+</style>

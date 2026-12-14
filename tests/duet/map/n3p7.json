@@ -1,0 +1,50 @@
+{
+ "sections": [
+  "n3v4",
+  "n3vg"
+ ],
+ "nodes": {
+  "n3v4": "header",
+  "n3v5": "header.bar",
+  "n3v6": "header.brand",
+  "n3v7": "header.logo",
+  "n3v8": "header.brand-text",
+  "n3v9": "header.name",
+  "n3va": "header.line",
+  "n3vb": "header.actions",
+  "n3vc": "header.book",
+  "n3vd": "header.book-label",
+  "n3ve": "header.menu-button",
+  "n3vf": "header.menu-icon",
+  "n3vg": "menu.panel",
+  "n3vh": "menu.link#1",
+  "n3vi": "menu.link-label#1",
+  "n3vj": "menu.link-arrow#1",
+  "n3vk": "menu.link#2",
+  "n3vl": "menu.link-label#2",
+  "n3vm": "menu.link-arrow#2",
+  "n3vn": "menu.link#3",
+  "n3vo": "menu.link-label#3",
+  "n3vp": "menu.link-arrow#3",
+  "n3vq": "menu.contact",
+  "n3vr": "menu.contact-row",
+  "n3vs": "menu.call",
+  "n3vt": "menu.call-icon",
+  "n3vu": "menu.call-number",
+  "n3vv": "menu.whatsapp",
+  "n3vw": "menu.whatsapp-icon",
+  "n3vx": "menu.whatsapp-label"
+ },
+ "skip": {
+  "n3v2": "The scrim is a fixed layer over the whole screen; as a section its picture is the whole screen, including the hero that a later item builds. Its box and colour are tested in tests/fabs.spec.ts",
+  "n3uv": "Fixed corner button: drawn at a viewport position inside the hero; on the site it is position: fixed. Its size, colour and place are tested in tests/fabs.spec.ts",
+  "n3ux": "Fixed corner button: drawn at a viewport position inside the hero; on the site it is position: fixed. Its size, colour and place are tested in tests/fabs.spec.ts"
+ },
+ "pending": [
+  "n3u0"
+ ],
+ "hideInVisual": [
+  "n3uv",
+  "n3ux"
+ ]
+}

@@ -9,7 +9,7 @@
    muted/yellow 6.9:1 · white on primary 16.5:1 · primary/bg 15.3:1 · footer fg/footer bg 14.5:1.
    Hero text (fg) sits on a photo under a light veil of at least 54%: calculated worst case, a black pixel in the photo, 4.8:1. */
 :root[data-template='journey'] {
-  --bg: #f7f6f1;
+  --bg: var(--v2-cream);
   --surface: #ffffff;
   --surface-2: oklch(94% 0.018 175);
   --jr-sage: oklch(93.6% 0.018 175);
@@ -83,9 +83,6 @@
   --j-tr-label: 0;
 }
 :root[data-template='journey'] body { font-size: var(--j-body); line-height: var(--j-lh-body); }
-:root[data-template='journey'] .site-header { border-block-end-color: transparent; }
-:root[data-template='journey'] :is(.nav-list a, .btn-book)[aria-current='page'] { background: var(--jr-sage); color: var(--fg); }
-:root[data-template='journey'] .site-footer { border-block-start: 1px solid var(--line); }
 
 /* Journey label, shared by the home and the Journey inner pages.
    Label: a small dot + text. Latin is uppercase and tracked; Hebrew has no case, so it is a size up,

@@ -72,18 +72,26 @@ html[data-a11y-contrast][data-a11y-contrast] {
 html[data-a11y-contrast][data-a11y-contrast] a { text-decoration: underline; }
 html[data-a11y-contrast] a:not([data-tone]):not(:where(#a11y-dialog a)) { color: var(--primary); }
 html[data-a11y-contrast] *:not(img) { background-image: none !important; }
-html[data-a11y-contrast] .fab-contact a { border: 2px solid white; }
-html[data-a11y-contrast] .site-footer { border-block-start: 2px solid white; }
 html[data-a11y-contrast] [data-decor] { display: none !important; }
-html[data-a11y-contrast] .site-header { background: black; }
-html[data-a11y-contrast] .brand-logo { background: white; border-radius: 0.5rem; padding: 0.25rem; }
-html[data-a11y-contrast][data-a11y-contrast] :is(.brand-name, .brand-spec) { color: white; }
+/* v2 header, footer and corner buttons (src/components/v2): black panels with white edges, the yellow primary for the booking buttons. */
+html[data-a11y-contrast] .v2-header :is(.bar, .menu) { background: black; border: 2px solid white; box-shadow: none; }
+html[data-a11y-contrast] .v2-header .menu-button { background: black; color: white; border: 2px solid white; }
+html[data-a11y-contrast] .v2-header .logo, html[data-a11y-contrast] .v2-footer .tile { background: white; border-radius: 0.5rem; padding: 0.25rem; }
+html[data-a11y-contrast][data-a11y-contrast] .v2-header :is(.name, .line, .menu-call) { color: white; }
+html[data-a11y-contrast][data-a11y-contrast] .v2-header :is(.nav-item, .menu-link)[aria-current] { background: transparent; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
+html[data-a11y-contrast][data-a11y-contrast] .v2-header :is(.book, .menu-wa) { background: var(--primary); color: var(--on-primary); box-shadow: none; }
+html[data-a11y-contrast][data-a11y-contrast] .v2-header .book[aria-current] { outline: 3px solid white; outline-offset: 3px; }
+html[data-a11y-contrast][data-a11y-contrast] .v2-header .menu-call { border-color: white; }
+html[data-a11y-contrast] .v2-footer .dock, html[data-a11y-contrast] .v2-footer .fine { border-color: white; }
+html[data-a11y-contrast][data-a11y-contrast] .v2-footer :is(.name, .line, .specialty, .col-title, .row, .row-text, .badge-title, .badge-detail, .disclaimer, .rights, .row-icon) { color: white; }
+html[data-a11y-contrast][data-a11y-contrast] .v2-footer a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; }
+html[data-a11y-contrast] [data-duet-fixed] .fab, html[data-a11y-contrast] .fab[data-duet-fixed] { background: black; color: white; border: 2px solid white; box-shadow: none; }
 html[data-a11y-contrast] #a11y-dialog { border: 2px solid white; }
 html[data-a11y-contrast] [data-slot='button']:not([class*='bg-primary']) { border-color: white; }
 html[data-a11y-contrast] [data-slot='button'][class*='bg-primary'] { border-color: black; }
 
 /* Grayscale: applied to page regions, not <body>, so fixed elements keep working. */
-html[data-a11y-mono] :is(.site-header, main, .site-footer, .fab-contact) { filter: grayscale(1); }
+html[data-a11y-mono] :is(.v2-header, main, .v2-footer, [data-duet-fixed]) { filter: grayscale(1); }
 
 /* Highlight links. Link-buttons (data-tone) keep their own colours; they get the dashed outline. */
 html[data-a11y-links] a:not([data-tone]) {
@@ -155,6 +163,5 @@ html[data-a11y-focus] :focus {
 }
 
 /* High contrast: the current menu item drops Journey's light sage fill (white text on it was unreadable) and is marked by a thick underline. */
-html[data-a11y-contrast][data-a11y-contrast] :is(.nav-list a, .btn-book)[aria-current] { background: transparent; color: var(--fg); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
 html[data-a11y-contrast][data-a11y-contrast] .jh-bg::after { background: oklch(0% 0 none / 0.8); }
 html[data-a11y-contrast][data-a11y-contrast] a[data-tone='secondary'] { background: black; }

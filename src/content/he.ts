@@ -36,6 +36,7 @@ const he: Content = {
     bookShort: 'לתור',
     call: 'התקשרו',
     callFull: 'התקשרו למרפאה',
+    contactGroup: 'יצירת קשר מהירה',
     whatsapp: 'וואטסאפ',
     whatsappFull: 'שלחו הודעת וואטסאפ',
     email: 'דוא״ל',

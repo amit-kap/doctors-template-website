@@ -13,7 +13,7 @@ A developer or agent can launch a compliant two-language clinic site in under a 
 1. A new patient lands on the home page and sees, above the fold: specialty, one "book a first appointment" button, call/WhatsApp, address and today's hours.
 2. Reads about the doctor and the services.
 3. Books: phone, WhatsApp, request form or external booking link.
-4. Anyone can open the accessibility panel from a fixed side button on every page (bottom, inline start; added 2026-12-12 at Ory's request), and the statement from the footer.
+4. Anyone can open the accessibility panel from a fixed corner button on every page (bottom, inline start; added 2026-12-12 at Ory's request), and the statement from the footer. Call and WhatsApp are fixed corner buttons at the bottom, inline end (v2). The footer's last row keeps their spots free, so at the end of the page each button rests in its spot.
 
 ## Included
 - One layout: Journey (chosen 2026-12-10). Landing, Profile and Family were removed.
@@ -23,6 +23,7 @@ A developer or agent can launch a compliant two-language clinic site in under a 
 - Built from Glaze components and themed through Glaze tokens (M2, 2026-12-10). React runs only at build time, so pages are plain HTML with a few small scripts and no React in the browser.
 - Native accessibility panel and statement generated from config; every panel setting also reaches Glaze components.
 - Pre-launch checker for demo leftovers and forbidden ad wording.
+- v2 header, menu, footer and corner buttons (T55, 2026-12-14): a pinned white pill header with the logo, three links (home, about, treatment areas) and the filled booking button, no phone number. The current page's link is marked; on the appointment page no link is and the booking button takes a sky ring. On phones the pill holds the logo, the booking button and a menu button; the menu is a panel under the bar with the three links, call and WhatsApp, over a dimmed page (Escape, a click on the dimmed page, or a link closes it). The footer is on every page: brand, site links, clinic contact, accessibility note, medical disclaimer, rights. The corner buttons do not move or animate.
 - v2 design (M6, from 2026-12-14): built to the v2 Duet file and tested against it. `/kit/` shows the graphic language (arch, disc, orbit, markers); it is not linked and not indexed. Treatment-area cards link to the area's surgery or guide page when it has one.
 
 ## Excluded

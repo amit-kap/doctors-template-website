@@ -7,12 +7,6 @@
 ### M6 v2 design
 Goal: The site looks and moves like the v2 Duet design on every page at 1440 and 390, with 0 axe violations. Spec: docs/v2-plan.md
 
-- **T55** `ux` **Header, menu, footer and corner buttons**
-
-  The v2 header with the navy booking button, the mobile menu, and a footer whose last row keeps room for the fixed corner buttons. Nothing drifts.
-
-  Done when: at 1440, 1024 and 390 the corner buttons rest in their footer spots at page end and cover no control mid-page.
-
 - **T56** `ux` **Home page v2**
 
   Rebuild the home page in the drawn section order, split into section components, with every text from `he.ts`.

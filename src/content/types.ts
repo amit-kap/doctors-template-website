@@ -28,6 +28,8 @@ export interface Content {
     bookShort: string;
     call: string;
     callFull: string;
+    /** Accessible name of the group of corner buttons (WhatsApp, call). */
+    contactGroup: string;
     whatsapp: string;
     whatsappFull: string;
     email: string;

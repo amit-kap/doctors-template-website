@@ -1,7 +1,8 @@
 # Changelog
 
 ## Unreleased
-- **T54** `feat` Graphic kit components: one geometry table and the Figure, PanelDecor, Orbit and TreatmentCard components with the animal icons; `/kit/` shows the four compositions and passes the Duet tests; the Duet file now uses the kit everywhere.
+- **T55** `feat` v2 header, footer and corner buttons: header, phone menu, footer and fixed corner buttons on every page, and at page end each button rests in its footer spot; focus is kept clear of the buttons; maps for all 15 page artboards.
+- **T54** `feat` Graphic kit components: one geometry table drives Figure, PanelDecor, Orbit and TreatmentCard with the animal icons, and `/kit/` shows the four compositions and passes the Duet tests; the Duet file now uses the kit everywhere.
 - **T53** `chore` v2 tokens and type: Rubik replaces Heebo, the v2 colours, radii, shadows and layout sizes are tokens in src/styles/v2/tokens.css, and Verify now runs Playwright tests against the Duet design, axe on every page and the token contrast pairs.
 - **T52** `ux` Visit steps get photos: a mom calling with her baby, a city road, a child's exam and a happy mom and son (Pexels, credits in site.config.ts); the step-1 button panel is gone.
 - **T51** `ux` Credentials photo: a tall surgery photo sits beside the lists, set as credPhoto in site.config.ts.

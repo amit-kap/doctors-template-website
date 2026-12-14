@@ -139,7 +139,9 @@ for (const [ab, meta] of ARTBOARDS) {
           if (side && r.styles[`border-${side}-width`] === '0px' && s.styles[`border-${side}-width`] === '0px') continue;
           if (s.styles[p] !== v) problems.push(`${where}: ${p} "${s.styles[p]}", Duet "${v}"`);
         }
-        if (n.type === 'text' && s.text !== r.text) problems.push(`${where}: text "${s.text}", Duet "${r.text}"`);
+        // A year is computed at build time (© line), so years compare as equal.
+        const year = (x: string) => x.replace(/\b20\d\d\b/g, 'YYYY');
+        if (n.type === 'text' && year(s.text) !== year(r.text)) problems.push(`${where}: text "${s.text}", Duet "${r.text}"`);
         if (n.type === 'image' && s.tag !== 'IMG' && s.tag !== 'PICTURE') problems.push(`${where}: is <${s.tag.toLowerCase()}>, Duet an image`);
       }
       expect(problems, `${problems.length} differences:\n${problems.join('\n')}`).toEqual([]);

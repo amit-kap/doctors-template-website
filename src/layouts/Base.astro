@@ -9,8 +9,9 @@ import '../styles/themes.css';
 import '../styles/a11y.css';
 import { site } from '../site.config';
 import { dirOf, href, topicHref, type Ctx } from '../i18n';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import Header from '../components/v2/Header.astro';
+import Footer from '../components/v2/Footer.astro';
+import CornerButtons from '../components/v2/CornerButtons.astro';
 import A11yPanel from '../components/A11yPanel.astro';
 import { generator } from '../build-info';
 
@@ -61,6 +62,7 @@ const canonical = new URL(ctx.topic ? topicHref(ctx, ctx.topic.kind, ctx.topic.s
       <slot />
     </main>
     <Footer ctx={ctx} />
+    <CornerButtons ctx={ctx} />
     <A11yPanel ctx={ctx} />
   </body>
 </html>
