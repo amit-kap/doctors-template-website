@@ -51,7 +51,7 @@ const access = (Object.entries(site.accessibility.physical) as [keyof typeof lab
 </section>
 
 <style>
-  .loc { box-sizing: border-box; padding: 4.5rem 0.75rem 0; font-family: var(--v2-font); color: var(--v2-navy); }
+  .loc { box-sizing: border-box; padding: 6.75rem 0.75rem 0; font-family: var(--v2-font); color: var(--v2-navy); }
   .panel { box-sizing: border-box; display: flex; flex-direction: column; padding: 0.75rem; border-radius: var(--v2-r-card); background: var(--v2-white); }
   .top { display: flex; flex-direction: column; align-items: flex-start; padding: 1.25rem 0.5rem 0; }
   .title { margin: 1rem 0 0; font-size: 2.25rem; line-height: 2.75rem; font-weight: 700; letter-spacing: -0.02em; color: var(--v2-navy); text-wrap: wrap; }
@@ -69,7 +69,7 @@ const access = (Object.entries(site.accessibility.physical) as [keyof typeof lab
   .access-text { font-size: 1rem; line-height: 1.5rem; color: var(--v2-body); }
 
   @media (min-width: 64rem) {
-    .loc { padding: 9rem clamp(1.5rem, 6.667vw, 6rem) 0; }
+    .loc { padding: 13.5rem clamp(1.5rem, 6.667vw, 6rem) 0; }
     .panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 32.5rem); grid-template-rows: auto 1fr; column-gap: clamp(2rem, 4.444vw, 4rem); padding: 1rem; border-radius: var(--v2-r-panel); }
     .top { grid-column: 1; grid-row: 1; padding: 4rem 0 0 0; padding-inline-start: clamp(1.5rem, 5.556vw, 5rem); }
     .title { margin-block-start: 1rem; font-size: 3.5rem; line-height: 4rem; }
