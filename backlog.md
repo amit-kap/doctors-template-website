@@ -7,12 +7,6 @@
 ### M6 v2 design
 Goal: The site looks and moves like the v2 Duet design on every page at 1440 and 390, with 0 axe violations. Spec: docs/v2-plan.md
 
-- **T56** `ux` **Home page v2**
-
-  Rebuild the home page in the drawn section order, split into section components, with every text from `he.ts`.
-
-  Done when: the page matches `home-v2-desktop-1440.jpg` and `home-v2-mobile-390.jpg`.
-
 - **T57** `feat` **Motion for the v2 pages**
 
   Hero load motion, the scroll-driven visit path and card hover rings, from the motion sheet. Nothing moves under reduced motion.

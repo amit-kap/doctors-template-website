@@ -1,0 +1,10 @@
+---
+/** Arrow that points along the reading direction (left in RTL, mirrored in LTR). Size comes from the parent's CSS. */
+import { ArrowLeft } from 'lucide-react';
+interface Props { duet?: string; class?: string }
+const { duet, class: cls } = Astro.props;
+---
+<ArrowLeft className={`v2-arrow ${cls ?? ''}`} aria-hidden="true" {...(duet ? { 'data-duet': duet } : {})} />
+<style is:global>
+  [dir='ltr'] .v2-arrow { transform: scaleX(-1); }
+</style>

@@ -1,0 +1,64 @@
+---
+/** Parent guides: four speech-bubble cards that link to the guide pages. Desktop: cards with a link line, the 2nd and 4th lower. */
+import { MessageCircleQuestionMark } from 'lucide-react';
+import { topicHref, type Ctx } from '../../../i18n';
+import ArrowIcon from './ArrowIcon.astro';
+
+interface Props { ctx: Ctx }
+const { ctx } = Astro.props;
+const { t } = ctx;
+const TINTS = ['sky-tint', 'peach', 'mint', 'lilac'];
+---
+<section class="guides" aria-labelledby="guides-h" data-duet="guides">
+  <div class="head" data-duet="guides.head">
+    <h2 id="guides-h" class="title" data-duet="guides.title">{t.topicLabels.guidesTitle}</h2>
+    <p class="lead" data-duet="guides.lead">{t.topicLabels.guidesIntro}</p>
+  </div>
+  <ul class="bubbles" role="list" data-duet="guides.bubbles" data-bubbles>
+    {t.guides.map((g, i) => (
+      <li>
+        <a class="bubble" href={topicHref(ctx, 'guides', g.slug)} style={`--tint:var(--v2-${TINTS[i % 4]})`} data-duet="guide">
+          <span class="icon" aria-hidden="true" data-duet="guide.icon"><MessageCircleQuestionMark className="q" {...{ 'data-duet': 'guide.icon-svg' }} /></span>
+          <span class="body">
+            <span class="g-title" data-duet="guide.title">{g.title}</span>
+            <span class="link"><span class="link-label" data-duet="guide.link-label">{t.ui.readMore}</span><ArrowIcon class="a" duet="guide.arrow" /></span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .guides { box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; padding: 4.5rem 1.25rem 0; font-family: var(--v2-font); color: var(--v2-navy); }
+  .head { display: flex; flex-direction: column; align-items: flex-start; }
+  .title { margin: 0; font-size: 2.25rem; line-height: 2.75rem; font-weight: 700; letter-spacing: -0.02em; color: var(--v2-navy); text-wrap: wrap; }
+  .lead { margin: 0.75rem 0 0; font-size: 1.0625rem; line-height: 1.75rem; color: var(--v2-body); text-wrap: wrap; }
+  .bubbles { list-style: none; inline-size: 100%; display: flex; flex-direction: column; gap: 0.75rem; margin: 1.75rem 0 0; padding: 0; }
+  .bubble { box-sizing: border-box; display: flex; align-items: center; gap: 1rem; padding: 1.25rem; border-radius: 1.75rem 1.75rem 0.5rem 1.75rem; border-end-start-radius: 0.5rem; border-end-end-radius: 1.75rem; background: var(--v2-white); box-shadow: var(--v2-shadow-soft); color: var(--v2-navy); text-decoration: none; }
+  .icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; inline-size: 2.75rem; block-size: 2.75rem; border-radius: var(--v2-r-pill); background: var(--v2-sky-tint); }
+  .icon :global(.q) { flex-shrink: 0; inline-size: 1.375rem; block-size: 1.375rem; color: var(--v2-navy); }
+  .body, .link { display: contents; }
+  .g-title { flex: 1; font-size: 1.125rem; line-height: 1.625rem; font-weight: 700; color: var(--v2-navy); text-wrap: wrap; }
+  .link-label { display: none; }
+  .bubble :global(.a) { flex-shrink: 0; inline-size: 1.25rem; block-size: 1.25rem; color: var(--v2-navy); }
+  .bubble:focus-visible { outline: 3px solid var(--v2-navy); outline-offset: 3px; }
+  .bubble:hover .g-title { text-decoration: underline; text-underline-offset: 0.2em; }
+
+  @media (min-width: 64rem) {
+    .guides { align-items: stretch; padding: 9rem clamp(1.5rem, 8.333vw, 7.5rem) 0; }
+    .head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: clamp(2rem, 5.556vw, 5rem); }
+    .title { flex-shrink: 0; font-size: 3.5rem; line-height: 4rem; }
+    .lead { margin: 0; padding-block-end: 0.25rem; max-inline-size: 30rem; font-size: 1.25rem; line-height: 2rem; }
+    .bubbles { flex-direction: row; align-items: flex-start; gap: 1.5rem; margin-block-start: 3.5rem; }
+    .bubbles li { flex: 1 1 0; }
+    .bubbles li:nth-child(even) { margin-block-start: 2.5rem; }
+    .bubble { flex-direction: column; align-items: stretch; justify-content: space-between; gap: 0; block-size: 20rem; padding: 1.75rem; border-radius: var(--v2-r-card) var(--v2-r-card) 0.5rem var(--v2-r-card); border-end-start-radius: 0.5rem; border-end-end-radius: var(--v2-r-card); }
+    .icon { inline-size: 3rem; block-size: 3rem; background: var(--tint); }
+    .body { display: flex; flex-direction: column; gap: 1.25rem; }
+    .link { display: flex; align-items: center; gap: 0.5rem; color: var(--v2-link); font-size: 1rem; line-height: 1.5rem; font-weight: 700; }
+    .g-title { flex: none; font-size: 1.375rem; line-height: 2rem; }
+    .link-label { display: block; }
+    .bubble :global(.a) { inline-size: 1rem; block-size: 1rem; color: var(--v2-link); }
+  }
+</style>

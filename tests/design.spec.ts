@@ -156,7 +156,8 @@ for (const [ab, meta] of ARTBOARDS) {
       await hide(ref, (m.hideInVisual || []).map((id) => `[data-node="${id}"]`).join(','));
       const site = await ctx.newPage();
       await prepareSite(site, meta.route!, meta.width, ab);
-      await hide(site, '[data-duet-fixed]');
+      // Fixed corner buttons, and live third-party content (the map) that Duet draws as a still.
+      await hide(site, '[data-duet-fixed], [data-duet-live]');
       const problems: string[] = [];
       for (const id of sections) {
         const k = keySelector(m.nodes[id]);

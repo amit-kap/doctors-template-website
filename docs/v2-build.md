@@ -28,6 +28,7 @@ Spec sheets: form states n3w4, graphic language n6lg, motion n2dw.
 3. Linked: every section (the artboard's direct children) and every node that draws something (text, image, svg, rectangle, frame with a background, border or shadow). Pure layout frames may be linked; then they are checked too.
 4. `skip` only with a real reason a reviewer would accept, for example "Duet shows a screenshot of the map; the site has the live embed". `pending` holds the subtrees a later item builds; it is empty when M6 ends.
 5. Corner buttons are `position: fixed` and carry `data-duet-fixed`; list their Duet nodes in `hideInVisual`.
+6. Live third-party content that Duet draws as a still (the Google map) carries `data-duet-live`; list its Duet node in `hideInVisual` and in `skip`. Never loosen `visual` for it.
 
 ## The tests
 

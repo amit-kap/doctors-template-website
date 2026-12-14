@@ -38,7 +38,6 @@ export interface Content {
     /** Title of the /kit/ page that shows the v2 graphic language (not linked, not indexed). */
     kitTitle: string;
     allServices: string;
-    aboutMore: string;
     hours: string;
     closed: string;
     days: string[];
@@ -179,6 +178,10 @@ export interface Content {
     readyTitle: string;
     /** Label before the links to the treatments that have no card on the home page. */
     alsoLabel: string;
+    /** Home about panel: button to the about page. */
+    aboutButton: string;
+    /** Home location panel: title of the clinic accessibility list. */
+    accessTitle: string;
   };
 }
 

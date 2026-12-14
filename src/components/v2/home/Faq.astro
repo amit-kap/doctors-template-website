@@ -1,0 +1,65 @@
+---
+/**
+ * Home FAQ: native <details>/<summary>, so it works without JavaScript. The first question is open, as drawn.
+ * T57 hook: the answer height easing on [data-faq] details.
+ */
+import { Minus, Plus } from 'lucide-react';
+import type { Ctx } from '../../../i18n';
+import Label from './Label.astro';
+
+interface Props { ctx: Ctx }
+const { ctx } = Astro.props;
+const { t } = ctx;
+---
+<section class="faq" aria-labelledby="faq-h" data-duet="faq">
+  <div class="head" data-duet="faq.head">
+    <Label duet="faq.label" tint="mint" tintSm="lilac">{t.journey.faqLabel}</Label>
+    <h2 id="faq-h" class="title" data-duet="faq.title">{t.ui.faqTitle}</h2>
+  </div>
+  <div class="accordion" data-duet="faq.accordion" data-faq>
+    {t.faq.map((f, i) => (
+      <details class="item" open={i === 0} data-duet="faq.item">
+        <summary class="q-row" data-duet={i === 0 ? 'faq.row' : undefined}>
+          <span class="q" data-duet="faq.q">{f.q}</span>
+          <span class="toggle" aria-hidden="true" data-duet="faq.toggle">
+            <Plus className="ic ic-plus" {...{ 'data-duet': 'faq.icon' }} />
+            <Minus className="ic ic-minus" {...{ 'data-duet': 'faq.icon' }} />
+          </span>
+        </summary>
+        <p class="answer" data-duet="faq.answer">{f.a}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .faq { box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; padding: 4.5rem 1.25rem 0; font-family: var(--v2-font); color: var(--v2-navy); }
+  .head { display: contents; }
+  .title { margin: 1rem 0 0; font-size: 2.25rem; line-height: 2.75rem; font-weight: 700; letter-spacing: -0.02em; color: var(--v2-navy); text-wrap: wrap; }
+  .accordion { display: flex; flex-direction: column; gap: 0.75rem; inline-size: 100%; margin-block-start: 1.75rem; }
+  .item { box-sizing: border-box; padding: 1.125rem 1.25rem; border-radius: var(--v2-r-s); background: var(--v2-white); }
+  .q-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; list-style: none; cursor: pointer; }
+  .q-row::-webkit-details-marker { display: none; }
+  .q-row:focus-visible { outline: 3px solid var(--v2-navy); outline-offset: 6px; border-radius: var(--v2-r-xs); }
+  .q { flex: 1; font-size: 1.0625rem; line-height: 1.625rem; font-weight: 700; color: var(--v2-navy); text-wrap: wrap; }
+  .toggle { display: flex; align-items: center; justify-content: center; flex-shrink: 0; inline-size: 2.25rem; block-size: 2.25rem; border-radius: var(--v2-r-pill); background: var(--v2-navy); color: var(--v2-white); }
+  .toggle :global(.ic) { flex-shrink: 0; inline-size: 1.125rem; block-size: 1.125rem; }
+  .toggle :global(.ic-minus), .item[open] .toggle :global(.ic-plus) { display: none; }
+  .item[open] .toggle :global(.ic-minus) { display: block; }
+  .item[open] > .q-row { margin-block-end: 0.5rem; }
+  .answer { margin: 0; font-size: 1rem; line-height: 1.75rem; color: var(--v2-body); text-wrap: wrap; }
+
+  @media (min-width: 64rem) {
+    .faq { flex-direction: row; justify-content: space-between; gap: clamp(2rem, 5.556vw, 5rem); padding: 9rem clamp(1.5rem, 8.333vw, 7.5rem) 0; }
+    .head { display: flex; flex-direction: column; align-items: flex-start; flex: 0 0 min(22.5rem, 30%); gap: 1rem; }
+    .title { margin: 0; font-size: 3.5rem; line-height: 4rem; }
+    .accordion { flex: 1 1 0; inline-size: auto; margin: 0; }
+    .item { padding: 1.5rem 1.75rem; border-radius: var(--v2-r-m); }
+    .q-row { gap: 1.5rem; }
+    .q { flex: 0 1 auto; font-size: 1.25rem; line-height: 2rem; }
+    .toggle { inline-size: 2.5rem; block-size: 2.5rem; background: var(--v2-sky-tint); color: var(--v2-navy); }
+    .item[open] .toggle { background: var(--v2-navy); color: var(--v2-white); }
+    .item[open] > .q-row { margin-block-end: 0.75rem; }
+    .answer { max-inline-size: 37.5rem; font-size: 1.125rem; line-height: 2rem; }
+  }
+</style>

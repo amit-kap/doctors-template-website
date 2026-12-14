@@ -15,6 +15,9 @@ A developer or agent can launch a compliant two-language clinic site in under a 
 3. Books: phone, WhatsApp, request form or external booking link.
 4. Anyone can open the accessibility panel from a fixed corner button on every page (bottom, inline start; added 2026-12-12 at Ory's request), and the statement from the footer. Call and WhatsApp are fixed corner buttons at the bottom, inline end (v2). The footer's last row keeps their spots free, so at the end of the page each button rests in its spot.
 
+## Home page (v2, T56)
+Sections in order: hero (label, headline, intro, booking, call and WhatsApp, address, photo in an arch), about the doctor (portrait, statement, button to the about page), treatment areas (four cards, then "more in the clinic"), the first visit as a four-step path, training and experience, parent guides (new: four guide cards), FAQ, location (live map, Waze and Maps buttons, clinic accessibility list) and a closing booking panel. Opening hours are not shown on the home page.
+
 ## Included
 - One layout: Journey (chosen 2026-12-10). Landing, Profile and Family were removed.
 - Pages: home, about, services, appointment, accessibility statement, privacy policy, 404, plus one page per surgery (`/surgery/<slug>/`) and per parent guide (`/guides/<slug>/`) from the clinic's own texts.

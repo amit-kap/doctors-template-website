@@ -1,0 +1,21 @@
+---
+/**
+ * Section label: a small tinted pill above a section title. Desktop 15px, phone 14px.
+ * `tint` is the desktop colour, `tintSm` the phone one (Duet changes some between the two drawings).
+ * Keys: `<duet>` (the pill) and `<duet>-text`.
+ */
+interface Props { duet: string; tint: 'sky' | 'peach' | 'mint' | 'lilac' | 'white'; tintSm?: 'sky' | 'peach' | 'mint' | 'lilac' | 'white'; as?: 'p' | 'h2'; id?: string }
+const { duet, tint, tintSm, as: Tag = 'p', id } = Astro.props;
+const col = (t: string) => `var(--v2-${t === 'sky' ? 'sky-tint' : t})`;
+---
+<Tag class="label" id={id} style={`--t:${col(tint)};--t-sm:${col(tintSm ?? tint)}`} data-duet={duet}><span data-duet={`${duet}-text`}><slot /></span></Tag>
+<style>
+  .label {
+    display: block; position: relative; box-sizing: border-box; margin: 0; padding: 0.375rem 0.875rem; border-radius: var(--v2-r-pill);
+    background: var(--t-sm); color: var(--v2-navy); font-family: var(--v2-font); font-size: 0.875rem; line-height: 1.25rem; font-weight: 700; letter-spacing: normal; text-wrap: wrap;
+  }
+  .label span { display: block; }
+  @media (min-width: 64rem) {
+    .label { padding: 0.5rem 1rem; background: var(--t); font-size: 0.9375rem; line-height: 1.5rem; }
+  }
+</style>

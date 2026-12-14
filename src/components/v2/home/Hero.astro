@@ -1,0 +1,80 @@
+---
+/**
+ * Home hero: label, headline (the second line carries the peach marker), intro, booking and contact
+ * buttons, address, and the arch figure. Motion (T57) hooks: [data-hero], .line, .marker, [data-hero-visual].
+ */
+import { MapPin } from 'lucide-react';
+import { site } from '../../../site.config';
+import { bookLink, whatsappHref, type Ctx } from '../../../i18n';
+import Figure from '../kit/Figure.astro';
+import Button from './Button.astro';
+
+interface Props { ctx: Ctx }
+const { ctx } = Astro.props;
+const { t } = ctx;
+const j = t.journey;
+const book = bookLink(ctx);
+const wa = whatsappHref();
+const label = [j.heroLabel, j.heroPlace].filter(Boolean).join(' ');
+---
+<section class="hero" aria-labelledby="hero-h" data-duet="hero" data-hero>
+  <div class="copy" data-duet="hero.copy">
+    {label && <p class="tag" data-duet="hero.label"><span class="dot" aria-hidden="true" data-duet="hero.label-dot"></span><span data-duet="hero.label-text">{label}</span></p>}
+    <h1 id="hero-h" class="headline" data-duet="hero.headline">
+      <span class="line line-1" data-duet="hero.line-1">{j.heroLines[0]}</span>
+      {j.heroLines[1] && <span class="line line-2" data-duet="hero.line-2"><span class="marker" aria-hidden="true" data-duet="hero.marker"></span><span class="word" data-duet="hero.word">{j.heroLines[1]}</span></span>}
+    </h1>
+    <p class="intro" data-duet="hero.intro">{j.heroIntro}</p>
+    <div class="actions" data-duet="hero.actions">
+      <Button variant="primary" href={book.href} external={book.external} extra={book.external ? t.ui.newWindow : undefined} duet="hero.cta">{j.bookFirst}</Button>
+      <div class="row" data-duet="hero.contact-row">
+        <Button variant="call" href={`tel:${site.contact.phoneHref}`} ariaLabel={`${t.ui.call}: ${site.contact.phone}`} duet="hero.call">{site.contact.phone}</Button>
+        {wa && <Button variant="wa" href={wa} external extra={t.ui.newWindow} duet="hero.wa">{t.ui.whatsapp}</Button>}
+      </div>
+    </div>
+    <p class="address" data-duet="hero.address">
+      <MapPin className="pin" aria-hidden="true" {...{ 'data-duet': 'hero.address-icon' }} />
+      <span data-duet="hero.address-text">{t.address.street}, {t.address.city}</span>
+    </p>
+  </div>
+  <div class="visual" data-hero-visual>
+    <Figure ctx={ctx} preset="hero" presetSm="heroSm" image="v2-home-hero" tint="peach" focus="30% 100%" duet="hero.visual" eager decorative />
+  </div>
+</section>
+
+<style>
+  .hero {
+    --pad: clamp(1.5rem, 8.333vw, 7.5rem);
+    box-sizing: border-box; position: relative; display: flex; flex-direction: column; align-items: flex-start;
+    padding: 2rem 1.25rem 0; font-family: var(--v2-font); color: var(--v2-navy);
+  }
+  .copy { display: flex; flex-direction: column; align-items: flex-start; inline-size: 100%; }
+  .tag { display: flex; align-items: center; gap: 0.5rem; margin: 0; padding: 0.375rem 0.875rem; border-radius: var(--v2-r-pill); background: var(--v2-sky-tint); font-size: 0.8125rem; line-height: 1.25rem; font-weight: 700; color: var(--v2-navy); text-wrap: wrap; }
+  .dot { flex-shrink: 0; inline-size: 0.5rem; block-size: 0.5rem; border-radius: var(--v2-r-pill); background: var(--v2-sky); }
+  .headline { --h1: 4rem; display: flex; flex-direction: column; align-items: flex-start; margin: 1.25rem 0 0; font-size: var(--h1); line-height: 4.25rem; font-weight: 700; letter-spacing: -0.02em; color: var(--v2-navy); text-wrap: wrap; }
+  .line { display: block; white-space: nowrap; }
+  .line-2 { position: relative; display: flex; }
+  .marker { position: absolute; inset-inline: -0.5rem; inset-block-end: 0.5rem; block-size: 1.5rem; border-radius: var(--v2-r-pill); background: var(--v2-peach-deep); }
+  .word { position: relative; display: block; }
+  .intro { margin: 1.25rem 0 0; font-size: 1.0625rem; line-height: 1.75rem; color: var(--v2-body); text-wrap: wrap; }
+  .actions { display: flex; flex-direction: column; gap: 0.75rem; margin-block-start: 1.75rem; inline-size: 100%; }
+  .row { position: relative; display: flex; gap: 0.75rem; inline-size: 100%; }
+  .address { display: flex; align-items: flex-start; gap: 0.5rem; margin: 1.25rem 0 0; font-size: 0.875rem; line-height: 1.375rem; color: var(--v2-body); }
+  .address :global(.pin) { flex-shrink: 0; inline-size: 1.125rem; block-size: 1.125rem; margin-block-start: 0.125rem; color: var(--v2-link); }
+  .visual { align-self: center; margin-block-start: 4rem; zoom: min(1, tan(atan2(100vw - 2.5rem, 350px))); }
+
+  @media (min-width: 64rem) {
+    .hero { flex-direction: row; align-items: center; justify-content: space-between; gap: 4rem; padding: 4.5rem var(--pad) 6.5rem; }
+    .copy { flex: 0 1 38.5rem; inline-size: auto; }
+    .tag { padding: 0.5rem 1rem; font-size: 0.9375rem; line-height: 1.5rem; }
+    .headline { --h1: clamp(4.5rem, 7.22223vw, 6.5rem); margin-block-start: 1.5rem; line-height: calc(var(--h1) * 14 / 13); }
+    .marker { inset-inline: -0.75rem; inset-block-end: calc(var(--h1) * 3 / 26); block-size: calc(var(--h1) * 5 / 13); }
+    .intro { margin-block-start: 2rem; max-inline-size: 35.5rem; font-size: 1.25rem; line-height: 2rem; }
+    .actions { flex-direction: row; align-items: center; margin-block-start: 2.5rem; inline-size: auto; flex-wrap: wrap; }
+    .row { display: contents; }
+    .address { align-items: center; margin-block-start: 2rem; font-size: 1rem; line-height: 1.5rem; }
+    .address :global(.pin) { margin-block-start: 0; }
+    /* Between 1024 and 1440 the figure shrinks (zoom keeps its parts in proportion and its layout box in step). */
+    .visual { flex-shrink: 0; align-self: auto; margin: 0; zoom: clamp(0.62, calc(0.62 + 0.38 * tan(atan2(100vw - 1024px, 416px))), 1); }
+  }
+</style>

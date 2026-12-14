@@ -1,0 +1,117 @@
+---
+/**
+ * First visit as a path: four steps (photo, phase, title, text) along a dotted line with numbered badges and a marker.
+ * Drawn state: steps 1 and 2 done, 3 and 4 upcoming, the marker between 2 and 3 (T57 moves them with scroll).
+ * Hooks for T57: [data-visit], [data-step] (+ data-state), .track, .progress, [data-marker].
+ */
+import { bookLink, type Ctx } from '../../../i18n';
+import Img from '../../Img.astro';
+import Label from './Label.astro';
+import Button from './Button.astro';
+
+interface Props { ctx: Ctx }
+const { ctx } = Astro.props;
+const { t } = ctx;
+const j = t.journey;
+const book = bookLink(ctx);
+const TINTS = ['sky-tint', 'peach', 'mint', 'lilac'];
+const FOCUS = ['50% 40%', '50% 60%', '60% 40%', '50% 50%'];
+const DONE = 2; // steps drawn as done
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section class="visit" aria-labelledby="visit-h" data-duet="visit" data-visit>
+  <div class="head" data-duet="visit.head">
+    <Label duet="visit.label" tint="sky">{j.pathLabel}</Label>
+    <h2 id="visit-h" class="title" data-duet="visit.title">{j.pathTitle}</h2>
+    <p class="lead" data-duet="visit.lead">{j.visitIntro}</p>
+  </div>
+  <div class="stage" data-duet="visit.stage">
+    <svg class="path path-d" aria-hidden="true" focusable="false" width="1200" height="1920" viewBox="0 -40 1200 1920" fill="none" data-duet="visit.path">
+      <path class="track" d="M600,-40 C600,60 680,100 680,200 C680,440 520,440 520,680 C520,920 680,920 680,1160 C680,1400 520,1400 520,1640 C520,1740 600,1780 600,1880" stroke="#C5D0E8" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 16" />
+      <path class="progress" d="M600,-40 C600,60 680,100 680,200 C680,440 520,440 520,680 C520,800 560,860 600,920" stroke="#15245A" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 16" />
+    </svg>
+    <div class="col" aria-hidden="true" data-duet="visit.col">
+      <svg class="track" width="48" height="2400" viewBox="0 0 48 2400" fill="none" data-duet="visit.col-track"><path d="M24 0 Q44 40 24 80 T24 160 T24 240 T24 320 T24 400 T24 480 T24 560 T24 640 T24 720 T24 800 T24 880 T24 960 T24 1040 T24 1120 T24 1200 T24 1280 T24 1360 T24 1440 T24 1520 T24 1600 T24 1680 T24 1760 T24 1840 T24 1920 T24 2000 T24 2080 T24 2160 T24 2240 T24 2320 T24 2400" stroke="#C5D0E8" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 12" /></svg>
+      <svg class="progress" width="48" height="2400" viewBox="0 0 48 2400" fill="none" data-duet="visit.col-progress"><path d="M24 0 Q44 40 24 80 T24 160 T24 240 T24 320 T24 400 T24 480 T24 560 T24 640 T24 720 T24 800" stroke="#15245A" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 12" /></svg>
+    </div>
+    <ol class="steps" role="list">
+      {t.visit.map((s, i) => (
+        <li class="step" data-step={i} data-state={i < DONE ? 'done' : 'upcoming'} data-duet="visit.step">
+          <span class="badge" aria-hidden="true" data-duet="visit.badge"><span class="num" data-duet="visit.badge-num">{pad(i + 1)}</span></span>
+          <div class="photo" style={`--tint:var(--v2-${TINTS[i]});--pos:${FOCUS[i]}`} data-duet="visit.photo">
+            <Img ctx={ctx} name={`v2-visit-${i + 1}`} decorative width={895} height={1120} sizes="(max-width: 64rem) 90vw, 22.5rem" duet="visit.photo-img" />
+          </div>
+          <div class="text" data-duet="visit.text">
+            <p class="phase" style={`--tint:var(--v2-${TINTS[i]})`} data-duet="visit.phase"><span data-duet="visit.phase-text">{j.pathPhases[i]}</span></p>
+            <h3 class="step-title" data-duet="visit.step-title">{s.title}</h3>
+            <p class="step-text" data-duet="visit.step-text">{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <span class="marker" aria-hidden="true" data-marker data-duet="visit.marker"><span class="marker-dot" data-duet="visit.marker-dot"></span></span>
+  </div>
+  <div class="end" data-duet="visit.end">
+    <p class="end-text" data-duet="visit.end-text">{j.pathEnd}</p>
+    <Button variant="primary" href={book.href} external={book.external} extra={book.external ? t.ui.newWindow : undefined} duet="visit.cta">{j.bookFirst}</Button>
+  </div>
+</section>
+
+<style>
+  .visit { box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; padding: 4.5rem 1.25rem 0; font-family: var(--v2-font); color: var(--v2-navy); overflow-x: clip; }
+  .head { display: flex; flex-direction: column; align-items: flex-start; }
+  .title { margin: 1rem 0 0; font-size: 2.25rem; line-height: 2.75rem; font-weight: 700; letter-spacing: -0.02em; color: var(--v2-navy); text-wrap: wrap; }
+  .lead { margin: 0.75rem 0 0; font-size: 1.0625rem; line-height: 1.75rem; color: var(--v2-body); text-wrap: wrap; }
+
+  /* Phone: the dotted column runs down the start edge, the badges sit on it. */
+  .stage { position: relative; inline-size: 100%; margin-block-start: 2.5rem; }
+  .path-d { display: none; }
+  .col { position: absolute; inset-inline-start: 0; inset-block: 1.5rem 0; inline-size: 3rem; overflow: hidden; }
+  .col svg { position: absolute; inset-inline-start: 0; inset-block-start: 0; display: block; inline-size: 3rem; block-size: 150rem; max-inline-size: none; }
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3rem; position: relative; }
+  .step { position: relative; display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 1rem; align-items: start; }
+  .badge { position: relative; grid-column: 1; grid-row: 1; box-sizing: border-box; display: flex; align-items: center; justify-content: center; inline-size: 3rem; block-size: 3rem; border-radius: var(--v2-r-pill); font-size: 1rem; line-height: 1.5rem; font-weight: 700; box-shadow: 0 0 0 0.375rem var(--v2-cream); }
+  .step[data-state='done'] .badge { background: var(--v2-navy); color: var(--v2-white); }
+  .step[data-state='upcoming'] .badge { background: var(--v2-white); border: 2px solid var(--v2-navy-line); color: var(--v2-navy); }
+  .num { display: block; direction: ltr; }
+  .text { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; align-items: flex-start; padding-block-start: 0.625rem; }
+  .photo { grid-column: 2; grid-row: 2; box-sizing: border-box; overflow: hidden; block-size: 15.5rem; inline-size: 100%; margin-block-start: 1rem; border-radius: 8.9375rem 8.9375rem 1.5rem 1.5rem; background: var(--v2-sky-tint); }
+  .photo :global(img) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: var(--pos); }
+  .phase { margin: 0; padding: 0.25rem 0.75rem; border-radius: var(--v2-r-pill); background: var(--tint); font-size: 0.8125rem; line-height: 1.25rem; font-weight: 700; color: var(--v2-navy); }
+  .phase span { display: block; }
+  .step-title { margin: 0.5rem 0 0; font-size: 1.625rem; line-height: 2.125rem; font-weight: 700; letter-spacing: -0.01em; color: var(--v2-navy); text-wrap: wrap; }
+  .step-text { margin: 0.5rem 0 0; font-size: 1rem; line-height: 1.75rem; color: var(--v2-body); text-wrap: wrap; }
+  .marker { position: absolute; inset-inline-start: 0.375rem; inset-block-start: 50.375rem; display: flex; align-items: center; justify-content: center; inline-size: 2.25rem; block-size: 2.25rem; border-radius: var(--v2-r-pill); background: rgba(43, 166, 222, 0.22); }
+  .marker-dot { box-sizing: border-box; inline-size: 1.25rem; block-size: 1.25rem; border-radius: var(--v2-r-pill); background: var(--v2-sky); border: 3px solid var(--v2-white); }
+  .end { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; inline-size: 100%; margin-block-start: 3rem; }
+  .end-text { margin: 0; font-size: 1.0625rem; line-height: 1.75rem; color: var(--v2-body); text-align: center; text-wrap: wrap; }
+
+  @media (min-width: 64rem) {
+    .visit { align-items: center; padding: 9rem clamp(1.5rem, 8.333vw, 7.5rem) 0; }
+    .head { align-items: center; gap: 1rem; inline-size: min(45rem, 100%); }
+    .title { margin: 0; font-size: 3.5rem; line-height: 4rem; text-align: center; }
+    .lead { margin: 0; inline-size: min(40rem, 100%); font-size: 1.25rem; line-height: 2rem; text-align: center; }
+    .stage { --edge: clamp(1rem, calc((100vw - 64rem) * 0.2), 5rem); inline-size: min(75rem, 100%); margin-block-start: 6.5rem; }
+    .col { display: none; }
+    .path-d { display: block; position: absolute; inset-block-start: -2.5rem; inset-inline: 0; margin-inline: auto; inline-size: 75rem; block-size: 120rem; max-inline-size: none; }
+    .steps { gap: 5rem; }
+    .step { display: flex; align-items: center; justify-content: space-between; block-size: 25rem; padding-inline: var(--edge); }
+    .step:nth-child(even) .photo { order: 2; }
+    .photo { order: 0; flex: 0 1 22.5rem; inline-size: auto; block-size: 25rem; margin: 0; border-radius: 11.25rem 11.25rem 2rem 2rem; background: var(--tint); }
+    .text { flex: 0 1 22.5rem; gap: 0.75rem; padding: 0; }
+    .step:nth-child(odd) .photo { order: 0; }
+    .phase { font-size: 0.875rem; line-height: 1.5rem; }
+    .step-title { margin: 0; font-size: 2.25rem; line-height: 2.75rem; }
+    .step-text { margin: 0; font-size: 1.125rem; line-height: 2rem; }
+    .badge { position: absolute; inset-block-start: var(--y); inset-inline-end: calc(50% + var(--x)); inline-size: 4rem; block-size: 4rem; font-size: 1.25rem; box-shadow: 0 0 0 0.5rem var(--v2-cream); }
+    .step:nth-child(1) .badge { --x: 3rem; --y: 10.5rem; }
+    .step:nth-child(2) .badge { --x: -7rem; --y: 10.5rem; }
+    .step:nth-child(3) .badge { --x: 3rem; --y: 10.5rem; }
+    .step:nth-child(4) .badge { --x: -7rem; --y: 10.5rem; }
+    .step[data-state='upcoming'] .badge { color: var(--v2-muted); }
+    .marker { inset-inline-start: auto; inset-inline-end: calc(50% - 1.5rem); inset-block-start: 56rem; inline-size: 3rem; block-size: 3rem; }
+    .marker-dot { inline-size: 1.5rem; block-size: 1.5rem; border-width: 4px; }
+    .end { gap: 2rem; inline-size: min(45rem, 100%); margin-block-start: 4.5rem; }
+    .end-text { font-size: 1.75rem; line-height: 2.5rem; color: var(--v2-navy); }
+  }
+</style>

@@ -1,7 +1,8 @@
 {
  "sections": [
   "n3v4",
-  "n3vg"
+  "n3vg",
+  "n3u0"
  ],
  "nodes": {
   "n3v4": "header",
@@ -33,18 +34,47 @@
   "n3vu": "menu.call-number",
   "n3vv": "menu.whatsapp",
   "n3vw": "menu.whatsapp-icon",
-  "n3vx": "menu.whatsapp-label"
+  "n3vx": "menu.whatsapp-label",
+  "n3u0": "hero",
+  "n3u1": "hero.label",
+  "n3u2": "hero.label-dot",
+  "n3u3": "hero.label-text",
+  "n3u5": "hero.line-1",
+  "n3u7": "hero.marker",
+  "n3u8": "hero.word",
+  "n3u9": "hero.intro",
+  "n3ub": "hero.cta",
+  "n3uc": "hero.cta.label",
+  "n3ud": "hero.cta.icon",
+  "n3uf": "hero.call",
+  "n3ug": "hero.call.icon",
+  "n3uh": "hero.call.label",
+  "n3ui": "hero.wa",
+  "n3uj": "hero.wa.icon",
+  "n3uk": "hero.wa.label",
+  "n3um": "hero.address-icon",
+  "n3un": "hero.address-text",
+  "n3uo": "hero.visual",
+  "n3up": "hero.visual.disc",
+  "n3uq": "hero.visual.orbit",
+  "n3ur": "hero.visual.arch",
+  "n3us": "hero.visual.photo",
+  "n3ut": "hero.visual.dot",
+  "n3uu": "hero.visual.teal"
  },
  "skip": {
   "n3v2": "The scrim is a fixed layer over the whole screen; as a section its picture is the whole screen, including the hero that a later item builds. Its box and colour are tested in tests/fabs.spec.ts",
   "n3uv": "Fixed corner button: drawn at a viewport position inside the hero; on the site it is position: fixed. Its size, colour and place are tested in tests/fabs.spec.ts",
   "n3ux": "Fixed corner button: drawn at a viewport position inside the hero; on the site it is position: fixed. Its size, colour and place are tested in tests/fabs.spec.ts"
  },
- "pending": [
-  "n3u0"
- ],
  "hideInVisual": [
   "n3uv",
   "n3ux"
- ]
+ ],
+ "visual": {
+  "n3u0": {
+   "max": 0.12,
+   "why": "The menu-open artboard is 844px tall and clips the hero, which is 1012px long (starts at 76); below the fold Duet shows blank while the site keeps drawing the hero photo. Hero content and positions are checked element by element here and in full in the home 390 section test."
+  }
+ }
 }
