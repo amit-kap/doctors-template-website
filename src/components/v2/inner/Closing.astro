@@ -3,7 +3,8 @@
  * Closing panel: the last block before the footer. Sky tint with the panel kit decoration, a label,
  * a title, one sentence and three ways to book. Texts default to journey.cta*; a page may pass its own.
  */
-import { ArrowLeft, MessageCircle, Phone } from 'lucide-react';
+import { ArrowLeft, Phone } from 'lucide-react';
+import WhatsAppIcon from '../../WhatsAppIcon.astro';
 import { site } from '../../../site.config';
 import { bookLink, whatsappHref, type Ctx } from '../../../i18n';
 import PanelDecor from '../kit/PanelDecor.astro';
@@ -35,7 +36,7 @@ const wa = whatsappHref();
         </a>
         {wa && (
           <a class="wa" href={wa} target="_blank" rel="noopener" aria-label={`${t.ui.whatsappFull} ${t.ui.newWindow}`} data-duet="closing.whatsapp">
-            <MessageCircle className="pill-icon" aria-hidden="true" {...{ 'data-duet': 'closing.whatsapp-icon' }} />
+            <WhatsAppIcon className="pill-icon" aria-hidden="true" {...{ 'data-duet': 'closing.whatsapp-icon' }} />
             <span data-duet="closing.whatsapp-label">{t.ui.whatsapp}</span>
           </a>
         )}

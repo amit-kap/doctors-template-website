@@ -7,7 +7,8 @@
  * Desktop sizes from 64rem, phone sizes below (full width, or half each for call and wa).
  * Keys: `<duet>`, `<duet>.label` and `<duet>.icon`.
  */
-import { MessageCircle, Phone, Navigation, MapPin } from 'lucide-react';
+import { Phone, Navigation, MapPin } from 'lucide-react';
+import WhatsAppIcon from '../../WhatsAppIcon.astro';
 import ArrowIcon from './ArrowIcon.astro';
 
 interface Props {
@@ -28,7 +29,7 @@ const { variant, href, duet, external, extra, icon, flat, ariaLabel } = Astro.pr
 <a class:list={['btn', variant, { flat }]} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined} aria-label={ariaLabel} data-duet={duet}>
   {(variant === 'primary' || variant === 'outline') && <><span class="blabel" data-duet={`${duet}.label`}><slot /></span><ArrowIcon class="ico" duet={`${duet}.icon`} /></>}
   {variant === 'call' && <><Phone className="ico" aria-hidden="true" {...{ 'data-duet': `${duet}.icon` }} /><span class="blabel" dir="ltr" data-duet={`${duet}.label`}><slot /></span></>}
-  {variant === 'wa' && <><MessageCircle className="ico" aria-hidden="true" {...{ 'data-duet': `${duet}.icon` }} /><span class="blabel" data-duet={`${duet}.label`}><slot /></span></>}
+  {variant === 'wa' && <><WhatsAppIcon className="ico" aria-hidden="true" {...{ 'data-duet': `${duet}.icon` }} /><span class="blabel" data-duet={`${duet}.label`}><slot /></span></>}
   {variant === 'nav' && <>
     {icon === 'waze' ? <Navigation className="ico" aria-hidden="true" {...{ 'data-duet': `${duet}.icon` }} /> : <MapPin className="ico" aria-hidden="true" {...{ 'data-duet': `${duet}.icon` }} />}
     <span class="blabel" data-duet={`${duet}.label`}><slot /></span>

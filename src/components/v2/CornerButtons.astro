@@ -5,7 +5,8 @@
  * row keeps their spots free, so at the end of the page each rests in its spot.
  * The accessibility button opens the panel in A11yPanel.astro.
  */
-import { Accessibility, MessageCircle, Phone } from 'lucide-react';
+import { Accessibility, Phone } from 'lucide-react';
+import WhatsAppIcon from '../WhatsAppIcon.astro';
 import { site } from '../../site.config';
 import { whatsappHref, type Ctx } from '../../i18n';
 
@@ -20,7 +21,7 @@ const wa = whatsappHref();
 <div class="fabs" role="group" aria-label={t.ui.contactGroup} data-duet-fixed>
   {wa && (
     <a class="fab fab-wa" href={wa} target="_blank" rel="noopener" data-duet="fab.whatsapp">
-      <MessageCircle className="icon" aria-hidden="true" />
+      <WhatsAppIcon className="icon" aria-hidden="true" />
       <span class="sr-only">{t.ui.whatsappFull} {t.ui.newWindow}</span>
     </a>
   )}

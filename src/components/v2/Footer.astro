@@ -4,7 +4,8 @@
  * corner buttons' spots free. The corner buttons are fixed; at the end of the page they rest in those spots.
  * The spots are empty boxes (aria-hidden): the buttons themselves are in CornerButtons.astro.
  */
-import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
+import WhatsAppIcon from '../WhatsAppIcon.astro';
 import { site } from '../../site.config';
 import { BASE, bookLink, href, whatsappHref, type Ctx, type PageId } from '../../i18n';
 
@@ -60,7 +61,7 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
       </a>
       {wa && (
         <a class="row" href={wa} target="_blank" rel="noopener" aria-label={`${t.ui.whatsappFull} ${t.ui.newWindow}`} data-duet="footer.whatsapp">
-          <MessageCircle className="row-icon" aria-hidden="true" {...{ 'data-duet': 'footer.row-icon' }} />
+          <WhatsAppIcon className="row-icon" aria-hidden="true" {...{ 'data-duet': 'footer.row-icon' }} />
           <span class="row-text" data-duet="footer.whatsapp-text">{t.ui.whatsapp}</span>
         </a>
       )}

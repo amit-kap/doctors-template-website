@@ -6,7 +6,8 @@
  * The current page's link is marked (aria-current); on the appointment page no link is, and the booking
  * button takes the sky ring.
  */
-import { ArrowLeft, Menu, MessageCircle, Phone, X } from 'lucide-react';
+import { ArrowLeft, Menu, Phone, X } from 'lucide-react';
+import WhatsAppIcon from '../WhatsAppIcon.astro';
 import { site } from '../../site.config';
 import { BASE, bookLink, href, whatsappHref, type Ctx, type PageId } from '../../i18n';
 
@@ -65,7 +66,7 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
         </a>
         {wa && (
           <a class="menu-wa" href={wa} target="_blank" rel="noopener" aria-label={`${t.ui.whatsappFull} ${t.ui.newWindow}`} data-duet="menu.whatsapp">
-            <MessageCircle className="menu-icon" aria-hidden="true" {...{ 'data-duet': 'menu.whatsapp-icon' }} />
+            <WhatsAppIcon className="menu-icon" aria-hidden="true" {...{ 'data-duet': 'menu.whatsapp-icon' }} />
             <span data-duet="menu.whatsapp-label">{t.ui.whatsapp}</span>
           </a>
         )}

@@ -87,4 +87,28 @@
 
   /* Closing panel: grows from 92% to full size as it scrolls in (script sets --p). */
   html.v2-motion:not([data-a11y-motion]) [data-cta-panel] { transform: scale(calc(0.92 + 0.08 * var(--p, 1))); }
+
+  /* The hover tint: a wash of the button's own text colour over its fill, 12%, so a navy button lightens, a white one
+     takes a navy tint and a green one lightens, with one rule for every colour. A registered property lets it fade in. */
+  @property --v2-hover-tint { syntax: '<color>'; inherits: false; initial-value: transparent; }
+
+  /* Buttons (Amit, 2026-12-14): every button on every page shrinks to 0.98 on hover, with an ease. The separate `scale`
+     property composes with the reveal's `transform`, so a button that also reveals keeps both. Pointer devices only.
+     `will-change` keeps each button on its own layer, so the shrink is drawn smoothly between pixels instead of the text
+     and edges snapping to whole pixels each frame. */
+  @media (hover: hover) and (pointer: fine) {
+    html.v2-motion:not([data-a11y-motion]) :is(
+      .btn, .v2-header .book, .v2-header .menu-button, .v2-header .menu-call, .v2-header .menu-wa, .fab,
+      .all-m, .pill, .submit, .book-external, .address-button, .a11y-button,
+      [data-cta-panel] :is(.primary, .call, .wa), [data-slot='button'], a[data-tone], #a11y-dialog button
+    ) {
+      transition: scale 200ms ease, --v2-hover-tint 200ms ease; will-change: scale; backface-visibility: hidden;
+      background-image: linear-gradient(var(--v2-hover-tint), var(--v2-hover-tint));
+    }
+    html.v2-motion:not([data-a11y-motion]) :is(
+      .btn, .v2-header .book, .v2-header .menu-button, .v2-header .menu-call, .v2-header .menu-wa, .fab,
+      .all-m, .pill, .submit, .book-external, .address-button, .a11y-button,
+      [data-cta-panel] :is(.primary, .call, .wa), [data-slot='button'], a[data-tone], #a11y-dialog button
+    ):hover:not(:disabled) { scale: 0.98; --v2-hover-tint: color-mix(in srgb, currentColor 12%, transparent); }
+  }
 }
