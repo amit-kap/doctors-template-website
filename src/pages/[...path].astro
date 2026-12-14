@@ -8,9 +8,8 @@ import { site, type Lang } from '../site.config';
 import { content, PAGES, type Ctx, type PageId } from '../i18n';
 import Base from '../layouts/Base.astro';
 import Home from '../templates/JourneyHome.astro';
-import About from '../templates/journey/About.astro';
-import Topic from '../templates/journey/Topic.astro';
-import Services from '../templates/journey/Services.astro';
+import Inner from '../templates/v2/Inner.astro';
+import { aboutPage, servicesPage, topicPage } from '../templates/v2/pages';
 import Appointment from '../templates/journey/Appointment.astro';
 import Accessibility from '../views/Accessibility.astro';
 import Privacy from '../views/Privacy.astro';
@@ -46,10 +45,10 @@ const titles: Record<PageId, string | undefined> = {
 };
 ---
 <Base ctx={ctx} title={topicData ? topicData.title : titles[page]}>
-  {topicData && <Topic ctx={ctx} topic={topicData} />}
+  {topicData && <Inner ctx={ctx} page={topicPage(ctx, topicData)} />}
   {!topicData && page === 'home' && <Home ctx={ctx} />}
-  {!topicData && page === 'about' && <About ctx={ctx} />}
-  {!topicData && page === 'services' && <Services ctx={ctx} />}
+  {!topicData && page === 'about' && <Inner ctx={ctx} page={aboutPage(ctx)} />}
+  {!topicData && page === 'services' && <Inner ctx={ctx} page={servicesPage(ctx)} />}
   {!topicData && page === 'appointment' && <Appointment ctx={ctx} />}
   {!topicData && page === 'accessibility' && <Accessibility ctx={ctx} />}
   {!topicData && page === 'privacy' && <Privacy ctx={ctx} />}

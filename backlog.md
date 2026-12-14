@@ -19,12 +19,6 @@ Goal: The site looks and moves like the v2 Duet design on every page at 1440 and
 
   Done when: the motion plays in Chrome and Safari, and reduced motion shows the final state.
 
-- **T59** `ux` **About, Treatment areas and topic pages**
-
-  Fill the inner layout for About, Treatment areas with the animal-icon cards, and every topic page.
-
-  Done when: they match their desktop and mobile exports.
-
 - **T60** `feat` **Appointment page v2**
 
   The v2 appointment page with contact buttons in the head, preferred-time pills and the drawn form states. The form still collects no health data.

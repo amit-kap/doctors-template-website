@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **T59** `ux` About, Treatment areas and topic pages: all 13 pages use the inner layout, the six drawn artboards pass the Duet element and pixel tests, and a new spec covers every topic page and the card links.
 - **T58** `ux` Inner page layout: one layout (page head with the doctor or a generated image, rows of a heading and content blocks, closing panel) in `src/templates/v2/Inner.astro`, fed by data, with every drawn block type.
 - **T55** `feat` v2 header, footer and corner buttons: header, phone menu, footer and fixed corner buttons on every page, and at page end each button rests in its footer spot; focus is kept clear of the buttons; maps for all 15 page artboards.
 - **T54** `feat` Graphic kit components: one geometry table drives Figure, PanelDecor, Orbit and TreatmentCard with the animal icons, and `/kit/` shows the four compositions and passes the Duet tests; the Duet file now uses the kit everywhere.
