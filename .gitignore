@@ -8,3 +8,4 @@ test-results/
 test-report/
 playwright/.cache/
 .claude/worktrees/
+review/
