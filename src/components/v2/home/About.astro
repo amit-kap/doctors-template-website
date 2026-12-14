@@ -23,12 +23,14 @@ const d = t.doctor;
       <Label as="h2" id="about-h" duet="about.label" tint="mint">{t.journey.aboutLabel}</Label>
       <p class="statement" data-duet="about.statement" data-words>{d.shortBio}</p>
       <p class="more" data-duet="about.more">{d.shortBioMore}</p>
-      <div class="act"><Button variant="outline" href={href(ctx, 'about')} duet="about.button">{t.journey.aboutButton}</Button></div>
+      <div class="act"><Button variant="outline" icon="stethoscope" href={href(ctx, 'about')} duet="about.button">{t.journey.aboutButton}</Button></div>
     </div>
   </div>
 </section>
 
 <style>
+  /* The button's icon is 20px at every width (Amit, 2026-12-14). */
+  .act :global(.btn .ico) { inline-size: 1.25rem; block-size: 1.25rem; }
   .about { box-sizing: border-box; padding: 6rem 0.75rem 0; font-family: var(--v2-font); }
   .panel { box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; padding: 2rem 1.25rem; border-radius: var(--v2-r-card); background: var(--v2-white); }
   .panel > :global(.fig) { align-self: center; }

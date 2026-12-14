@@ -7,7 +7,7 @@
  * Desktop sizes from 64rem, phone sizes below (full width, or half each for call and wa).
  * Keys: `<duet>`, `<duet>.label` and `<duet>.icon`.
  */
-import { Phone, Navigation, MapPin, CalendarDays } from 'lucide-react';
+import { Phone, Navigation, MapPin, CalendarDays, Stethoscope } from 'lucide-react';
 import WhatsAppIcon from '../../WhatsAppIcon.astro';
 import ArrowIcon from './ArrowIcon.astro';
 
@@ -18,8 +18,8 @@ interface Props {
   external?: boolean;
   /** Text added for screen readers after the label (new window). */
   extra?: string;
-  /** nav: waze or pin. primary: calendar replaces the arrow (hero "first visit", Amit 2026-12-14). */
-  icon?: 'waze' | 'pin' | 'calendar';
+  /** nav: waze or pin. primary/outline: calendar or stethoscope replaces the arrow and sits before the label (hero "first visit", About; Amit 2026-12-14). */
+  icon?: 'waze' | 'pin' | 'calendar' | 'stethoscope';
   /** call: no hairline border (closing panel). */
   flat?: boolean;
   ariaLabel?: string;
@@ -27,8 +27,10 @@ interface Props {
 const { variant, href, duet, external, extra, icon, flat, ariaLabel } = Astro.props;
 ---
 <a class:list={['btn', variant, { flat }]} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined} aria-label={ariaLabel} data-duet={duet}>
-  {(variant === 'primary' || variant === 'outline') && (icon === 'calendar'
-    ? <><CalendarDays className="ico" aria-hidden="true" {...{ 'data-duet': `${duet}.icon` }} /><span class="blabel" data-duet={`${duet}.label`}><slot /></span></>
+  {(variant === 'primary' || variant === 'outline') && (icon === 'calendar' || icon === 'stethoscope'
+    ? <>{icon === 'calendar'
+        ? <CalendarDays className="ico" aria-hidden="true" {...{ 'data-duet': `${duet}.icon` }} />
+        : <Stethoscope className="ico" aria-hidden="true" {...{ 'data-duet': `${duet}.icon` }} />}<span class="blabel" data-duet={`${duet}.label`}><slot /></span></>
     : <><span class="blabel" data-duet={`${duet}.label`}><slot /></span><ArrowIcon class="ico" duet={`${duet}.icon`} /></>)}
   {variant === 'call' && <><Phone className="ico" aria-hidden="true" {...{ 'data-duet': `${duet}.icon` }} /><span class="blabel" dir="ltr" data-duet={`${duet}.label`}><slot /></span></>}
   {variant === 'wa' && <><WhatsAppIcon className="ico" aria-hidden="true" {...{ 'data-duet': `${duet}.icon` }} /><span class="blabel" data-duet={`${duet}.label`}><slot /></span></>}
