@@ -137,7 +137,8 @@ if (root.classList.contains('v2-motion') && allowed.matches) {
       const stageBottom = stage.getBoundingClientRect().bottom;
       const top = vpY(m.path.getPointAtLength(0).y);
       const bottom = Math.min(vpY(m.path.getPointAtLength(m.total).y), m.cap ? stageBottom - 8 : Infinity);
-      const target = clamp(innerHeight / 2, top, bottom);
+      // The marker follows a line 60% down the screen (was the middle), so it starts sooner (Amit, 2026-12-14).
+      const target = clamp(innerHeight * 0.6, top, bottom);
       let lo = 0, hi = m.total;
       for (let i = 0; i < 24; i++) { const mid = (lo + hi) / 2; if (vpY(m.path.getPointAtLength(mid).y) < target) lo = mid; else hi = mid; }
       const pt = m.path.getPointAtLength(hi);

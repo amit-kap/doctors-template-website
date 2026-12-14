@@ -53,11 +53,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
   </div>
   <div class="end" data-duet="visit.end" data-reveal>
     <p class="end-text" data-duet="visit.end-text">{j.pathEnd}</p>
-    <Button variant="primary" href={book.href} external={book.external} extra={book.external ? t.ui.newWindow : undefined} duet="visit.cta">{j.bookFirst}</Button>
+    <Button variant="primary" icon="calendar" href={book.href} external={book.external} extra={book.external ? t.ui.newWindow : undefined} duet="visit.cta">{j.bookFirst}</Button>
   </div>
 </section>
 
 <style>
+  /* The booking button's calendar icon is 20px at every width, like the hero's (Amit, 2026-12-14). */
+  :global([data-duet='visit.cta'] .ico) { inline-size: 1.25rem; block-size: 1.25rem; }
   .visit { box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; padding: 6.75rem 1.25rem 0; font-family: var(--v2-font); color: var(--v2-navy); overflow-x: clip; }
   .head { display: flex; flex-direction: column; align-items: flex-start; }
   .title { margin: 1rem 0 0; font-size: 2.25rem; line-height: 2.75rem; font-weight: 700; letter-spacing: -0.02em; color: var(--v2-navy); text-wrap: wrap; }
