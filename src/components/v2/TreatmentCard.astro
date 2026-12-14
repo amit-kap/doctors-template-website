@@ -36,12 +36,12 @@ const row = CARD_ORBITS.row;
     <span class="title" data-duet={`${duet}.title`}>{area.title}</span>
     {link && layout === 'tall' && (
       <span class="more" data-duet={`${duet}.more`}>
-        <span data-duet={`${duet}.more-label`}>{ctx.t.ui.readMore}</span>
-        <ArrowLeft className="arrow-s" size={16} aria-hidden="true" {...{ 'data-duet': `${duet}.more-arrow` }} />
+        <span class="more-label" data-duet={`${duet}.more-label`}>{ctx.t.ui.readMore}</span>
+        {area.page && <ArrowLeft className="arrow-s" size={16} aria-hidden="true" {...{ 'data-duet': `${duet}.more-arrow` }} />}
       </span>
     )}
   </span>
-  {link && <ArrowLeft className="arrow-row" size={20} aria-hidden="true" {...{ 'data-duet': `${duet}.arrow` }} />}
+  {area.page && <ArrowLeft className="arrow-row" size={20} aria-hidden="true" {...{ 'data-duet': `${duet}.arrow` }} />}
 </Tag>
 
 <style>
@@ -49,13 +49,19 @@ const row = CARD_ORBITS.row;
     position: relative; overflow: hidden; display: flex; box-sizing: border-box;
     background: var(--tint); color: var(--v2-navy); text-decoration: none;
   }
-  .card :global(.co) { inset-inline-end: calc(var(--o) / -2); inset-block-end: calc(var(--o) / -2); inline-size: var(--o); block-size: var(--o); transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .card :global(.co) { inset-inline-end: calc(var(--o) / -2); inset-block-end: calc(var(--o) / -2); inline-size: var(--o); block-size: var(--o); }
   .card :global(.co-tall) { --o: 14.75rem; }
   .card :global(.co-row) { --o: 9.625rem; }
   .badge { position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: var(--v2-r-pill); background: var(--v2-white); }
   .body { position: relative; display: flex; flex-direction: column; }
   .title { font-weight: 700; color: var(--v2-navy); }
   .more { display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; line-height: 1.5rem; font-weight: 700; }
+  /* On hover a 2px line draws under the label from right to left (Amit, 2026-12-14). */
+  .more-label { background: linear-gradient(currentColor, currentColor) right bottom / 0% 2px no-repeat; }
+  a.card:hover .more-label { background-size: 100% 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-a11y-motion])) .more-label { transition: background-size 300ms ease; }
+  }
   .card :global(.arrow-s), .card :global(.arrow-row) { flex-shrink: 0; color: var(--v2-navy); }
   .card :global(.arrow-row) { position: relative; inline-size: 1.25rem; block-size: 1.25rem; }
   /* Mirror the arrow in LTR: it points along the reading direction. */
@@ -82,12 +88,6 @@ const row = CARD_ORBITS.row;
     .card.tall :global(.icon) { inline-size: 3rem; block-size: 3rem; }
     .card.tall .body { flex: none; gap: 1.25rem; }
     .card.tall .title { font-size: 1.375rem; line-height: 2rem; }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .badge { transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
-    :global(html:not([data-a11y-motion])) a.card:hover :global(.co) { transform: scale(1.12); }
-    /* The icon badge lifts 4px (motion sheet). */
-    :global(html:not([data-a11y-motion])) a.card:hover .badge { transform: translateY(-0.25rem); }
   }
   a.card:focus-visible { outline: 3px solid var(--v2-navy); outline-offset: 3px; }
 </style>

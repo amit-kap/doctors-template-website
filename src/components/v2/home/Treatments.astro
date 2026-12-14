@@ -1,5 +1,5 @@
 ---
-/** Treatment areas: four tinted cards, then the other six in the "more in the clinic" list. Hooks: [data-cards] li, [data-more]. */
+/** Treatment areas: four tinted cards (the first areas with an inner page), then the other six in the "more in the clinic" list. Hooks: [data-cards] li, [data-more]. */
 import { BASE, href, type Ctx } from '../../../i18n';
 import TreatmentCard from '../TreatmentCard.astro';
 import Label from './Label.astro';
@@ -8,10 +8,10 @@ import ArrowIcon from './ArrowIcon.astro';
 interface Props { ctx: Ctx }
 const { ctx } = Astro.props;
 const { t } = ctx;
-const cards = t.services.slice(0, 4);
-const more = t.services.slice(4);
+// The four cards are the first areas that have their own inner page (Amit, 2026-12-14); the rest go to the list, in order.
+const cards = t.services.filter((s) => s.page).slice(0, 4);
+const more = t.services.filter((s) => !cards.includes(s));
 const DOTS = ['sky', 'coral', 'teal', 'lilac-accent'];
-const link = (s: { id: string; page?: string }) => (s.page ? `${BASE}/${s.page}/` : href(ctx, 'services', ctx.lang, `#${s.id}`));
 const all = href(ctx, 'services');
 ---
 <section class="treat" aria-labelledby="treat-h" data-duet="treat">
@@ -20,7 +20,7 @@ const all = href(ctx, 'services');
       <Label duet="treat.label" tint="peach">{t.journey.treatmentsLabel}</Label>
       <h2 id="treat-h" class="title" data-duet="treat.title">{t.journey.treatmentsTitle}</h2>
     </div>
-    <a class="all all-d" href={all} data-duet="treat.all" data-reveal><span data-duet="treat.all-label">{t.ui.allServices}</span><ArrowIcon class="a" duet="treat.all-arrow" /></a>
+    <a class="all all-d" href={all} data-duet="treat.all" data-reveal><span class="all-label" data-duet="treat.all-label">{t.ui.allServices}</span><ArrowIcon class="a" duet="treat.all-arrow" /></a>
   </div>
   <ul class="cards" role="list" data-duet="treat.cards" data-cards>
     {cards.map((s, i) => <li data-reveal><TreatmentCard ctx={ctx} area={s} index={i} layout="tall" fallbackHref={all} duet="card" /></li>)}
@@ -29,15 +29,22 @@ const all = href(ctx, 'services');
     <h3 class="more-label" data-duet="treat.more-label">{t.journey.alsoLabel}</h3>
     <ul class="list" role="list" data-duet="treat.more-list">
       {more.map((s, i) => (
-        <li><a class="row" href={link(s)} data-duet="treat.row">
-          <span class="dot" aria-hidden="true" style={`--c:var(--v2-${DOTS[i % 4]})`} data-duet="treat.row-dot"></span>
-          <span class="row-title" data-duet="treat.row-title">{s.title}</span>
-          <ArrowIcon class="a" duet="treat.row-arrow" />
-        </a></li>
+        <li>{s.page ? (
+          <a class="row" href={`${BASE}/${s.page}/`} data-duet="treat.row">
+            <span class="dot" aria-hidden="true" style={`--c:var(--v2-${DOTS[i % 4]})`} data-duet="treat.row-dot"></span>
+            <span class="row-title" data-duet="treat.row-title">{s.title}</span>
+            <ArrowIcon class="a" duet="treat.row-arrow" />
+          </a>
+        ) : (
+          <div class="row" data-duet="treat.row">
+            <span class="dot" aria-hidden="true" style={`--c:var(--v2-${DOTS[i % 4]})`} data-duet="treat.row-dot"></span>
+            <span class="row-title" data-duet="treat.row-title">{s.title}</span>
+          </div>
+        )}</li>
       ))}
     </ul>
   </div>
-  <a class="all all-m" href={all} data-duet="treat.all" data-reveal><span data-duet="treat.all-label">{t.ui.allServices}</span><ArrowIcon class="a" duet="treat.all-arrow" /></a>
+  <a class="all all-m" href={all} data-duet="treat.all" data-reveal><span class="all-label" data-duet="treat.all-label">{t.ui.allServices}</span><ArrowIcon class="a" duet="treat.all-arrow" /></a>
 </section>
 
 <style>
@@ -53,10 +60,24 @@ const all = href(ctx, 'services');
   .dot { flex-shrink: 0; inline-size: 0.5rem; block-size: 0.5rem; border-radius: var(--v2-r-pill); background: var(--c); }
   .row-title { flex: 1; font-size: 1rem; line-height: 1.5rem; }
   .row :global(.a) { flex-shrink: 0; inline-size: 1.125rem; block-size: 1.125rem; color: var(--v2-muted); }
+  /* The arrow shows only on hover or keyboard focus, fading in as it moves 8px left into place (Amit, 2026-12-14); touch screens, which have no hover, keep it shown. */
+  @media (hover: hover) {
+    .row :global(.a) { opacity: 0; translate: 0.5rem 0; }
+    .row:hover :global(.a), .row:focus-visible :global(.a) { opacity: 1; translate: 0 0; }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-a11y-motion])) .row :global(.a) { transition: opacity 200ms ease, translate 200ms ease; }
+  }
   .all { display: flex; align-items: center; justify-content: center; gap: 0.5rem; box-sizing: border-box; block-size: 3rem; inline-size: 100%; margin-block-start: 0.75rem; color: var(--v2-link); font-size: 1rem; line-height: 1.5rem; font-weight: 700; text-decoration: none; }
   .all :global(.a) { flex-shrink: 0; inline-size: 1.125rem; block-size: 1.125rem; }
   .all-d { display: none; }
-  a:hover > span:first-child { text-decoration: underline; text-underline-offset: 0.25em; }
+  /* On hover a 2px line draws under the label from right to left (Amit, 2026-12-14), like the treatment cards' "read more". */
+  .all-label { background: linear-gradient(currentColor, currentColor) right bottom / 0% 2px no-repeat; }
+  .all:hover .all-label { background-size: 100% 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-a11y-motion])) .all-label { transition: background-size 300ms ease; }
+  }
+  a:not(.all):hover > span:first-child { text-decoration: underline; text-underline-offset: 0.25em; }
   a:focus-visible { outline: 3px solid var(--v2-navy); outline-offset: 3px; border-radius: var(--v2-r-xs); }
 
   @media (min-width: 64rem) {

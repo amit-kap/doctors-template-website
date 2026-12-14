@@ -83,12 +83,12 @@ test.describe('hero, on load', () => {
     expect(photo).toMatchObject({ name: 'v2-photo', duration: 800, delay: 0 });
     expect(marker).toMatchObject({ name: 'v2-wipe', duration: 600 });
     expect(marker!.easing).toBe('ease-out');
-    expect(marker!.delay).toBeGreaterThanOrEqual(l2!.delay + l2!.duration); // after the lines
+    expect(marker!.delay).toBe(300); // while the second line rises (Amit: sooner than after the lines)
     // Held mid-way: the line is part-way up and part-way visible, the photo is smaller, the marker part-drawn.
     await page.evaluate(() => document.getAnimations().forEach((a) => a.pause()));
     await freeze(page, '[data-hero] .line-1', 80 + 150);
     await freeze(page, '[data-hero-visual]', 300);
-    await freeze(page, '[data-hero] .marker', 760 + 200);
+    await freeze(page, '[data-hero] .marker', 300 + 200);
     const o = Number(await css(page, '[data-hero] .line-1', 'opacity'));
     expect(o).toBeGreaterThan(0); expect(o).toBeLessThan(1);
     const m = await matrix(page, '[data-hero] .line-1');
@@ -159,9 +159,9 @@ test.describe('hero figure (T65)', () => {
     test(`${name}: the dot and the teal circle turn along their rings behind the photo, the disc drifts 24px, slow loops`, async ({ browser }) => {
       const { ctx, page } = await open(browser, '/', { viewport: vp });
       await page_waitFor(page);
-      expect(await timing(page, '[data-hero-visual] .fig > .dot', 0, 'v2-turn')).toMatchObject({ duration: 60000, iterations: Infinity, easing: 'linear' });
-      expect(await timing(page, '[data-hero-visual] .fig > .teal', 0, 'v2-turn')).toMatchObject({ duration: 80000, iterations: Infinity, easing: 'linear' });
-      expect(await timing(page, '[data-hero-visual] .fig > .disc', 0, 'v2-turn')).toMatchObject({ duration: 24000, iterations: Infinity, easing: 'linear' });
+      expect(await timing(page, '[data-hero-visual] [data-orbit-motion] > .dot', 0, 'v2-turn')).toMatchObject({ duration: 60000, iterations: Infinity, easing: 'linear' });
+      expect(await timing(page, '[data-hero-visual] [data-orbit-motion] > .teal', 0, 'v2-turn')).toMatchObject({ duration: 80000, iterations: Infinity, easing: 'linear' });
+      expect(await timing(page, '[data-hero-visual] [data-orbit-motion] > .disc', 0, 'v2-turn')).toMatchObject({ duration: 24000, iterations: Infinity, easing: 'linear' });
       // Each circle starts on its drawn spot, keeps its distance to the rings' centre all the way round (it moves on its ring),
       // and passes behind the photo (the arch is stacked above it).
       for (const [part, cycle] of [['.dot', 60000], ['.teal', 80000]] as const) {
@@ -191,10 +191,10 @@ test.describe('hero figure (T65)', () => {
     await page_waitFor(page);
     await scrollBy(page, 2400);
     await page.waitForFunction(() => document.querySelector('[data-hero-visual]')!.hasAttribute('data-off'));
-    expect(await page.evaluate(() => document.querySelector('[data-hero-visual] .fig > .dot')!.getAnimations()[0].playState)).toBe('paused');
+    expect(await page.evaluate(() => document.querySelector('[data-hero-visual] [data-orbit-motion] > .dot')!.getAnimations()[0].playState)).toBe('paused');
     await scrollBy(page, 0);
     await page.waitForFunction(() => !document.querySelector('[data-hero-visual]')!.hasAttribute('data-off'));
-    expect(await page.evaluate(() => document.querySelector('[data-hero-visual] .fig > .dot')!.getAnimations()[0].playState)).toBe('running');
+    expect(await page.evaluate(() => document.querySelector('[data-hero-visual] [data-orbit-motion] > .dot')!.getAnimations()[0].playState)).toBe('running');
     await ctx.close();
   });
 
@@ -310,22 +310,16 @@ test.describe('treatment cards and guide bubbles', () => {
     });
   }
 
-  test('hover: the rings expand and the icon badge lifts 4px', async ({ browser }) => {
+  test('hover: the card shrinks to 0.98 like the buttons; its rings and icon badge do not move on their own', async ({ browser }) => {
     const { ctx, page } = await open(browser, '/');
     await page.evaluate(() => document.querySelector('[data-cards]')!.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await finishAll(page);
-    const orbit = '[data-cards] li:nth-child(2) a.card .co-tall', badge = '[data-cards] li:nth-child(2) a.card .badge';
-    expect((await matrix(page, orbit)).sx).toBe(1);
-    const b0 = (await box(page, badge)).y;
-    await page.hover('[data-cards] li:nth-child(2) a.card');
-    expect(await timing(page, orbit, 0, 'transform')).toMatchObject({ duration: 400 });
-    expect(await timing(page, badge, 0, 'transform')).toMatchObject({ duration: 300 });
+    const card = '[data-cards] li:nth-child(2) a.card';
+    await page.hover(card);
     await finishAll(page);
-    expect((await matrix(page, orbit)).sx).toBeCloseTo(1.12, 3);
-    expect((await box(page, badge)).y).toBeCloseTo(b0 - 4, 1);
-    await page.mouse.move(0, 0);
-    await finishAll(page);
-    expect((await matrix(page, orbit)).sx).toBe(1);
+    expect(await css(page, card, 'scale')).toBe('0.98');
+    expect(await css(page, `${card} .co-tall`, 'transform')).toBe('none');
+    expect(await css(page, `${card} .badge`, 'transform')).toBe('none');
     await ctx.close();
   });
 

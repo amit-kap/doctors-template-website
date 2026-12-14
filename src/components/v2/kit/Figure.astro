@@ -30,8 +30,10 @@ interface Props {
   class?: string;
   /** Rises in when it enters the screen (v2 motion, T64). */
   reveal?: boolean;
+  /** Slow ambient loops: the dot and teal circle turn on their rings, the disc drifts (v2 motion, T65). */
+  orbit?: boolean;
 }
-const { ctx, preset, presetSm, image, tint, surface = 'cream', focus = '50% 50%', focusSm, crop, duet, eager, decorative, class: cls , reveal } = Astro.props;
+const { ctx, preset, presetSm, image, tint, surface = 'cream', focus = '50% 50%', focusSm, crop, duet, eager, decorative, class: cls , reveal, orbit } = Astro.props;
 const d = FIGURES[preset];
 const m = FIGURES[presetSm ?? preset];
 if (('dot' in d) !== ('dot' in m)) throw new Error(`Figure ${preset}/${presetSm}: the presets must have the same parts`);
@@ -54,7 +56,7 @@ const style = [
   crop ? `--crop-w:${rem(crop.w)};--crop-h:${rem(crop.h)};--crop-x:${rem(crop.x)};--crop-y:${rem(crop.y)};` : '',
 ].join('');
 ---
-<div class:list={['fig', cls]} style={style} data-duet={duet} data-reveal={reveal ? '' : undefined}>
+<div class:list={['fig', cls]} style={style} data-duet={duet} data-reveal={reveal ? '' : undefined} data-orbit-motion={orbit ? '' : undefined}>
   <span class="disc" aria-hidden="true" data-duet={`${duet}.disc`}></span>
   {/* The orbit size and radii can differ per breakpoint: draw both, show one. */}
   <Orbit class="orbit-d" size={d.orbit.size} radii={d.orbit.radii} tone="sky" duet={`${duet}.orbit`} />
