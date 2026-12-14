@@ -95,6 +95,7 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
     --pad: clamp(1.5rem, 8.333vw, 7.5rem); /* side margin of the content: 120 at the 1440 drawing */
     display: flex; flex-direction: column;
     padding: 4rem var(--v2-fab-edge) var(--v2-fab-edge);
+    max-inline-size: var(--v2-page-max); margin-inline: auto; /* the same centred 1440 column as the pages */
     font-family: var(--v2-font); color: var(--v2-body);
   }
   .links { list-style: none; padding: 0; margin: 0; }
@@ -185,5 +186,14 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
     .spot-contact { flex-shrink: 0; align-self: flex-end; block-size: 7.5rem; }
     .disclaimer, .rights { font-size: 0.875rem; line-height: 1.5rem; }
     .dock-row .disclaimer { align-self: stretch; }
+  }
+  /* Wider than the 1440 drawing: the corner buttons stay at the screen edges, outside the centre column,
+     so the last row drops their spots and takes the same width as the columns above it. */
+  @media (min-width: 90.0625rem) {
+    .spot { display: none; }
+    .dock { inline-size: min(100% - 2 * (var(--pad) - var(--v2-fab-edge)), 75rem); margin-inline: auto; }
+    /* No button rests beside the badge any more, so it lines up with the top of the fine print. */
+    .dock-row { align-items: flex-start; }
+    .badge { align-self: flex-start; }
   }
 </style>

@@ -283,3 +283,44 @@ test('the open phone menu: the scrim (Duet n3v2) covers the screen and the corne
   await expect(page.locator('[data-duet="header.menu-button"]')).toHaveAttribute('aria-expanded', 'false');
   await ctx.close();
 });
+
+/** Wider than the 1440 drawing: the footer keeps the centred 1440 column, and the corner buttons stay at the screen edges outside it. */
+for (const width of [1920, 1500]) {
+  test(`at ${width} the footer and its last row sit in the centre column and the corner buttons stay at the screen edges, over no footer text`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForTimeout(300);
+    const info = await page.evaluate(() => {
+      const rect = (e: Element) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; };
+      const vw = document.documentElement.clientWidth;
+      const footer = document.querySelector('[data-duet="footer"]')!;
+      const fabs = ['fab.a11y', 'fab.whatsapp', 'fab.call'].map((k) => ({ k, ...rect(document.querySelector(`[data-duet="${k}"]`)!) }));
+      const boxes: { l: number; r: number; t: number; b: number; what: string }[] = [];
+      const walker = document.createTreeWalker(footer, NodeFilter.SHOW_TEXT);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        if (!n.textContent?.trim()) continue;
+        const range = document.createRange(); range.selectNodeContents(n);
+        for (const r of range.getClientRects()) if (r.width > 2 && r.height > 2) boxes.push({ what: n.textContent.trim().slice(0, 24), l: r.left, r: r.right, t: r.top, b: r.bottom });
+      }
+      return { vw, footer: rect(footer), cols: rect(document.querySelector('[data-duet="footer.columns"]')!), dock: rect(document.querySelector('[data-duet="footer.dock"]')!), fabs, boxes };
+    });
+    const problems: string[] = [];
+    const w = info.footer.r - info.footer.l;
+    if (Math.abs(w - 1440) > 1) problems.push(`footer is ${w}px wide, expected 1440`);
+    if (Math.abs(info.footer.l - (info.vw - info.footer.r)) > 1) problems.push(`footer is not centred: ${info.footer.l} / ${info.vw - info.footer.r}`);
+    for (const side of ['l', 'r'] as const)
+      if (Math.abs(info.dock[side] - info.cols[side]) > 1) problems.push(`last row ${side} edge ${info.dock[side]}, columns ${info.cols[side]}`);
+    if (Math.abs(info.cols.l - (info.vw - info.cols.r)) > 1) problems.push('footer columns are not centred');
+    for (const f of info.fabs) {
+      const edge = Math.min(f.l, info.vw - f.r);
+      if (Math.abs(edge - 24) > 1) problems.push(`${f.k} is ${edge}px from the screen edge, expected 24`);
+      for (const b of info.boxes) {
+        const ow = Math.min(f.r, b.r) - Math.max(f.l, b.l), oh = Math.min(f.b, b.b) - Math.max(f.t, b.t);
+        if (ow > 1 && oh > 1) problems.push(`${f.k} covers "${b.what}"`);
+      }
+    }
+    expect(problems, problems.join('\n')).toEqual([]);
+  });
+}
