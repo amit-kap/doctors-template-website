@@ -7,7 +7,7 @@
  * Desktop sizes from 64rem, phone sizes below (full width, or half each for call and wa).
  * Keys: `<duet>`, `<duet>.label` and `<duet>.icon`.
  */
-import { Phone, Navigation, MapPin } from 'lucide-react';
+import { Phone, Navigation, MapPin, CalendarDays } from 'lucide-react';
 import WhatsAppIcon from '../../WhatsAppIcon.astro';
 import ArrowIcon from './ArrowIcon.astro';
 
@@ -18,8 +18,8 @@ interface Props {
   external?: boolean;
   /** Text added for screen readers after the label (new window). */
   extra?: string;
-  /** nav only */
-  icon?: 'waze' | 'pin';
+  /** nav: waze or pin. primary: calendar replaces the arrow (hero "first visit", Amit 2026-12-14). */
+  icon?: 'waze' | 'pin' | 'calendar';
   /** call: no hairline border (closing panel). */
   flat?: boolean;
   ariaLabel?: string;
@@ -27,7 +27,9 @@ interface Props {
 const { variant, href, duet, external, extra, icon, flat, ariaLabel } = Astro.props;
 ---
 <a class:list={['btn', variant, { flat }]} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined} aria-label={ariaLabel} data-duet={duet}>
-  {(variant === 'primary' || variant === 'outline') && <><span class="blabel" data-duet={`${duet}.label`}><slot /></span><ArrowIcon class="ico" duet={`${duet}.icon`} /></>}
+  {(variant === 'primary' || variant === 'outline') && (icon === 'calendar'
+    ? <><CalendarDays className="ico" aria-hidden="true" {...{ 'data-duet': `${duet}.icon` }} /><span class="blabel" data-duet={`${duet}.label`}><slot /></span></>
+    : <><span class="blabel" data-duet={`${duet}.label`}><slot /></span><ArrowIcon class="ico" duet={`${duet}.icon`} /></>)}
   {variant === 'call' && <><Phone className="ico" aria-hidden="true" {...{ 'data-duet': `${duet}.icon` }} /><span class="blabel" dir="ltr" data-duet={`${duet}.label`}><slot /></span></>}
   {variant === 'wa' && <><WhatsAppIcon className="ico" aria-hidden="true" {...{ 'data-duet': `${duet}.icon` }} /><span class="blabel" data-duet={`${duet}.label`}><slot /></span></>}
   {variant === 'nav' && <>
@@ -49,7 +51,9 @@ const { variant, href, duet, external, extra, icon, flat, ariaLabel } = Astro.pr
   .outline :global(.ico) { inline-size: 1.125rem; block-size: 1.125rem; }
   .call, .wa { gap: 0.5rem; flex: 1; block-size: 3.25rem; font-size: 1rem; inline-size: auto; }
   .call :global(.ico), .wa :global(.ico) { inline-size: 1.125rem; block-size: 1.125rem; }
-  .call { background: var(--v2-white); border: 1px solid var(--v2-hairline); color: var(--v2-navy); }
+  /* The hero's call button takes the outline variant's 2px navy border (Amit, 2026-12-14); the closing panel's flat one keeps its hairline. */
+  .call { background: var(--v2-white); border: 2px solid var(--v2-navy); color: var(--v2-navy); }
+  .call.flat { border: 1px solid var(--v2-hairline); }
   .wa { background: var(--v2-whatsapp); color: var(--v2-white); }
   .nav { gap: 0.5rem; block-size: 3rem; border: 2px solid var(--v2-navy); color: var(--v2-navy); font-size: 1rem; }
   .nav :global(.ico) { inline-size: 1.125rem; block-size: 1.125rem; }

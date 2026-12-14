@@ -178,6 +178,10 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
   .menu :global(.menu-icon) { flex-shrink: 0; inline-size: 1.125rem; block-size: 1.125rem; }
 
   .nav-item, .brand, .book, .menu-link, .menu-call, .menu-wa { transition: none; }
+  /* Nav buttons ease every hover and current-page change (Amit, 2026-12-14). */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-a11y-motion])) .nav-item { transition: all 200ms ease; }
+  }
   .nav-item:focus-visible, .brand:focus-visible, .book:focus-visible, .menu-button:focus-visible, .menu-link:focus-visible, .menu-call:focus-visible, .menu-wa:focus-visible {
     outline: 3px solid var(--v2-navy); outline-offset: 3px; border-radius: var(--v2-r-pill);
   }
@@ -204,7 +208,7 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
     .logo { inline-size: 2.5rem; block-size: 3rem; }
     .name { font-size: 1.125rem; line-height: 1.5rem; }
     .line { font-size: 0.8125rem; }
-    .nav { display: flex; align-items: center; gap: 0.25rem; }
+    .nav { display: flex; align-items: center; gap: 0.5rem; }
     .nav-item { padding: 0.5rem 1rem; border-radius: var(--v2-r-pill); color: var(--v2-body); text-decoration: none; font-size: 1rem; line-height: 1.5rem; font-weight: 400; }
     .nav-item:hover { background: var(--v2-sky-tint); }
     .nav-item[aria-current] { background: var(--v2-sky-tint); color: var(--v2-navy); font-weight: 700; }

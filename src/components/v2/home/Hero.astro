@@ -26,7 +26,7 @@ const label = [j.heroLabel, j.heroPlace].filter(Boolean).join(' ');
     </h1>
     <p class="intro" data-duet="hero.intro">{j.heroIntro}</p>
     <div class="actions" data-duet="hero.actions">
-      <Button variant="primary" href={book.href} external={book.external} extra={book.external ? t.ui.newWindow : undefined} duet="hero.cta">{j.bookFirst}</Button>
+      <Button variant="primary" icon="calendar" href={book.href} external={book.external} extra={book.external ? t.ui.newWindow : undefined} duet="hero.cta">{j.bookFirst}</Button>
       <div class="row" data-duet="hero.contact-row">
         <Button variant="call" href={`tel:${site.contact.phoneHref}`} ariaLabel={`${t.ui.call}: ${site.contact.phone}`} duet="hero.call">{site.contact.phone}</Button>
         {wa && <Button variant="wa" href={wa} external extra={t.ui.newWindow} duet="hero.wa">{t.ui.whatsapp}</Button>}
@@ -38,11 +38,15 @@ const label = [j.heroLabel, j.heroPlace].filter(Boolean).join(' ');
     </p>
   </div>
   <div class="visual" data-hero-visual>
-    <Figure ctx={ctx} preset="hero" presetSm="heroSm" image="v2-home-hero" tint="peach" focus="30% 100%" duet="hero.visual" eager decorative orbit />
+    <Figure ctx={ctx} preset="hero" presetSm="heroSm" image="v2-home-hero" tint="peach" focus="30% 100%" duet="hero.visual" eager decorative orbit tealTwin />
   </div>
 </section>
 
 <style>
+  /* Hero buttons (Amit, 2026-12-14): every icon is 20px; the filled buttons (first visit, WhatsApp) take the page's cream
+     for their label and icon instead of white. */
+  .actions :global(.btn .ico) { inline-size: 1.25rem; block-size: 1.25rem; }
+  .actions :global(.btn.primary), .actions :global(.btn.wa) { color: var(--v2-cream); }
   .hero {
     --pad: clamp(1.5rem, 8.333vw, 7.5rem);
     box-sizing: border-box; position: relative; display: flex; flex-direction: column; align-items: flex-start;

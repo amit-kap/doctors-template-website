@@ -32,8 +32,10 @@ interface Props {
   reveal?: boolean;
   /** Slow ambient loops: the dot and teal circle turn on their rings, the disc drifts (v2 motion, T65). */
   orbit?: boolean;
+  /** With orbit: a second teal circle on the inner ring, across the ring from the drawn one, turning the same way (hero, Amit 2026-12-14). */
+  tealTwin?: boolean;
 }
-const { ctx, preset, presetSm, image, tint, surface = 'cream', focus = '50% 50%', focusSm, crop, duet, eager, decorative, class: cls , reveal, orbit } = Astro.props;
+const { ctx, preset, presetSm, image, tint, surface = 'cream', focus = '50% 50%', focusSm, crop, duet, eager, decorative, class: cls , reveal, orbit, tealTwin } = Astro.props;
 const d = FIGURES[preset];
 const m = FIGURES[presetSm ?? preset];
 if (('dot' in d) !== ('dot' in m)) throw new Error(`Figure ${preset}/${presetSm}: the presets must have the same parts`);
@@ -66,6 +68,7 @@ const style = [
   </div>
   {'dot' in d && <span class="dot" aria-hidden="true" data-duet={`${duet}.dot`}></span>}
   <span class="teal" aria-hidden="true" data-duet={`${duet}.teal`}></span>
+  {orbit && tealTwin && <span class="teal teal-2" aria-hidden="true"></span>}
   <slot />
 </div>
 
