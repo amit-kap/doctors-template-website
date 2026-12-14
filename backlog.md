@@ -13,12 +13,6 @@ Goal: The site looks and moves like the v2 Duet design on every page at 1440 and
 
   Done when: the motion plays in Chrome and Safari, and reduced motion shows the final state.
 
-- **T62** `chore` **v2 images and icons**
-
-  The nine AI placeholder photos as WebP and the ten animal icons inline, after Amit checks the icon licence. Lucide for every other icon.
-
-  Done when: no page loads an image over 200 KB and every icon comes from an approved set.
-
 - **T63** `chore` **v2 accessibility pass and review**
 
   axe, keyboard and focus on every page, and `docs/prd.md` and `docs/decisions.md` updated for v2.
