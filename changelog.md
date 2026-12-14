@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **T57** `feat` Motion for the v2 pages: the hero, header bar, about statement, cards, visit path, credentials timeline, FAQ, map and closing panel move as the Duet motion sheet says (transform and opacity, under 5 seconds, nothing under reduced motion or "stop animations"), tested in Chromium and WebKit.
 - **T62** `chore` v2 images and icons: a new test checks on every page at 1440 and 390 that no loaded image is over 200 KB and that every icon is Lucide, one of the ten animal icons or a hidden kit shape.
 - **T60** `feat` Appointment page v2: contact buttons in the head, preferred-time pills and the form built to Duet, with every drawn state (focus, errors with a summary, sending, sent, failed) tested against sheet n3w4; it still sends, falls back as before and collects no health data.
 - **T61** `ux` Accessibility and privacy pages: both pages are on the inner layout with a generated-image head and no closing panel, keep every part of the statement, and pass the Duet element and pixel tests at 1440 and 390.

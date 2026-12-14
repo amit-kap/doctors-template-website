@@ -109,7 +109,7 @@ const html = (text: string, lead?: string) => (lead ? `<strong>${latin(lead, lan
     case 'cards':
       return (
         <ul class="cards" role="list" data-duet="cards">
-          {b.items.map((area, i) => <li><TreatmentCard ctx={ctx} area={area} index={i} layout="row" duet="card" /></li>)}
+          {b.items.map((area, i) => <li data-reveal><TreatmentCard ctx={ctx} area={area} index={i} layout="row" duet="card" /></li>)}
         </ul>
       );
     case 'access':
@@ -176,7 +176,7 @@ const html = (text: string, lead?: string) => (lead ? `<strong>${latin(lead, lan
       );
     case 'faq':
       return (
-        <div class:list={['faq', { navy: b.tone === 'navy' }]} data-duet="faq">
+        <div class:list={['faq', { navy: b.tone === 'navy' }]} data-duet="faq" data-faq>
           {b.items.map((it, i) => (
             <details class="faq-item" open={i === 0} data-duet="faq.item">
               <summary class="faq-row" data-duet="faq.row">

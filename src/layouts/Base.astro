@@ -7,6 +7,7 @@ import '../styles/v2/tokens.css';
 import '../styles/base.css';
 import '../styles/themes.css';
 import '../styles/a11y.css';
+import '../styles/v2/motion.css';
 import { site } from '../site.config';
 import { dirOf, href, topicHref, type Ctx } from '../i18n';
 import Header from '../components/v2/Header.astro';
@@ -52,6 +53,14 @@ const canonical = new URL(ctx.topic ? topicHref(ctx, ctx.topic.kind, ctx.topic.s
           if (s[k]) r.setAttribute('data-a11y-' + k, '');
         });
       } catch (e) {}
+      // Motion (T57) only when the visitor allows it. If the page script has not started in 4s, drop the class so nothing stays hidden.
+      try {
+        var d = document.documentElement;
+        if (matchMedia('(prefers-reduced-motion: no-preference)').matches && !d.hasAttribute('data-a11y-motion')) {
+          d.classList.add('v2-motion');
+          setTimeout(function () { if (!d.hasAttribute('data-v2-ready')) d.classList.remove('v2-motion'); }, 4000);
+        }
+      } catch (e) {}
     </script>
     <slot name="head" />
   </head>
@@ -64,6 +73,7 @@ const canonical = new URL(ctx.topic ? topicHref(ctx, ctx.topic.kind, ctx.topic.s
     <Footer ctx={ctx} />
     <CornerButtons ctx={ctx} />
     <A11yPanel ctx={ctx} />
+    <script>import '../scripts/v2-motion';</script>
   </body>
 </html>
 

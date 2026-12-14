@@ -84,7 +84,10 @@ const row = CARD_ORBITS.row;
     .card.tall .title { font-size: 1.375rem; line-height: 2rem; }
   }
   @media (prefers-reduced-motion: no-preference) {
+    .badge { transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
     :global(html:not([data-a11y-motion])) a.card:hover :global(.co) { transform: scale(1.12); }
+    /* The icon badge lifts 4px (motion sheet). */
+    :global(html:not([data-a11y-motion])) a.card:hover .badge { transform: translateY(-0.25rem); }
   }
   a.card:focus-visible { outline: 3px solid var(--v2-navy); outline-offset: 3px; }
 </style>

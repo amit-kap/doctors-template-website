@@ -21,7 +21,7 @@ const d = t.doctor;
     </Figure>
     <div class="text" data-duet="about.text">
       <Label as="h2" id="about-h" duet="about.label" tint="mint">{t.journey.aboutLabel}</Label>
-      <p class="statement" data-duet="about.statement">{d.shortBio}</p>
+      <p class="statement" data-duet="about.statement" data-words>{d.shortBio}</p>
       <p class="more" data-duet="about.more">{d.shortBioMore}</p>
       <div class="act"><Button variant="outline" href={href(ctx, 'about')} duet="about.button">{t.journey.aboutButton}</Button></div>
     </div>

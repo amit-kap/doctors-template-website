@@ -16,7 +16,7 @@ const TINTS = ['sky-tint', 'peach', 'mint', 'lilac'];
   </div>
   <ul class="bubbles" role="list" data-duet="guides.bubbles" data-bubbles>
     {t.guides.map((g, i) => (
-      <li>
+      <li data-reveal>
         <a class="bubble" href={topicHref(ctx, 'guides', g.slug)} style={`--tint:var(--v2-${TINTS[i % 4]})`} data-duet="guide">
           <span class="icon" aria-hidden="true" data-duet="guide.icon"><MessageCircleQuestionMark className="q" {...{ 'data-duet': 'guide.icon-svg' }} /></span>
           <span class="body">

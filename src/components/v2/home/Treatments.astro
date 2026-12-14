@@ -23,7 +23,7 @@ const all = href(ctx, 'services');
     <a class="all all-d" href={all} data-duet="treat.all"><span data-duet="treat.all-label">{t.ui.allServices}</span><ArrowIcon class="a" duet="treat.all-arrow" /></a>
   </div>
   <ul class="cards" role="list" data-duet="treat.cards" data-cards>
-    {cards.map((s, i) => <li><TreatmentCard ctx={ctx} area={s} index={i} layout="tall" fallbackHref={all} duet="card" /></li>)}
+    {cards.map((s, i) => <li data-reveal><TreatmentCard ctx={ctx} area={s} index={i} layout="tall" fallbackHref={all} duet="card" /></li>)}
   </ul>
   <div class="more" data-duet="treat.more" data-more>
     <h3 class="more-label" data-duet="treat.more-label">{t.journey.alsoLabel}</h3>

@@ -95,6 +95,10 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && isOpen()) { set(false); toggle.focus(); }
     });
+    // The page is scrolled past 80px: the bar shrinks (motion sheet; the CSS only acts when motion is allowed).
+    const scrolled = () => root.toggleAttribute('data-scrolled', scrollY > 80);
+    addEventListener('scroll', scrolled, { passive: true });
+    scrolled();
     // The menu belongs to the phone layout: close it when the page grows to the desktop layout.
     matchMedia('(min-width: 64rem)').addEventListener('change', (e) => { if (e.matches) set(false); });
   }
@@ -188,6 +192,16 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
     @keyframes drop { from { opacity: 0; transform: translateY(-0.5rem); } }
   }
 
+  /* Past 80px of scroll the pinned bar shrinks 72 to 56px (phone 64 to 56px) and its shadow deepens, 200ms. The header keeps its
+     box, so the page below does not move; only the page-colour band under the bar shortens with it. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.v2-motion:not([data-a11y-motion], [style*='--a11y-scale'])) .v2-header { align-items: flex-start; min-block-size: 4.75rem; }
+    :global(html.v2-motion[data-v2-ready]:not([data-a11y-motion], [style*='--a11y-scale'])) .v2-header::before { transition: inset-block-end 200ms ease-out; }
+    :global(html.v2-motion[data-v2-ready]:not([data-a11y-motion], [style*='--a11y-scale'])) .bar { transition: block-size 200ms ease-out, box-shadow 200ms ease-out; }
+    :global(html.v2-motion:not([data-a11y-motion], [style*='--a11y-scale'])) .v2-header[data-scrolled]::before { inset-block-end: 0.5rem; }
+    :global(html.v2-motion:not([data-a11y-motion], [style*='--a11y-scale'])) .v2-header[data-scrolled] .bar { block-size: 3.5rem; box-shadow: var(--v2-shadow-bar-scrolled); }
+  }
+
   /* Text enlarged from the accessibility panel: rem media queries do not see it, so the bar wraps instead of overflowing, and unpins. */
   :global(html[style*='--a11y-scale']) .v2-header { position: static; }
   :global(html[style*='--a11y-scale']) .bar { block-size: auto; min-block-size: 4rem; flex-wrap: wrap; row-gap: 0.5rem; padding-block: 0.5rem; }
@@ -198,6 +212,10 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
   @media (min-width: 64rem) {
     .v2-header { padding: 1.5rem clamp(1rem, 6.667vw, 6rem) 0; }
     .bar { block-size: 4.5rem; padding-inline: 0.75rem; }
+    @media (prefers-reduced-motion: no-preference) {
+      :global(html.v2-motion:not([data-a11y-motion], [style*='--a11y-scale'])) .v2-header { min-block-size: 6rem; }
+      :global(html.v2-motion:not([data-a11y-motion], [style*='--a11y-scale'])) .v2-header[data-scrolled]::before { inset-block-end: 1rem; }
+    }
     .brand { gap: 0.75rem; padding-inline-start: 0.75rem; }
     .logo { inline-size: 2.5rem; block-size: 3rem; }
     .name { font-size: 1.125rem; line-height: 1.5rem; }

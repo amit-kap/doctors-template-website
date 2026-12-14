@@ -7,11 +7,6 @@
 ### M6 v2 design
 Goal: The site looks and moves like the v2 Duet design on every page at 1440 and 390, with 0 axe violations. Spec: docs/v2-plan.md
 
-- **T57** `feat` **Motion for the v2 pages**
-
-  Hero load motion, the scroll-driven visit path and card hover rings, from the motion sheet. Nothing moves under reduced motion.
-
-  Done when: the motion plays in Chrome and Safari, and reduced motion shows the final state.
 
 - **T63** `chore` **v2 accessibility pass and review**
 

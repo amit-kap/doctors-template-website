@@ -1,0 +1,186 @@
+/**
+ * v2 motion (T57): the small script behind src/styles/v2/motion.css. Vanilla, no libraries.
+ * It only runs when the page head set `html.v2-motion` (motion allowed); the CSS holds the hidden starting
+ * states, this script moves them to the final state as the page scrolls. Every effect checks `on()` so the
+ * accessibility panel's "stop animations" returns the page to its final state at once.
+ */
+const root = document.documentElement;
+const allowed = matchMedia('(prefers-reduced-motion: no-preference)');
+const on = () => root.classList.contains('v2-motion') && !root.hasAttribute('data-a11y-motion') && allowed.matches;
+const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const $$ = <T extends Element = HTMLElement>(sel: string) => Array.from(document.querySelectorAll<T>(sel));
+
+if (root.classList.contains('v2-motion') && allowed.matches) {
+  root.setAttribute('data-v2-ready', '');
+
+  /* ---- Scroll-linked progress: --p from 0 (top edge at `from` of the viewport) to 1 (top edge at `to`). ---- */
+  type Scrub = { el: HTMLElement; from: number; to: number; apply?: (p: number) => void };
+  const scrubs: Scrub[] = [];
+  const visits: (() => void)[] = [];
+  const scrub = (el: HTMLElement | null, from: number, to: number, apply?: (p: number) => void) => { if (el) scrubs.push({ el, from, to, apply }); };
+  const progress = (el: Element, from: number, to: number) => {
+    const vh = innerHeight;
+    return clamp((vh * from - el.getBoundingClientRect().top) / (vh * (from - to)));
+  };
+
+  /* About statement: wrap each word, keep the original spaces. */
+  $$('[data-words]').forEach((p) => {
+    const words: HTMLElement[] = [];
+    const walk = (node: Node) => {
+      Array.from(node.childNodes).forEach((c) => {
+        if (c.nodeType === Node.TEXT_NODE) {
+          const frag = document.createDocumentFragment();
+          (c.textContent ?? '').split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.append(part); return; }
+            const s = document.createElement('span');
+            s.className = 'w'; s.textContent = part; s.style.setProperty('--k', String(words.length));
+            words.push(s); frag.append(s);
+          });
+          c.replaceWith(frag);
+        } else if (c.nodeType === Node.ELEMENT_NODE) walk(c);
+      });
+    };
+    walk(p);
+    p.style.setProperty('--n', String(words.length));
+    scrub(p, 0.9, 0.3, (v) => p.style.setProperty('--p', String(v)));
+  });
+
+  /* Timeline: line and dots follow the scroll. */
+  $$('[data-timeline]').forEach((tl) => {
+    const items = Array.from(tl.querySelectorAll<HTMLElement>('.item'));
+    scrub(tl, 0.9, 0.45, (v) => {
+      tl.style.setProperty('--p', String(v));
+      items.forEach((it, i) => it.toggleAttribute('data-in', v > 0 && v >= i / Math.max(1, items.length - 1) - 0.001));
+    });
+  });
+
+  /* Closing panel. */
+  $$('[data-cta-panel]').forEach((panel) => scrub(panel, 1, 0.5, (v) => panel.style.setProperty('--p', String(v))));
+
+  /* ---- Enter the screen: reveal (cards, bubbles) and the map wipe. ---- */
+  const io = new IntersectionObserver((entries) => {
+    // An element with no box yet (first layout not done) is not "on screen": wait for the next change.
+    const entering = entries.filter((e) => e.boundingClientRect.height > 0 && (e.isIntersecting || e.boundingClientRect.top < 0));
+    entering.sort((a, b) => (a.target.compareDocumentPosition(b.target) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    entering.forEach((e, k) => {
+      const el = e.target as HTMLElement;
+      io.unobserve(el);
+      if (el.hasAttribute('data-map')) { el.addEventListener('transitionend', () => el.classList.add('done'), { once: true }); }
+      else el.style.transitionDelay = `${k * 80}ms`;
+      el.classList.add('in');
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  $$('[data-reveal], [data-map]').forEach((el) => io.observe(el));
+
+  /* ---- Visit path: the dotted line fills and the marker travels with the scroll. ---- */
+  type Mode = { svg: SVGSVGElement; path: SVGPathElement; vbY: number; vbH: number; endX: number; endY: number; total: number; clip: SVGRectElement; cap?: boolean };
+  $$('[data-visit]').forEach((visit) => {
+    const stage = visit.querySelector<HTMLElement>('.stage');
+    const marker = visit.querySelector<HTMLElement>('[data-marker]');
+    const steps = Array.from(visit.querySelectorAll<HTMLElement>('[data-step]'));
+    const wide = visit.querySelector<SVGSVGElement>('.path-d');
+    const narrow = visit.querySelector<SVGSVGElement>('.col svg.progress');
+    if (!stage || !marker || !wide || !narrow) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    const drawn = steps.map((s) => s.dataset.state ?? 'upcoming');
+    let n = 0;
+    const setup = (svg: SVGSVGElement, trackPath: SVGPathElement, cap: boolean): Mode | null => {
+      const path = svg.querySelector<SVGPathElement>('.progress, path:not(.track)') ?? svg.querySelector('path');
+      if (!path) return null;
+      const vb = svg.viewBox.baseVal;
+      const end = path.getPointAtLength(path.getTotalLength());
+      path.setAttribute('d', trackPath.getAttribute('d') ?? '');
+      const clip = document.createElementNS(NS, 'rect');
+      clip.setAttribute('x', String(vb.x)); clip.setAttribute('y', String(vb.y)); clip.setAttribute('width', String(vb.width)); clip.setAttribute('height', String(end.y - vb.y));
+      const cp = document.createElementNS(NS, 'clipPath');
+      cp.id = `v2-visit-clip-${n++}`; cp.append(clip);
+      svg.prepend(cp);
+      path.setAttribute('clip-path', `url(#${cp.id})`);
+      return { svg, path, vbY: vb.y, vbH: vb.height, endX: end.x, endY: end.y, total: path.getTotalLength(), clip, cap };
+    };
+    const wideTrack = wide.querySelector<SVGPathElement>('.track');
+    const narrowTrack = visit.querySelector<SVGPathElement>('.col svg.track path');
+    if (!wideTrack || !narrowTrack) return;
+    const modes = { wide: setup(wide, wideTrack, false), narrow: setup(narrow, narrowTrack, true) };
+    const desktop = matchMedia('(min-width: 64rem)');
+
+    const reset = (m: Mode | null) => { if (m) m.clip.setAttribute('height', String(m.endY - m.vbY)); };
+    const update = () => {
+      const m = desktop.matches ? modes.wide : modes.narrow;
+      if (!on() || !m) {
+        marker.style.transform = '';
+        reset(modes.wide); reset(modes.narrow);
+        steps.forEach((s, i) => { s.dataset.state = drawn[i]; s.classList.add('in'); });
+        return;
+      }
+      const r = m.svg.getBoundingClientRect();
+      const k = r.height / m.vbH;
+      const vpY = (y: number) => r.top + (y - m.vbY) * k;
+      const stageBottom = stage.getBoundingClientRect().bottom;
+      const top = vpY(m.path.getPointAtLength(0).y);
+      const bottom = Math.min(vpY(m.path.getPointAtLength(m.total).y), m.cap ? stageBottom - 8 : Infinity);
+      const target = clamp(innerHeight / 2, top, bottom);
+      let lo = 0, hi = m.total;
+      for (let i = 0; i < 24; i++) { const mid = (lo + hi) / 2; if (vpY(m.path.getPointAtLength(mid).y) < target) lo = mid; else hi = mid; }
+      const pt = m.path.getPointAtLength(hi);
+      m.clip.setAttribute('height', String(Math.max(0, pt.y - m.vbY)));
+      marker.style.transform = `translate(${(pt.x - m.endX) * k}px, ${(pt.y - m.endY) * k}px)`;
+      steps.forEach((s) => {
+        const b = s.querySelector('.badge')!.getBoundingClientRect();
+        s.dataset.state = target > b.top + b.height / 2 + 0.5 ? 'done' : 'upcoming';
+        if (s.getBoundingClientRect().top < innerHeight * 0.75) s.classList.add('in');
+      });
+    };
+    visits.push(update);
+  });
+
+  /* ---- One frame loop for everything scroll-linked. ---- */
+  let queued = false;
+  const frame = () => {
+    queued = false;
+    if (on()) scrubs.forEach((s) => s.apply?.(progress(s.el, s.from, s.to)));
+    visits.forEach((f) => f());
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  addEventListener('load', queue);
+  allowed.addEventListener('change', queue);
+  new MutationObserver(queue).observe(root, { attributes: true, attributeFilter: ['data-a11y-motion', 'style'] });
+  frame();
+
+  /* ---- FAQ: the answer's height eases open and closed (250ms). Native <details> stays the base. ---- */
+  $$('[data-faq]').forEach((faq) => {
+    faq.querySelectorAll('details').forEach((d) => {
+      const summary = d.querySelector('summary');
+      const body = Array.from(d.children).find((c) => c !== summary) as HTMLElement | undefined;
+      if (!summary || !body) return;
+      let anim: Animation | undefined;
+      let closing = false;
+      const run = (from: number, to: number, done?: () => void) => {
+        body.style.overflow = 'hidden';
+        anim = body.animate({ height: [`${from}px`, `${to}px`] }, { duration: 250, easing: 'ease' });
+        anim.onfinish = () => { body.style.overflow = ''; anim = undefined; done?.(); };
+        anim.oncancel = () => { body.style.overflow = ''; };
+      };
+      summary.addEventListener('click', (e) => {
+        if (!on()) return;
+        e.preventDefault();
+        faq.classList.add('touched');
+        const now = anim ? body.getBoundingClientRect().height : -1;
+        if (anim) { anim.cancel(); anim = undefined; }
+        if (!d.open || closing) {
+          closing = false;
+          d.open = true;
+          const full = body.getBoundingClientRect().height;
+          run(now >= 0 ? now : 0, full);
+        } else {
+          closing = true;
+          const full = body.getBoundingClientRect().height;
+          run(now >= 0 ? now : full, 0, () => { d.open = false; closing = false; });
+        }
+      });
+    });
+  });
+}
