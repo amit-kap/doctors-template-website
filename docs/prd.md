@@ -46,8 +46,8 @@ Sections in order: hero (label, headline, intro, booking, call and WhatsApp, add
 
 ## Acceptance criteria
 1. Every page has correct `lang` and `dir`.
-2. axe-core reports 0 WCAG 2.0–2.2 A/AA violations on all pages. **Met** (18 pages at 1280px and 375px, normal, high contrast and all panel settings on, 2026-12-10).
-3. Text resized to 200% and width 320px show no horizontal scroll. **Met** (all 18 pages, with every panel setting on, 2026-12-10).
+2. axe-core reports 0 WCAG 2.0–2.2 A/AA violations on all pages. **Met for v2** (every page at 1440, 1024 and 390; at 1440 and 390 also with high contrast and with every panel setting on; `tests/a11y.spec.ts`, `tests/keyboard.spec.ts`, 2026-12-14).
+3. Text resized to 200% and width 320px show no horizontal scroll. **Met for v2** (every page except the unlinked `/kit/` sheet, `tests/keyboard.spec.ts`, 2026-12-14). Every Tab stop shows a visible focus indicator and is not hidden under the header or a corner button.
 4. The accessibility statement includes level, adjustments, tested assistive tech, gaps, physical access, contact and update date.
 5. The form shows text errors tied to each field and a summary, and collects no health data.
 6. `npm run check:launch` fails while demo values remain.

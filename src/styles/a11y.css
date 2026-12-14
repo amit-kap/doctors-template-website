@@ -70,7 +70,8 @@ html[data-a11y-contrast][data-a11y-contrast] {
   --elevation-modal: none !important;
 }
 html[data-a11y-contrast][data-a11y-contrast] a { text-decoration: underline; }
-html[data-a11y-contrast] a:not([data-tone]):not(:where(#a11y-dialog a)) { color: var(--primary); }
+/* v2 regions colour their links through the --v2-link token below; their filled link-buttons keep the token colours. */
+html[data-a11y-contrast] a:not([data-tone]):not(:where(#a11y-dialog a, .v2-header a, .v2-footer a, main a)) { color: var(--primary); }
 html[data-a11y-contrast] *:not(img) { background-image: none !important; }
 html[data-a11y-contrast] [data-decor] { display: none !important; }
 /* v2 header, footer and corner buttons (src/components/v2): black panels with white edges, the yellow primary for the booking buttons. */
@@ -165,3 +166,48 @@ html[data-a11y-focus] :focus {
 /* High contrast: the current menu item drops Journey's light sage fill (white text on it was unreadable) and is marked by a thick underline. */
 html[data-a11y-contrast][data-a11y-contrast] .jh-bg::after { background: oklch(0% 0 none / 0.8); }
 html[data-a11y-contrast][data-a11y-contrast] a[data-tone='secondary'] { background: black; }
+
+/* ---------- v2 (src/components/v2, src/templates/v2) ----------
+   Larger text: v2 sizes are in rem, so the root font size scales boxes as well as text. The graphic
+   kit (figures, orbits, panel decorations) keeps its drawn size by undoing the scale with zoom, and
+   text may wrap anywhere, so 200 % text fits 320 px without sideways scroll (docs/prd.md criterion 3). */
+html[style*='--a11y-scale'] :is(.fig, .decor, .orbit:not(.fig .orbit, .decor .orbit)) { zoom: calc(1 / var(--a11y-scale)); }
+html[style*='--a11y-scale'] body :is(.v2-header, main, .v2-footer) * { min-inline-size: 0; overflow-wrap: anywhere; }
+html[style*='--a11y-scale'] body :is(.v2-header, main, .v2-footer) *:not(input, select, textarea, svg, svg *) { white-space: normal !important; }
+html[style*='--a11y-scale'] .v2-header :is(.bar, .actions) { flex-wrap: wrap; block-size: auto; min-block-size: 0; }
+html[style*='--a11y-scale'] .v2-header .bar { border-radius: 1.5rem; }
+
+/* High contrast: the v2 palette maps to black, white and yellow. Dark text colours turn white, light
+   surfaces and tints turn black or dark grey, accents turn yellow, so a navy button with white text
+   becomes white with black text. The kit's decorative shapes are hidden. */
+html[data-a11y-contrast][data-a11y-contrast] {
+  --v2-cream: black !important;
+  --v2-white: black !important;
+  --v2-navy: white !important;
+  --v2-body: white !important;
+  --v2-muted: white !important;
+  --v2-link: oklch(92% 0.18 100) !important;
+  --v2-hairline: white !important;
+  --v2-navy-line: white !important;
+  --v2-field-border: white !important;
+  --v2-sky-ring: white !important;
+  --v2-sky-tint: oklch(22% 0 none) !important;
+  --v2-peach: oklch(22% 0 none) !important;
+  --v2-mint: oklch(22% 0 none) !important;
+  --v2-lilac: oklch(22% 0 none) !important;
+  --v2-peach-deep: oklch(22% 0 none) !important;
+  --v2-error-tint: oklch(22% 0 none) !important;
+  --v2-sky: oklch(92% 0.18 100) !important;
+  --v2-coral: oklch(92% 0.18 100) !important;
+  --v2-teal: oklch(92% 0.18 100) !important;
+  --v2-lilac-accent: oklch(92% 0.18 100) !important;
+  --v2-whatsapp: white !important;
+  --v2-error: oklch(75% 0.17 25) !important;
+  --v2-disabled: oklch(70% 0 none) !important;
+  --v2-shadow-fab: none !important;
+  --v2-shadow-card: none !important;
+  --v2-shadow-soft: none !important;
+  --v2-shadow-menu: none !important;
+  --v2-focus-ring: 0 0 0 4px oklch(80% 0.2 200) !important;
+}
+html[data-a11y-contrast] :is(.orbit, .fig > .disc, .fig > .dot, .fig > .teal, .decor) { display: none !important; }
