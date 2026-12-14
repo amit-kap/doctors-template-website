@@ -1,0 +1,81 @@
+---
+/**
+ * Closing panel: the last block before the footer. Sky tint with the panel kit decoration, a label,
+ * a title, one sentence and three ways to book. Texts default to journey.cta*; a page may pass its own.
+ */
+import { ArrowLeft, MessageCircle, Phone } from 'lucide-react';
+import { site } from '../../../site.config';
+import { bookLink, whatsappHref, type Ctx } from '../../../i18n';
+import PanelDecor from '../kit/PanelDecor.astro';
+import type { InnerClosing } from '../../../templates/v2/types';
+
+interface Props { ctx: Ctx; closing?: InnerClosing }
+const { ctx, closing } = Astro.props;
+const { t } = ctx;
+const c = closing ?? { label: t.journey.ctaLabel, title: t.journey.ctaTitle, text: t.journey.ctaText, cta: t.journey.bookFirst };
+const book = bookLink(ctx);
+const wa = whatsappHref();
+---
+<section class="closing" aria-labelledby="closing-title" data-duet="closing">
+  <div class="panel" data-duet="closing.panel">
+    <PanelDecor preset="panel" presetSm="panelSm" duet="closing.decor" />
+    <p class="label" data-duet="closing.label"><span data-duet="closing.label-text">{c.label}</span></p>
+    <h2 class="title" id="closing-title" data-duet="closing.title">{c.title}</h2>
+    <p class="text" data-duet="closing.text">{c.text}</p>
+    <div class="actions" data-duet="closing.actions">
+      <a class="primary" href={book.href} target={book.external ? '_blank' : undefined} rel={book.external ? 'noopener' : undefined} data-duet="closing.primary">
+        <span data-duet="closing.primary-label">{c.cta}</span>
+        {book.external && <span class="sr-only">{t.ui.newWindow}</span>}
+        <ArrowLeft className="arrow" aria-hidden="true" {...{ 'data-duet': 'closing.primary-arrow' }} />
+      </a>
+      <div class="pair" data-duet="closing.pair">
+        <a class="call" href={`tel:${site.contact.phoneHref}`} aria-label={`${t.ui.callFull}: ${site.contact.phone}`} data-duet="closing.call">
+          <Phone className="pill-icon" aria-hidden="true" {...{ 'data-duet': 'closing.call-icon' }} />
+          <span class="number" dir="ltr" data-duet="closing.call-number">{site.contact.phone}</span>
+        </a>
+        {wa && (
+          <a class="wa" href={wa} target="_blank" rel="noopener" aria-label={`${t.ui.whatsappFull} ${t.ui.newWindow}`} data-duet="closing.whatsapp">
+            <MessageCircle className="pill-icon" aria-hidden="true" {...{ 'data-duet': 'closing.whatsapp-icon' }} />
+            <span data-duet="closing.whatsapp-label">{t.ui.whatsapp}</span>
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .closing { box-sizing: border-box; max-inline-size: var(--v2-page-max); margin-inline: auto; padding: 1.5rem 0.75rem 0; font-family: var(--v2-font); }
+  .panel { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; padding: 3.5rem 1.25rem 3rem; border-radius: 2rem; background: var(--v2-sky-tint); }
+  .panel > :not(.sr-only) { position: relative; }
+  .label { margin: 0; padding: 0.375rem 0.875rem; border-radius: var(--v2-r-pill); background: var(--v2-white); color: var(--v2-navy); font-size: 0.875rem; font-weight: 700; line-height: 1.25rem; }
+  .label span { display: block; }
+  .title { margin: 1.25rem 0 0; color: var(--v2-navy); font-size: 2.5rem; font-weight: 700; line-height: 3rem; letter-spacing: var(--v2-tighter); text-align: center; text-wrap: balance; }
+  .text { margin: 1rem 0 0; color: var(--v2-body); font-size: 1.0625rem; line-height: 1.75rem; text-align: center; }
+  .actions { display: flex; flex-direction: column; gap: 0.75rem; inline-size: 100%; margin-block-start: 1.75rem; }
+  .pair { display: flex; gap: 0.75rem; inline-size: 100%; }
+  .primary, .call, .wa { display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: var(--v2-r-pill); font-weight: 700; text-decoration: none; }
+  .primary { gap: 0.75rem; block-size: 3.5rem; background: var(--v2-navy); color: var(--v2-white); font-size: 1.0625rem; line-height: 1.5rem; }
+  .primary :global(.arrow) { flex-shrink: 0; inline-size: 1.25rem; block-size: 1.25rem; }
+  :global([dir='ltr']) .primary :global(.arrow) { transform: scaleX(-1); }
+  .call, .wa { flex: 1; gap: 0.5rem; block-size: 3.25rem; font-size: 1rem; line-height: 1.5rem; }
+  .call { border: 1px solid var(--v2-hairline); background: var(--v2-white); color: var(--v2-navy); }
+  .wa { background: var(--v2-whatsapp); color: var(--v2-white); }
+  .panel :global(.pill-icon) { flex-shrink: 0; inline-size: 1.125rem; block-size: 1.125rem; }
+  .primary:hover, .call:hover, .wa:hover { filter: brightness(1.08); }
+  .primary:focus-visible, .call:focus-visible, .wa:focus-visible { outline: 3px solid var(--v2-navy); outline-offset: 3px; }
+
+  @media (min-width: 64rem) {
+    .closing { padding: 9rem clamp(2rem, 6.67vw, 6rem) 0; }
+    .panel { padding: 7rem clamp(2rem, 6.67vw, 6rem); border-radius: var(--v2-r-panel); }
+    .label { padding: 0.5rem 1rem; font-size: 0.9375rem; line-height: 1.5rem; }
+    .title { inline-size: min(100%, 47.5rem); margin-block-start: 1.5rem; font-size: 4.5rem; line-height: 5rem; }
+    .text { inline-size: min(100%, 35rem); margin-block-start: 1.5rem; font-size: 1.25rem; line-height: 2rem; }
+    .actions { flex-direction: row; align-items: center; inline-size: auto; margin-block-start: 2.5rem; }
+    .pair { inline-size: auto; }
+    .primary { padding-inline: 1.75rem; font-size: 1.125rem; }
+    .call, .wa { flex: none; block-size: 3.5rem; padding-inline: 1.5rem; font-size: 1.125rem; }
+    .call { border: 0; }
+    .panel :global(.pill-icon) { inline-size: 1.125rem; block-size: 1.125rem; }
+  }
+</style>

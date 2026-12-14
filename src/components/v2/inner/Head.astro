@@ -1,0 +1,81 @@
+---
+/**
+ * Inner page head: optional back link, label pill, title and intro, and a visual beside them (phone: under them).
+ *   doctor: the doctor's photo in an arch, one ring (About, topic pages).
+ *   scene:  a generated image in an arch, two rings, desktop only (Treatment areas, Appointment, ...).
+ *   none:   the text alone.
+ * The `actions` slot sits under the intro (the appointment page's contact buttons).
+ */
+import { ArrowRight } from 'lucide-react';
+import Figure from '../kit/Figure.astro';
+import type { Ctx } from '../../../i18n';
+import type { InnerHead } from '../../../templates/v2/types';
+
+interface Props { ctx: Ctx; head: InnerHead }
+const { ctx, head } = Astro.props;
+const v = head.visual;
+---
+<header class:list={['head', v?.kind ?? 'none', { article: head.article }]} data-duet="head">
+  <div class="text" data-duet="head.text">
+    {head.back && (
+      <a class="back" href={head.back.href} data-duet="head.back">
+        <ArrowRight className="back-icon" aria-hidden="true" {...{ 'data-duet': 'head.back-icon' }} />
+        <span data-duet="head.back-label">{head.back.label}</span>
+      </a>
+    )}
+    {head.label && <p class="label" data-duet="head.label"><span data-duet="head.label-text">{head.label}</span></p>}
+    <h1 class="title" data-duet="head.title">{head.title}</h1>
+    {head.intro && head.intro.length > 0 && (
+      <div class="intro" data-duet="head.intro">
+        {head.intro.map((text) => <p data-duet="head.intro-p">{text}</p>)}
+      </div>
+    )}
+    <slot name="actions" />
+  </div>
+  {v?.kind === 'doctor' && (
+    <Figure ctx={ctx} preset="doctor" presetSm={v.short ? 'doctorSmShort' : 'doctorSm'} image={v.image} tint="mint"
+      focus={v.focus} focusSm={v.focusSm ?? v.focus} duet="head.visual" eager class="visual" />
+  )}
+  {v?.kind === 'scene' && (
+    <Figure ctx={ctx} preset="head" image={v.image} tint={v.tint} crop={v.crop} duet="head.visual" eager class="visual scene-visual" />
+  )}
+</header>
+
+<style>
+  .head { display: flex; flex-direction: column; align-items: flex-start; overflow-x: clip; box-sizing: border-box; padding: 2rem var(--inner-gutter) 3rem; }
+  .head.doctor { padding-block-end: 3.5rem; }
+  .head.article { padding-block-start: 1rem; }
+  .text { display: flex; flex-direction: column; align-items: flex-start; min-inline-size: 0; max-inline-size: 100%; }
+  .back { display: flex; align-items: center; gap: 0.5rem; block-size: 2.75rem; color: var(--v2-muted); font-size: 0.9375rem; font-weight: 700; line-height: 1.5rem; text-decoration: none; }
+  .back :global(.back-icon) { flex-shrink: 0; inline-size: 1.125rem; block-size: 1.125rem; }
+  :global([dir='ltr']) .back :global(.back-icon) { transform: scaleX(-1); }
+  .back:hover { text-decoration: underline; }
+  .back:focus-visible { outline: 3px solid var(--v2-navy); outline-offset: 3px; border-radius: 0.25rem; }
+  .label { margin: 0; padding: 0.375rem 0.875rem; border-radius: var(--v2-r-pill); background: var(--v2-peach); color: var(--v2-navy); font-size: 0.8125rem; font-weight: 700; line-height: 1.25rem; }
+  .label span { display: block; }
+  .article .label { margin-block-start: 0.5rem; font-size: 0.875rem; }
+  .title { margin: 1rem 0 0; color: var(--v2-navy); font-size: 2.75rem; font-weight: 700; line-height: 3.25rem; letter-spacing: var(--v2-tighter); overflow-wrap: anywhere; }
+  .article .title { font-size: 2.25rem; line-height: 2.75rem; }
+  .intro { display: flex; flex-direction: column; gap: 0.75rem; margin-block-start: 0.75rem; }
+  .article .intro { margin-block-start: 1.25rem; }
+  .intro p { margin: 0; color: var(--v2-body); font-size: 1.0625rem; line-height: 1.75rem; }
+  .head :global(.visual) { align-self: center; margin-block-start: 2.5rem; }
+  .head :global(.scene-visual) { display: none; }
+
+  @media (min-width: 64rem) {
+    .head, .head.doctor, .head.article { flex-direction: row; align-items: center; justify-content: space-between; gap: clamp(2rem, 5.55vw, 5rem); padding: 3.5rem var(--inner-gutter) 5.5rem; }
+    .head.scene, .head.none { padding-block-end: 4.5rem; }
+    .text { flex: 0 1 42.5rem; }
+    .scene .text, .none .text { flex-basis: 45rem; }
+    .label { padding: 0.5rem 1rem; font-size: 0.9375rem; line-height: 1.5rem; }
+    .article .label { margin-block-start: 1rem; font-size: 0.9375rem; }
+    .back { font-size: 1rem; }
+    .title, .article .title { font-size: 3.5rem; line-height: 4rem; }
+    .intro { gap: 1rem; margin-block-start: 1.5rem; }
+    .article .intro { margin-block-start: 1.5rem; }
+    .scene .intro, .none .intro { margin-block-start: 1rem; max-inline-size: 40rem; }
+    .intro p { font-size: 1.25rem; line-height: 2rem; }
+    .head :global(.visual) { align-self: auto; margin-block-start: 0; }
+    .head :global(.scene-visual) { display: block; }
+  }
+</style>

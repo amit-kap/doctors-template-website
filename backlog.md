@@ -19,12 +19,6 @@ Goal: The site looks and moves like the v2 Duet design on every page at 1440 and
 
   Done when: the motion plays in Chrome and Safari, and reduced motion shows the final state.
 
-- **T58** `ux` **Inner page layout**
-
-  One inner layout: a page head with a doctor or a generated-image variant, rows of heading and content blocks, and the closing panel.
-
-  Done when: all 16 inner pages from the page map use it with no page-specific layout code.
-
 - **T59** `ux` **About, Treatment areas and topic pages**
 
   Fill the inner layout for About, Treatment areas with the animal-icon cards, and every topic page.

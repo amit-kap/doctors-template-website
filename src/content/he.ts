@@ -80,6 +80,7 @@ const he: Content = {
     opens: 'נפתח',
     today: 'היום',
     tomorrow: 'מחר',
+    timelineNow: 'היום',
   },
 
   a11y: {

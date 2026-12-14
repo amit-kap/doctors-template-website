@@ -73,6 +73,8 @@ export interface Content {
     opens: string;
     today: string;
     tomorrow: string;
+    /** Year column of a timeline entry that is still current, e.g. a position held today. */
+    timelineNow: string;
   };
   a11y: Record<
     | 'open' | 'title' | 'close' | 'textSize' | 'smaller' | 'larger' | 'contrast' | 'monochrome'

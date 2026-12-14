@@ -1,0 +1,33 @@
+---
+/**
+ * The one v2 inner layout: page head, rows of a heading and content blocks, closing panel.
+ * About, Treatment areas and every topic page use it; Appointment, Accessibility and Privacy follow.
+ * A page passes data (src/templates/v2/types.ts, built in pages.ts) and adds no layout of its own.
+ */
+import type { Ctx } from '../../i18n';
+import Head from '../../components/v2/inner/Head.astro';
+import Row from '../../components/v2/inner/Row.astro';
+import Closing from '../../components/v2/inner/Closing.astro';
+import type { InnerPage } from './types';
+
+interface Props { ctx: Ctx; page: InnerPage }
+const { ctx, page } = Astro.props;
+---
+<div class="inner" data-duet="page">
+  <Head ctx={ctx} head={page.head}><slot name="head-actions" slot="actions" /></Head>
+  <div class="rows" data-duet="rows">
+    {page.rows.map((row, i) => <Row ctx={ctx} row={row} id={`row-${i}`} />)}
+  </div>
+</div>
+{page.closing !== false && <Closing ctx={ctx} closing={page.closing} />}
+
+<style is:global>
+  /* Phone gutter 20px; desktop 120px at the 1440 drawing, narrower below it. */
+  .inner { --inner-gutter: 1.25rem; box-sizing: border-box; max-inline-size: var(--v2-page-max); margin-inline: auto; font-family: var(--v2-font); }
+  .inner .rows { box-sizing: border-box; padding-inline: var(--inner-gutter); }
+  .inner .lt { white-space: nowrap; }
+  @media (min-width: 64rem) {
+    .inner { --inner-gutter: clamp(2rem, 8.333vw, 7.5rem); }
+    .inner .rows { padding-block-end: 2.5rem; }
+  }
+</style>
