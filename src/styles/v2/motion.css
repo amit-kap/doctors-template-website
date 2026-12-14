@@ -32,7 +32,7 @@
 
   /* Hero figure (T65): slow ambient loops. The coral dot (outer ring) and the teal circle (inner ring) travel full turns along
      their rings, around the rings' shared centre, and pass behind the photo as the rings do (the arch sits above them); the disc
-     drifts on an 8px circle (it turns about a point 8px from its centre, and a turning circle looks like a moving one). The loops pause while the hero is off screen ([data-off]) and never run under reduced
+     drifts on a 24px circle (it turns about a point 24px from its centre, and a turning circle looks like a moving one). The loops pause while the hero is off screen ([data-off]) and never run under reduced
      motion or "stop animations" (WCAG 2.2.2). The photo moves with the scroll inside its arch on desktop (--hp from the script). */
   html.v2-motion:not([data-a11y-motion]) [data-hero-visual] .fig { --ocx: calc(var(--orbit-x) + var(--orbit-w) / 2); --ocy: calc(var(--orbit-y) + var(--orbit-h) / 2); }
   html.v2-motion:not([data-a11y-motion]) [data-hero-visual] .fig > :is(.dot, .teal) { transform-origin: calc(var(--ocx) - var(--x)) calc(var(--ocy) - var(--y)); }
@@ -40,7 +40,7 @@
   html.v2-motion:not([data-a11y-motion]) [data-hero-visual] .fig > .arch { z-index: 1; }
   html.v2-motion:not([data-a11y-motion]) [data-hero-visual] .fig > .dot { animation: v2-turn 60s linear infinite; }
   html.v2-motion:not([data-a11y-motion]) [data-hero-visual] .fig > .teal { animation: v2-turn 80s linear infinite reverse; }
-  html.v2-motion:not([data-a11y-motion]) [data-hero-visual] .fig > .disc { transform-origin: calc(50% + 0.5rem) 50%; animation: v2-turn 24s linear infinite; }
+  html.v2-motion:not([data-a11y-motion]) [data-hero-visual] .fig > .disc { transform-origin: calc(50% + 1.5rem) 50%; animation: v2-turn 24s linear infinite; }
   html.v2-motion:not([data-a11y-motion]) [data-hero-visual][data-off] .fig > * { animation-play-state: paused; }
   @media (max-width: 63.99rem) {
     html.v2-motion:not([data-a11y-motion]) [data-hero-visual] .fig { --ocx: calc(var(--orbit-x-sm) + var(--orbit-w-sm) / 2); --ocy: calc(var(--orbit-y-sm) + var(--orbit-h-sm) / 2); }

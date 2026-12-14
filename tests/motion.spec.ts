@@ -156,7 +156,7 @@ test.describe('hero figure (T65)', () => {
   const at = (page: Page, ms: number) => page.evaluate((t) => document.getAnimations().filter((a) => a.effect?.getTiming().iterations === Infinity).forEach((a) => { a.pause(); a.currentTime = t; }), ms);
 
   for (const [name, vp] of [['desktop', DESKTOP], ['phone', PHONE]] as const) {
-    test(`${name}: the dot and the teal circle turn along their rings behind the photo, the disc drifts 8px, slow loops`, async ({ browser }) => {
+    test(`${name}: the dot and the teal circle turn along their rings behind the photo, the disc drifts 24px, slow loops`, async ({ browser }) => {
       const { ctx, page } = await open(browser, '/', { viewport: vp });
       await page_waitFor(page);
       expect(await timing(page, '[data-hero-visual] .fig > .dot', 0, 'v2-turn')).toMatchObject({ duration: 60000, iterations: Infinity, easing: 'linear' });
@@ -175,13 +175,13 @@ test.describe('hero figure (T65)', () => {
         }
         expect(Number(await css(page, '[data-hero-visual] .fig > .arch', 'z-index'))).toBeGreaterThan(Number(await css(page, `[data-hero-visual] .fig > ${part}`, 'z-index')) || 0);
       }
-      // The disc's centre moves on a small circle (8px, scaled with the figure).
+      // The disc's centre moves on a small circle (24px, scaled with the figure).
       await at(page, 0);
       const d0 = await centres(page, '.disc');
       await at(page, 12000);
       const d1 = await centres(page, '.disc');
       const zoom = await page.evaluate(() => (document.querySelector('[data-hero-visual] .fig') as HTMLElement).getBoundingClientRect().width / (document.querySelector('[data-hero-visual] .fig') as HTMLElement).offsetWidth);
-      near(dist(d0.p, d1.p), 16 * zoom, 1);
+      near(dist(d0.p, d1.p), 48 * zoom, 1);
       await ctx.close();
     });
   }
