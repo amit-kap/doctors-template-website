@@ -14,6 +14,7 @@ import Cta from '../../components/v2/home/Cta.astro';
 interface Props { ctx: Ctx }
 const { ctx } = Astro.props;
 ---
+<div class="home">
 <Hero ctx={ctx} />
 <About ctx={ctx} />
 <Treatments ctx={ctx} />
@@ -23,3 +24,9 @@ const { ctx } = Astro.props;
 <Faq ctx={ctx} />
 <Location ctx={ctx} />
 <Cta ctx={ctx} />
+</div>
+
+<style>
+  /* Same centered column as the inner pages: the 1440 drawing, centred on wider screens. */
+  .home { max-inline-size: var(--v2-page-max); margin-inline: auto; }
+</style>
