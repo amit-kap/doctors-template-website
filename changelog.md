@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **T60** `feat` Appointment page v2: contact buttons in the head, preferred-time pills and the form built to Duet, with every drawn state (focus, errors with a summary, sending, sent, failed) tested against sheet n3w4; it still sends, falls back as before and collects no health data.
 - **T61** `ux` Accessibility and privacy pages: both pages are on the inner layout with a generated-image head and no closing panel, keep every part of the statement, and pass the Duet element and pixel tests at 1440 and 390.
 - **T56** `ux` Home page v2: the home page is rebuilt in the drawn order (hero, about, treatments, visit path, credentials, parent guides, FAQ, location, closing panel) as section components, and its Duet maps for desktop, phone and the open menu are complete with nothing pending.
 - **T59** `ux` About, Treatment areas and topic pages: all 13 pages use the inner layout, the six drawn artboards pass the Duet element and pixel tests, and a new spec covers every topic page and the card links.

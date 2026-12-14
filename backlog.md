@@ -13,12 +13,6 @@ Goal: The site looks and moves like the v2 Duet design on every page at 1440 and
 
   Done when: the motion plays in Chrome and Safari, and reduced motion shows the final state.
 
-- **T60** `feat` **Appointment page v2**
-
-  The v2 appointment page with contact buttons in the head, preferred-time pills and the drawn form states. The form still collects no health data.
-
-  Done when: every form state matches `appointment-v2-form-states.jpg`, the form sends, and no corner button covers a field on a phone.
-
 - **T62** `chore` **v2 images and icons**
 
   The nine AI placeholder photos as WebP and the ten animal icons inline, after Amit checks the icon licence. Lucide for every other icon.

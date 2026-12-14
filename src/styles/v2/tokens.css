@@ -36,6 +36,8 @@
   --v2-whatsapp: #1E7B5E;
   --v2-field-border: #7A84A6;
   --v2-error: #B42318;
+  --v2-error-tint: #FDECEA;  /* error and failure message boxes */
+  --v2-disabled: #8A91AC;    /* the greyed submit button while sending */
 
   /* Type */
   --v2-font: 'Rubik Variable', 'Rubik', system-ui, sans-serif;

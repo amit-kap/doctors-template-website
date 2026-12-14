@@ -27,15 +27,26 @@ export type InnerBlock =
   /** Treatment-area cards (animal icon, tint, orbit); `page` links to the area's page. */
   | { type: 'cards'; items: { id: string; title: string; page?: string }[] }
   /** Accordion; the first item starts open. */
-  | { type: 'faq'; items: { q: string; a: Block[] }[] }
+  | { type: 'faq'; items: { q: string; a: Block[] }[]; tone?: 'navy' }
   /** Yes/no cards (accessibility statement): a label and a pill. */
   | { type: 'access'; items: { label: string; yes: boolean; pill: string }[] }
   /** White card of contact rows: an icon circle and a line, with an optional link at its end. */
   | { type: 'contact'; items: { icon: 'user-round' | 'phone' | 'mail' | 'map-pin'; text: string; link?: { text: string; href: string } }[] }
+  /** The appointment request form. */
+  | { type: 'form' }
+  /** A primary link to the clinic's own booking system (replaces the form). */
+  | { type: 'book-external'; label: string; href: string; newWindow: string }
+  /** Address card: the address, directions and two navigation buttons. */
+  | { type: 'address'; address: string; notes?: string; actions: { label: string; href: string; icon: 'navigation' | 'map-pin'; newWindow: string }[] }
   /** A primary button that opens the accessibility menu. */
   | { type: 'a11y-button'; label: string };
 
-export interface InnerRow { heading: string; blocks: InnerBlock[] }
+export interface InnerRow {
+  heading: string;
+  blocks: InnerBlock[];
+  /** A large heading on phones (the appointment page's questions). */
+  large?: boolean;
+}
 
 export type InnerVisual =
   /** The doctor's photo in an arch with one ring (About, topic pages). */
@@ -57,6 +68,8 @@ export interface InnerHead {
   visual?: InnerVisual;
   /** Statement head (accessibility): the lead is larger and the second paragraph smaller, as drawn. */
   statement?: boolean;
+  /** The intro is 600px wide at most (appointment). */
+  narrow?: boolean;
 }
 
 /** The note under the last row: an optional e-mail line and the date the page was last updated. */
@@ -73,4 +86,6 @@ export interface InnerPage {
   /** `false`: no closing panel (accessibility, privacy). A value replaces the default texts. */
   closing?: InnerClosing | false;
   end?: InnerEnd;
+  /** `form`: the rows sit in a 12px phone gutter so the form card is wider (appointment). */
+  layout?: 'form';
 }

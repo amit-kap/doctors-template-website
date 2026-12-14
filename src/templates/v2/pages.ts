@@ -3,7 +3,7 @@
  * All text comes from src/content; nothing is written here.
  */
 import { site } from '../../site.config';
-import { formatDate, href, topicHref, type Ctx } from '../../i18n';
+import { bookLink, formatDate, href, mapsHref, topicHref, wazeHref, type Ctx } from '../../i18n';
 import type { Block, Topic } from '../../content/types';
 import type { InnerBlock, InnerPage, InnerRow } from './types';
 
@@ -161,5 +161,39 @@ export function privacyPage(ctx: Ctx): InnerPage {
       email: { label: t.ui.email, address: site.contact.email },
       updated: { label: p.updated, date: formatDate(site.accessibility.statementUpdated, ctx.lang), iso: site.accessibility.statementUpdated },
     },
+  };
+}
+
+/** Appointment: contact buttons in the head (slot), the request form (or the clinic's own booking system), address and questions. */
+export function appointmentPage(ctx: Ctx): InnerPage {
+  const { t } = ctx;
+  const a = t.appointment;
+  const book = bookLink(ctx);
+  return {
+    head: {
+      label: t.doctor.specialty,
+      title: a.title,
+      intro: [a.intro],
+      narrow: true,
+      visual: { kind: 'scene', image: 'v2-head-appointment', tint: 'peach', crop: { w: 338, h: 423, x: -21, y: -39 } },
+    },
+    layout: 'form',
+    rows: [
+      { heading: a.formTitle, blocks: [book.external ? { type: 'book-external', label: a.externalText, href: book.href, newWindow: t.ui.newWindow } : { type: 'form' }] },
+      {
+        heading: t.ui.address,
+        blocks: [{
+          type: 'address',
+          address: `${t.address.street}, ${t.address.city}`,
+          notes: t.address.notes || undefined,
+          actions: [
+            { label: t.ui.openWaze, href: wazeHref(), icon: 'navigation', newWindow: t.ui.newWindow },
+            { label: t.ui.openMaps, href: mapsHref(), icon: 'map-pin', newWindow: t.ui.newWindow },
+          ],
+        }],
+      },
+      { heading: t.ui.faqTitle, large: true, blocks: [{ type: 'faq', tone: 'navy', items: t.faq.map((f) => ({ q: f.q, a: [{ type: 'p' as const, text: f.a }] })) }] },
+    ],
+    closing: false,
   };
 }

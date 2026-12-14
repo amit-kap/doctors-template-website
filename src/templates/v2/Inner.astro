@@ -14,7 +14,7 @@ import type { InnerPage } from './types';
 interface Props { ctx: Ctx; page: InnerPage }
 const { ctx, page } = Astro.props;
 ---
-<div class="inner" data-duet="page">
+<div class:list={['inner', { form: page.layout === 'form' }]} data-duet="page">
   <Head ctx={ctx} head={page.head}><slot name="head-actions" slot="actions" /></Head>
   <div class="rows" data-duet="rows">
     {page.rows.map((row, i) => <Row ctx={ctx} row={row} id={`row-${i}`} />)}
@@ -28,8 +28,13 @@ const { ctx, page } = Astro.props;
   .inner { --inner-gutter: 1.25rem; box-sizing: border-box; max-inline-size: var(--v2-page-max); margin-inline: auto; font-family: var(--v2-font); }
   .inner .rows { box-sizing: border-box; padding-inline: var(--inner-gutter); }
   .inner .lt { white-space: nowrap; }
+  /* The form page: phone rows have a 12px gutter and headings keep 8px inside it. */
+  .inner.form .rows { padding-inline: 0.75rem; }
+  .inner.form .rows .heading { padding-inline: 0.5rem; }
   @media (min-width: 64rem) {
     .inner { --inner-gutter: clamp(2rem, 8.333vw, 7.5rem); }
     .inner .rows { padding-block-end: 2.5rem; }
+    .inner.form .rows { padding-inline: var(--inner-gutter); padding-block-end: 1.5rem; }
+    .inner.form .rows .heading { padding-inline: 0; }
   }
 </style>

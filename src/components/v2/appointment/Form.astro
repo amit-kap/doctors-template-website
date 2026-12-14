@@ -1,0 +1,261 @@
+---
+/**
+ * Appointment request form, as drawn in Duet (page n3w2/n3w3, states n3w4).
+ * Minimal data by design (Privacy Protection Law, Amendment 13): name, phone, a preferred time of day and
+ * the subject from the clinic's list. No medical details, consent and notice at the point of collection,
+ * no CAPTCHA (a honeypot instead).
+ * site.contact.formEndpoint set → POST (Formspree / Web3Forms / own API). Empty → opens an e-mail draft.
+ * States: empty, focus, filled, errors (a summary on top and a message under each bad field),
+ * sending (button greyed), sent (a message replaces the button), failed (a message, the button stays).
+ */
+import { ArrowLeft, Check, ChevronDown, CircleAlert, CircleCheck, Lock } from 'lucide-react';
+import { site } from '../../../site.config';
+import { href, type Ctx } from '../../../i18n';
+
+interface Props { ctx: Ctx }
+const { ctx } = Astro.props;
+const { t } = ctx;
+const a = t.appointment;
+const subjects = [...t.services.map((s) => s.title), a.serviceOther];
+---
+<form
+  class="form" novalidate aria-label={a.formTitle}
+  data-endpoint={site.contact.formEndpoint}
+  data-email={site.contact.email}
+  data-msg-sending={a.sending}
+  data-msg-success={a.success}
+  data-msg-error={a.error}
+  data-msg-summary={a.errorsSummary}
+  data-msg-mail={a.openingMail}
+  data-duet="form"
+>
+  <div class="live" data-summary aria-live="polite"></div>
+  <p class="required" data-duet="form.required"><span class="req" aria-hidden="true">* </span>{a.required}</p>
+
+  <div class="grid" data-duet="form.grid">
+    <div class="field" data-duet="form.field">
+      <label class="label" for="f-name" data-duet="form.label">{a.name}<span class="req" aria-hidden="true"> *</span></label>
+      <input class="input" id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err" data-err={a.errName} data-duet="form.input" />
+      <p class="err" id="f-name-err" hidden data-duet="form.error"><CircleAlert className="err-icon" aria-hidden="true" {...{ 'data-duet': 'form.error-icon' }} /><span data-err-text data-duet="form.error-text"></span></p>
+    </div>
+    <div class="field" data-duet="form.field">
+      <label class="label" for="f-phone" data-duet="form.label">{a.phone}<span class="req" aria-hidden="true"> *</span></label>
+      <input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required pattern="[0-9+\-\s\(\)]{9,}" aria-describedby="f-phone-hint f-phone-err" data-err={a.errPhone} data-duet="form.input" />
+      <p class="hint" id="f-phone-hint" data-duet="form.hint">{a.phoneHint}</p>
+      <p class="err" id="f-phone-err" hidden data-duet="form.error"><CircleAlert className="err-icon" aria-hidden="true" {...{ 'data-duet': 'form.error-icon' }} /><span data-err-text data-duet="form.error-text"></span></p>
+    </div>
+  </div>
+
+  <fieldset class="field choices" data-duet="form.field">
+    <legend class="label" data-duet="form.label">{a.preferred}</legend>
+    <div class="pills" data-duet="form.choices">
+      {a.preferredOptions.map((o, i) => (
+        <label class="choice">
+          <input class="choice-input" type="radio" name="preferred" value={o} checked={i === 0} />
+          <span class="choice-box" data-duet="form.choice"><span class="choice-label" data-duet="form.choice-label">{o}</span></span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <div class="field" data-duet="form.field">
+    <label class="label" for="f-service" data-duet="form.label">{a.service}</label>
+    <div class="select" data-duet="form.select">
+      <span class="select-value" aria-hidden="true" data-select-value data-duet="form.select-value">{subjects[0]}</span>
+      <ChevronDown className="select-icon" aria-hidden="true" {...{ 'data-duet': 'form.select-icon' }} />
+      <select class="select-el" id="f-service" name="service">
+        {subjects.map((s) => <option>{s}</option>)}
+      </select>
+    </div>
+  </div>
+
+  <p class="notice" data-duet="form.notice">
+    <Lock className="notice-icon" aria-hidden="true" {...{ 'data-duet': 'form.notice-icon' }} />
+    <span data-duet="form.notice-text">{a.privacyNotice}</span>
+  </p>
+
+  <div class="consent" data-duet="form.consent">
+    <div class="consent-row" data-duet="form.consent-row">
+      <span class="check">
+        <input class="checkbox" id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-err" data-err={a.errConsent} data-duet="form.checkbox" />
+        <Check className="check-icon" aria-hidden="true" {...{ 'data-duet': 'form.check-icon' }} />
+      </span>
+      <label class="consent-text" for="f-consent" data-duet="form.consent-text">{a.consent}{' '}<a href={href(ctx, 'privacy')} data-duet="form.consent-link">{t.ui.nav.privacy}</a><span class="req" aria-hidden="true"> *</span></label>
+    </div>
+    <p class="err" id="f-consent-err" hidden data-duet="form.error"><CircleAlert className="err-icon" aria-hidden="true" {...{ 'data-duet': 'form.error-icon' }} /><span data-err-text data-duet="form.error-text"></span></p>
+  </div>
+
+  <!-- Honeypot: hidden from people and assistive tech; bots fill it. -->
+  <div class="hp" aria-hidden="true">
+    <label for="f-hp">Leave empty</label>
+    <input id="f-hp" name="website_hp" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="live" data-result aria-live="polite" tabindex="-1"></div>
+  <button class="submit" type="submit" data-duet="form.submit">
+    <span data-submit-label data-duet="form.submit-label">{a.submit}</span>
+    <ArrowLeft className="submit-icon" aria-hidden="true" {...{ 'data-duet': 'form.submit-icon' }} />
+  </button>
+
+  <!-- Message boxes the script copies into the live regions. -->
+  <template data-tpl="error"><div class="msg error" data-duet="form.message"><CircleAlert className="msg-icon" aria-hidden="true" {...{ 'data-duet': 'form.message-icon' }} /><p data-msg-text data-duet="form.message-text"></p></div></template>
+  <template data-tpl="success"><div class="msg success" data-duet="form.message"><CircleCheck className="msg-icon" aria-hidden="true" {...{ 'data-duet': 'form.message-icon' }} /><p data-msg-text data-duet="form.message-text"></p></div></template>
+</form>
+
+<style>
+  .form { display: flex; flex-direction: column; gap: 1.25rem; box-sizing: border-box; inline-size: 100%; padding: 1.5rem 1.25rem; border-radius: var(--v2-r-l); background: var(--v2-white); font-family: var(--v2-font); }
+  .live:empty { display: none; }
+  .required { margin: 0; color: var(--v2-muted); font-size: 0.875rem; line-height: 1.25rem; }
+  .req { color: var(--v2-error); }
+  .grid { display: flex; flex-direction: column; gap: 1.25rem; }
+  .field { display: flex; flex-direction: column; gap: 0.5rem; min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+  .label { padding: 0; color: var(--v2-navy); font-size: 1rem; font-weight: 700; line-height: 1.5rem; }
+  .choices .label { inline-size: 100%; margin-block-end: 0.5rem; }
+  .hint { margin: 0; color: var(--v2-muted); font-size: 0.875rem; line-height: 1.25rem; }
+
+  .input, .select { box-sizing: border-box; border: 1px solid var(--v2-field-border); border-radius: var(--v2-r-xs); background: var(--v2-white); color: var(--v2-navy); }
+  .input { inline-size: 100%; block-size: 3.5rem; padding: 0 1rem; font: inherit; font-size: 1.0625rem; line-height: 1.5rem; }
+  /* The number is typed left to right but sits at the inline start, as drawn. */
+  :global([dir='rtl']) .input[type='tel'] { text-align: right; }
+  .input:focus, .select:focus-within, .checkbox:focus { border-width: 2px; border-color: var(--v2-navy); box-shadow: 0 0 0 4px var(--v2-sky-ring); outline: 3px solid transparent; outline-offset: 2px; }
+  .input:focus { padding-inline: calc(1rem - 1px); }
+  .input[aria-invalid='true'], .checkbox[aria-invalid='true'] { border-width: 2px; border-color: var(--v2-error); }
+  .input[aria-invalid='true']:not(:focus) { padding-inline: calc(1rem - 1px); }
+
+  .select { position: relative; display: flex; align-items: center; gap: 0.75rem; min-block-size: 3.5rem; padding: 0.5rem 1rem; }
+  .select:focus-within { padding: calc(0.5rem - 1px) calc(1rem - 1px); }
+  .select-value { flex: 1; min-inline-size: 0; font-size: 1.0625rem; line-height: 1.5rem; }
+  .select :global(.select-icon) { flex-shrink: 0; inline-size: 1.125rem; block-size: 1.125rem; color: var(--v2-navy); }
+  /* The real select sits invisibly over the box, so a long choice can wrap as drawn and the native picker and keyboard still work. */
+  .select-el { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0; opacity: 0; font: inherit; font-size: 1rem; cursor: pointer; }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .choice { position: relative; display: block; inline-size: calc(50% - 0.25rem); }
+  .choice-input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .choice-box { display: flex; align-items: center; justify-content: center; box-sizing: border-box; block-size: 3rem; padding: 0 1.25rem; border: 1px solid var(--v2-field-border); border-radius: var(--v2-r-pill); background: var(--v2-white); color: var(--v2-navy); font-size: 1rem; font-weight: 400; line-height: 1.5rem; }
+  .choice-input:checked + .choice-box { border-width: 0; background: var(--v2-navy); color: var(--v2-white); font-weight: 700; }
+  .choice-input:focus-visible + .choice-box { box-shadow: 0 0 0 4px var(--v2-sky-ring); outline: 3px solid var(--v2-navy); outline-offset: 2px; }
+
+  .notice { display: flex; align-items: flex-start; gap: 0.75rem; margin: 0; padding: 1rem 1.25rem; border-radius: var(--v2-r-xs); background: var(--v2-mint); color: var(--v2-navy); font-size: 0.9375rem; line-height: 1.5rem; }
+  .notice span { flex: 1; }
+  .notice :global(.notice-icon) { flex-shrink: 0; inline-size: 1.25rem; block-size: 1.25rem; margin-block-start: 2px; color: var(--v2-whatsapp); }
+
+  .consent { display: flex; flex-direction: column; gap: 0.5rem; }
+  .consent-row { display: flex; align-items: flex-start; gap: 0.75rem; }
+  .check { position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0; inline-size: 1.5rem; block-size: 1.5rem; }
+  .checkbox { appearance: none; position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0; box-sizing: border-box; border: 1px solid var(--v2-field-border); border-radius: 0.5rem; background: var(--v2-white); cursor: pointer; }
+  .checkbox:checked { border-color: var(--v2-navy); background: var(--v2-navy); }
+  .check :global(.check-icon) { position: relative; display: none; inline-size: 1rem; block-size: 1rem; color: var(--v2-white); pointer-events: none; }
+  .checkbox:checked + :global(.check-icon) { display: block; }
+  .consent-text { flex: 1; color: var(--v2-body); font-size: 1rem; line-height: 1.5rem; cursor: pointer; }
+  .consent-text a { color: var(--v2-link); font-weight: 700; text-decoration: underline; }
+  .consent-text a:focus-visible { outline: 3px solid var(--v2-navy); outline-offset: 3px; border-radius: 0.25rem; }
+
+  .err { display: flex; align-items: center; gap: 0.5rem; margin: 0; color: var(--v2-error); font-size: 0.9375rem; font-weight: 700; line-height: 1.5rem; }
+  .err[hidden] { display: none; }
+  .err :global(.err-icon) { flex-shrink: 0; inline-size: 1.125rem; block-size: 1.125rem; }
+
+  .msg { display: flex; align-items: flex-start; gap: 0.75rem; box-sizing: border-box; padding: 1rem 1.25rem; border-radius: var(--v2-r-xs); color: var(--v2-navy); }
+  .msg.error { background: var(--v2-error-tint); }
+  .msg.success { background: var(--v2-mint); }
+  .msg p { flex: 1; margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.5rem; }
+  .msg :global(.msg-icon) { flex-shrink: 0; inline-size: 1.25rem; block-size: 1.25rem; margin-block-start: 2px; }
+  .msg.error :global(.msg-icon) { color: var(--v2-error); }
+  .msg.success :global(.msg-icon) { color: var(--v2-whatsapp); }
+
+  .submit { display: flex; align-items: center; justify-content: center; gap: 0.75rem; box-sizing: border-box; inline-size: 100%; block-size: 3.5rem; padding: 0 1.75rem; border: 0; border-radius: var(--v2-r-pill); background: var(--v2-navy); color: var(--v2-white); font: inherit; font-size: 1.125rem; font-weight: 700; line-height: 1.5rem; cursor: pointer; }
+  .submit :global(.submit-icon) { flex-shrink: 0; inline-size: 1.25rem; block-size: 1.25rem; }
+  :global([dir='ltr']) .submit :global(.submit-icon) { transform: scaleX(-1); }
+  .submit:hover { background: var(--v2-body); }
+  .submit:focus-visible { outline: 3px solid var(--v2-navy); outline-offset: 3px; }
+  .submit:disabled { background: var(--v2-disabled); cursor: default; }
+  .submit[hidden] { display: none; }
+  .hp { position: absolute; inline-size: 1px; block-size: 1px; overflow: clip; clip-path: inset(50%); }
+
+  @media (min-width: 64rem) {
+    .form { gap: 1.5rem; padding: 2.5rem; border-radius: var(--v2-r-card); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .choice { inline-size: auto; }
+    .choice-box { block-size: 3.5rem; }
+    .submit { inline-size: auto; align-self: flex-start; }
+  }
+  @media (forced-colors: active) {
+    .input, .select, .choice-box, .checkbox { border: 1px solid CanvasText; }
+    .choice-input:checked + .choice-box { border: 3px solid Highlight; }
+    .submit { border: 1px solid CanvasText; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.form[data-endpoint]').forEach((form) => {
+    const d = form.dataset;
+    const summary = form.querySelector<HTMLElement>('[data-summary]')!;
+    const result = form.querySelector<HTMLElement>('[data-result]')!;
+    const submit = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const label = form.querySelector<HTMLElement>('[data-submit-label]')!;
+    const fields = [...form.querySelectorAll<HTMLInputElement>('input[required]')];
+
+    /** Puts one message box (error or success) in a live region; '' clears it. */
+    const show = (region: HTMLElement, kind: 'error' | 'success', text: string) => {
+      region.replaceChildren();
+      if (!text) return;
+      const box = (form.querySelector<HTMLTemplateElement>(`template[data-tpl=${kind}]`)!.content.cloneNode(true) as DocumentFragment);
+      box.querySelector('[data-msg-text]')!.textContent = text;
+      region.append(box);
+    };
+
+    const select = form.querySelector<HTMLSelectElement>('select')!;
+    const shown = form.querySelector<HTMLElement>('[data-select-value]')!;
+    select.addEventListener('change', () => { shown.textContent = select.value; });
+
+    const validate = (el: HTMLInputElement) => {
+      const ok = el.type === 'checkbox' ? el.checked : el.value.trim() !== '' && el.checkValidity();
+      const err = document.getElementById(`${el.id}-err`)!;
+      el.setAttribute('aria-invalid', String(!ok));
+      err.hidden = ok;
+      err.querySelector('[data-err-text]')!.textContent = ok ? '' : el.dataset.err || '';
+      return ok;
+    };
+    fields.forEach((el) => {
+      el.addEventListener('blur', () => { if (el.getAttribute('aria-invalid')) validate(el); });
+      el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') validate(el); });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      show(result, 'error', '');
+      const bad = fields.filter((el) => !validate(el));
+      if (bad.length) {
+        show(summary, 'error', `${d.msgSummary} ${bad.map((el) => el.dataset.err).join(', ')}`);
+        bad[0].focus(); // the field's own error is read with it
+        return;
+      }
+      show(summary, 'error', '');
+      const data = new FormData(form);
+      if (data.get('website_hp')) { show(result, 'success', d.msgSuccess!); submit.hidden = true; return; } // bot
+      data.delete('website_hp');
+
+      if (!d.endpoint) {
+        const body = [...data.entries()].filter(([k]) => k !== 'consent').map(([k, v]) => `${k}: ${v}`).join('\n');
+        show(result, 'success', d.msgMail!);
+        location.href = `mailto:${d.email}?subject=${encodeURIComponent(document.title)}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+      const text = label.textContent;
+      submit.disabled = true; label.textContent = d.msgSending!;
+      try {
+        const res = await fetch(d.endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        shown.textContent = select.value;
+        submit.hidden = true; // the message takes the button's place
+        show(result, 'success', d.msgSuccess!);
+      } catch {
+        show(result, 'error', d.msgError!);
+      } finally {
+        submit.disabled = false; label.textContent = text;
+        result.focus();
+      }
+    });
+  });
+</script>

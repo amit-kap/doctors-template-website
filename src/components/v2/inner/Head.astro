@@ -15,7 +15,7 @@ interface Props { ctx: Ctx; head: InnerHead }
 const { ctx, head } = Astro.props;
 const v = head.visual;
 ---
-<header class:list={['head', v?.kind ?? 'none', { article: head.article, statement: head.statement }]} data-duet="head">
+<header class:list={['head', v?.kind ?? 'none', { article: head.article, statement: head.statement, narrow: head.narrow }]} data-duet="head">
   <div class="text" data-duet="head.text">
     {head.back && (
       <a class="back" href={head.back.href} data-duet="head.back">
@@ -83,6 +83,7 @@ const v = head.visual;
     .statement .intro { gap: 1rem; margin-block-start: 1.5rem; }
     .statement .intro p:not(:first-child) { font-size: 1.125rem; }
     .intro p { font-size: 1.25rem; line-height: 2rem; }
+    .narrow .intro { max-inline-size: 37.5rem; }
     .head :global(.visual) { align-self: auto; margin-block-start: 0; }
     .head :global(.scene-visual) { display: block; }
   }
