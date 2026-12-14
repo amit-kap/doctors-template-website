@@ -46,12 +46,41 @@ if (root.classList.contains('v2-motion') && allowed.matches) {
     scrub(p, 0.9, 0.3, (v) => p.style.setProperty('--p', String(v)));
   });
 
-  /* Timeline: line and dots follow the scroll. */
+  /* Timeline: line and dots follow the scroll. On desktop the section pins with the timeline at the middle of the screen
+     and one screen-height of scroll drives it from start to end before the page moves on (Amit, 2026-12-14). */
+  const wide = matchMedia('(min-width: 64rem)');
   $$('[data-timeline]').forEach((tl) => {
     const items = Array.from(tl.querySelectorAll<HTMLElement>('.item'));
-    scrub(tl, 0.9, 0.45, (v) => {
+    const set = (v: number) => {
       tl.style.setProperty('--p', String(v));
       items.forEach((it, i) => it.toggleAttribute('data-in', v > 0 && v >= i / Math.max(1, items.length - 1) - 0.001));
+    };
+    const sec = tl.closest<HTMLElement>('[data-pin]');
+    const panel = sec?.querySelector<HTMLElement>('.panel');
+    let pinTop = 0;
+    const layout = () => {
+      if (!sec || !panel) return false;
+      const pin = on() && wide.matches;
+      sec.toggleAttribute('data-pinned', pin);
+      if (!pin) return false;
+      const vh = innerHeight;
+      const tlMid = tl.getBoundingClientRect().top - panel.getBoundingClientRect().top + tl.offsetHeight / 2;
+      // The whole panel centred when it fits the screen, else the timeline centred.
+      pinTop = panel.offsetHeight <= vh ? (vh - panel.offsetHeight) / 2 : vh / 2 - tlMid;
+      sec.style.setProperty('--pin-top', `${pinTop}px`);
+      // One screen-height drives the timeline, then half a screen more holds it complete before release (Amit, 2026-12-14).
+      sec.style.setProperty('--pin-d', `${vh * 1.5}px`);
+      return true;
+    };
+    let pinned = layout();
+    addEventListener('resize', () => { pinned = layout(); });
+    new MutationObserver(() => { pinned = layout(); }).observe(root, { attributes: true, attributeFilter: ['data-a11y-motion'] });
+    scrub(tl, 0.9, 0.45, (v) => { if (!pinned) set(v); });
+    visits.push(() => {
+      if (!pinned || !sec) return;
+      // Pinned travel so far: how far the panel's natural top has gone above its pinned top.
+      const natural = sec.getBoundingClientRect().top + parseFloat(getComputedStyle(sec).paddingTop);
+      set(clamp((pinTop - natural) / innerHeight));
     });
   });
 
