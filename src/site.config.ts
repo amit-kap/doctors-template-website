@@ -108,6 +108,16 @@ export const site = {
     'ai-or-microscope-3': { src: '/images/ai-or-microscope-3.webp', width: 1000, height: 1249 },
     'ai-or-microscope-4': { src: '/images/ai-or-microscope-4.webp', width: 1000, height: 1249 },
     'ai-or-headlight-5': { src: '/images/ai-or-headlight-5.webp', width: 1000, height: 1249 },
+    /** v2 AI placeholders (Nano Banana 3, prompts in the Duet file's exports/ai-placeholders/prompts.md). Replace or approve before launch. */
+    'v2-home-hero': { src: '/images/v2-home-hero.webp', width: 1000, height: 1251 },
+    'v2-visit-1': { src: '/images/v2-visit-step-1-call.webp', width: 895, height: 1120 },
+    'v2-visit-2': { src: '/images/v2-visit-step-2-arrive.webp', width: 895, height: 1120 },
+    'v2-visit-3': { src: '/images/v2-visit-step-3-exam.webp', width: 895, height: 1120 },
+    'v2-visit-4': { src: '/images/v2-visit-step-4-followup.webp', width: 895, height: 1120 },
+    'v2-head-services': { src: '/images/v2-head-treatment-areas.webp', width: 895, height: 1120 },
+    'v2-head-appointment': { src: '/images/v2-head-appointment.webp', width: 895, height: 1120 },
+    'v2-head-accessibility': { src: '/images/v2-head-accessibility.webp', width: 895, height: 1120 },
+    'v2-head-privacy': { src: '/images/v2-head-privacy.webp', width: 895, height: 1120 },
   } as Record<string, { src: string; width?: number; height?: number; credit?: string; page?: string }>,
 };
 

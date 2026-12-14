@@ -1,0 +1,90 @@
+---
+/**
+ * Treatment-area card, the "tinted card" composition: tint, white icon badge with the animal,
+ * orbit on the corner opposite the badge. Links to the area's page, else (with `fallbackHref`) to a list.
+ *   layout "tall": home desktop (282 × 376 drawing), a row below 64rem.
+ *   layout "row":  Treatment areas page, a row at every width.
+ */
+import { ArrowLeft } from 'lucide-react';
+import { CARD_ORBITS } from './kit/geometry';
+import Orbit from './kit/Orbit.astro';
+import AnimalIcon from './icons/AnimalIcon.astro';
+import { BASE, type Ctx } from '../../i18n';
+
+interface Props {
+  ctx: Ctx;
+  area: { id: string; title: string; page?: string };
+  index: number;
+  layout: 'tall' | 'row';
+  /** Where a card without its own page links (home); none: no link and no arrow. */
+  fallbackHref?: string;
+  duet: string;
+}
+const { ctx, area, index, layout, fallbackHref, duet } = Astro.props;
+const TINTS = ['sky-tint', 'peach', 'mint', 'lilac'];
+const tint = `var(--v2-${TINTS[index % 4]})`;
+const link = area.page ? `${BASE}/${area.page}/` : fallbackHref;
+const Tag = link ? 'a' : 'div';
+const tall = CARD_ORBITS.tall;
+const row = CARD_ORBITS.row;
+---
+<Tag class:list={['card', layout]} href={link} style={`--tint:${tint}`} data-duet={duet}>
+  {layout === 'tall' && <Orbit class="co co-tall" size={tall.size} radii={tall.radii} tone="white" duet={`${duet}.orbit`} />}
+  <Orbit class="co co-row" size={row.size} radii={row.radii} tone="white" duet={`${duet}.orbit`} />
+  <span class="badge" data-duet={`${duet}.badge`}><AnimalIcon area={area.id} class="icon" duet={`${duet}.icon`} /></span>
+  <span class="body" data-duet={`${duet}.body`}>
+    <span class="title" data-duet={`${duet}.title`}>{area.title}</span>
+    {link && layout === 'tall' && (
+      <span class="more" data-duet={`${duet}.more`}>
+        <span data-duet={`${duet}.more-label`}>{ctx.t.ui.readMore}</span>
+        <ArrowLeft className="arrow-s" size={16} aria-hidden="true" {...{ 'data-duet': `${duet}.more-arrow` }} />
+      </span>
+    )}
+  </span>
+  {link && <ArrowLeft className="arrow-row" size={20} aria-hidden="true" {...{ 'data-duet': `${duet}.arrow` }} />}
+</Tag>
+
+<style>
+  .card {
+    position: relative; overflow: hidden; display: flex; box-sizing: border-box;
+    background: var(--tint); color: var(--v2-navy); text-decoration: none;
+  }
+  .card :global(.co) { inset-inline-end: calc(var(--o) / -2); inset-block-end: calc(var(--o) / -2); inline-size: var(--o); block-size: var(--o); transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .card :global(.co-tall) { --o: 14.75rem; }
+  .card :global(.co-row) { --o: 9.625rem; }
+  .badge { position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: var(--v2-r-pill); background: var(--v2-white); }
+  .body { position: relative; display: flex; flex-direction: column; }
+  .title { font-weight: 700; color: var(--v2-navy); }
+  .more { display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; line-height: 1.5rem; font-weight: 700; }
+  .card :global(.arrow-s), .card :global(.arrow-row) { flex-shrink: 0; color: var(--v2-navy); }
+  .card :global(.arrow-row) { position: relative; inline-size: 1.25rem; block-size: 1.25rem; }
+  /* Mirror the arrow in LTR: it points along the reading direction. */
+  :global([dir='ltr']) .card :global(.arrow-s), :global([dir='ltr']) .card :global(.arrow-row) { transform: scaleX(-1); }
+
+  /* Row: icon, title, arrow. */
+  .card { align-items: center; gap: 1rem; min-block-size: 6rem; padding: 1.25rem; border-radius: var(--v2-r-l); }
+  .card .badge { inline-size: 3.5rem; block-size: 3.5rem; }
+  .card :global(.icon) { inline-size: 2.5rem; block-size: 2.5rem; }
+  .card .body { flex: 1; }
+  .card .title { font-size: 1.125rem; line-height: 1.625rem; }
+  .card.tall :global(.co-tall), .card.tall .more { display: none; }
+  .card.row .title { text-wrap: balance; }
+  @media (min-width: 64rem) {
+    .card.row { min-block-size: 7rem; padding: 1.5rem; }
+    /* Tall: badge on top, title and link at the bottom. */
+    .card.tall {
+      flex-direction: column; align-items: stretch; justify-content: space-between; gap: 0;
+      block-size: 23.5rem; padding: 1.75rem; border-radius: var(--v2-r-card);
+    }
+    .card.tall :global(.co-tall), .card.tall .more { display: flex; }
+    .card.tall :global(.co-row), .card.tall :global(.arrow-row) { display: none; }
+    .card.tall .badge { inline-size: 4.5rem; block-size: 4.5rem; }
+    .card.tall :global(.icon) { inline-size: 3rem; block-size: 3rem; }
+    .card.tall .body { flex: none; gap: 1.25rem; }
+    .card.tall .title { font-size: 1.375rem; line-height: 2rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-a11y-motion])) a.card:hover :global(.co) { transform: scale(1.12); }
+  }
+  a.card:focus-visible { outline: 3px solid var(--v2-navy); outline-offset: 3px; }
+</style>

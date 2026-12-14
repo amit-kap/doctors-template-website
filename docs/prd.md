@@ -23,6 +23,7 @@ A developer or agent can launch a compliant two-language clinic site in under a 
 - Built from Glaze components and themed through Glaze tokens (M2, 2026-12-10). React runs only at build time, so pages are plain HTML with a few small scripts and no React in the browser.
 - Native accessibility panel and statement generated from config; every panel setting also reaches Glaze components.
 - Pre-launch checker for demo leftovers and forbidden ad wording.
+- v2 design (M6, from 2026-12-14): built to the v2 Duet file and tested against it. `/kit/` shows the graphic language (arch, disc, orbit, markers); it is not linked and not indexed. Treatment-area cards link to the area's surgery or guide page when it has one.
 
 ## Excluded
 - CMS or admin screen.

@@ -1,0 +1,21 @@
+---
+/**
+ * Orbit: one or two 2px rings with one centre. Radii are px in a box of `size` px.
+ * Two rings: the first is the outer one. Tone sky on cream or white, white on a tint.
+ * Decorative: aria-hidden. Place it with the class and style the parent passes.
+ */
+interface Props { size: number; radii: readonly number[]; tone: 'sky' | 'white'; duet?: string; class?: string; style?: string }
+const { size, radii, tone, duet, class: cls, style } = Astro.props;
+const c = size / 2;
+const color = tone === 'sky' ? '#2BA6DE' : '#FFFFFF';
+// [outer, inner] opacities; a single ring takes the inner one.
+const op = tone === 'sky' ? [0.28, 0.4] : [0.6, 0.9];
+const opacity = (i: number) => (radii.length === 1 ? op[1] : op[i]);
+---
+<svg class:list={['orbit', cls]} style={style} data-duet={duet} aria-hidden="true" focusable="false"
+  width={size} height={size} viewBox={`0 0 ${size} ${size}`} fill="none">
+  {radii.map((r, i) => <circle cx={c} cy={c} r={r} stroke={color} stroke-opacity={opacity(i)} stroke-width="2" />)}
+</svg>
+<style>
+  .orbit { position: absolute; display: block; flex-shrink: 0; max-inline-size: none; pointer-events: none; }
+</style>

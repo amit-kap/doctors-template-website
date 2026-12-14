@@ -4,7 +4,9 @@
  * {
  *   "nodes":   { "<node id>": "<key>" },          site element: [data-duet="<key>"]; "<key>#3" is the 3rd such element (from 1)
  *   "skip":    { "<node id>": "<why, 10+ chars>" }, node and its subtree are not checked
+ *   "ignore":  { "<node id>": "<why>" },          this node alone is not required (sheet chrome); its children still are
  *   "pending": ["<node id>"],                       subtree not built yet; must be empty when M6 ends
+ *   "sections": ["<node id>"],                      pixel-checked parts and position reference; default: the artboard's children
  *   "hideInVisual": ["<node id>"],                  hidden in both pictures (fixed corner buttons)
  *   "visual":  { "<section node id>": { "max": 0.05, "why": "..." } }  allowed pixel mismatch, default DEFAULT_VISUAL_MAX
  *   "tolerance": { "<node id>": { "px": 8, "why": "..." } }           size and position tolerance, default 3px
@@ -17,6 +19,8 @@ import { ROOT, design, type DuetNode } from './render';
 export interface ArtboardMap {
   nodes: Record<string, string>;
   skip?: Record<string, string>;
+  ignore?: Record<string, string>;
+  sections?: string[];
   pending?: string[];
   hideInVisual?: string[];
   visual?: Record<string, { max: number; why: string }>;

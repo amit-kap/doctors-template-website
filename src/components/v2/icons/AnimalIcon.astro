@@ -1,0 +1,31 @@
+---
+/**
+ * The playful animal face for a treatment area (traced from Amit's sheet, Duet "Icons v2").
+ * Filled outlines in currentColor; decorative, the card title names the area.
+ */
+import koala from './animals/koala.svg?raw';
+import lion from './animals/lion.svg?raw';
+import elephant from './animals/elephant.svg?raw';
+import rabbit from './animals/rabbit.svg?raw';
+import mouse from './animals/mouse.svg?raw';
+import frog from './animals/frog.svg?raw';
+import giraffe from './animals/giraffe.svg?raw';
+import seal from './animals/seal.svg?raw';
+import panda from './animals/panda.svg?raw';
+import chick from './animals/chick.svg?raw';
+
+/** Treatment area id → animal (the pairing drawn in Duet). */
+export const ANIMALS: Record<string, string> = {
+  sleep: koala, tonsils: lion, nose: elephant, ears: rabbit, 'chronic-ear': mouse,
+  'tongue-tie': frog, 'neck-cysts': giraffe, airway: seal, craniofacial: panda, vascular: chick,
+};
+
+interface Props { area: string; class?: string; duet?: string }
+const { area, class: cls, duet } = Astro.props;
+const svg = (ANIMALS[area] ?? '').replace('<svg ', '<svg focusable="false" ');
+---
+{svg && <span class:list={['animal', cls]} data-duet={duet} set:html={svg} />}
+<style>
+  .animal { display: block; flex-shrink: 0; color: var(--v2-navy); }
+  .animal :global(svg) { display: block; inline-size: 100%; block-size: 100%; }
+</style>

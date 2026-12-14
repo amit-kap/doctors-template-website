@@ -41,6 +41,7 @@ const he: Content = {
     email: 'דוא״ל',
     newWindow: '(נפתח בחלון חדש)',
     readMore: 'לפרטים נוספים',
+    kitTitle: 'שפת הצורות של האתר',
     allServices: 'לכל תחומי הטיפול',
     aboutMore: 'עוד על ד״ר מדג׳ר',
     hours: 'שעות פעילות',
@@ -169,13 +170,13 @@ const he: Content = {
 
   /** Ory's ten areas of care (CV). Summary and details are optional; empty ones are not shown. */
   services: [
-    { id: 'sleep', group: 'areas', title: 'נחירות, הפרעות נשימה בשינה ודום נשימה חסימתי בילדים', summary: '', details: [] },
-    { id: 'tonsils', group: 'areas', title: 'הגדלת שקדים ושקד שלישי', summary: '', details: [] },
+    { id: 'sleep', page: 'guides/snoring', group: 'areas', title: 'נחירות, הפרעות נשימה בשינה ודום נשימה חסימתי בילדים', summary: '', details: [] },
+    { id: 'tonsils', page: 'surgery/tonsils', group: 'areas', title: 'הגדלת שקדים ושקד שלישי', summary: '', details: [] },
     { id: 'nose', group: 'areas', title: 'חסימה אפית והפרעות בנשימה דרך האף', summary: '', details: [] },
-    { id: 'ears', group: 'areas', title: 'דלקות אוזניים חוזרות, נוזלים באוזניים וליקויי שמיעה', summary: '', details: [] },
-    { id: 'chronic-ear', group: 'areas', title: 'מחלות כרוניות של האוזן וניתוחי אוזניים', summary: '', details: [] },
-    { id: 'tongue-tie', group: 'areas', title: 'לשון קשורה והפרעות בתנועת הלשון', summary: '', details: [] },
-    { id: 'neck-cysts', group: 'areas', title: 'ציסטות ומומים מולדים באזור הראש והצוואר', summary: '', details: [] },
+    { id: 'ears', page: 'guides/ear-infections', group: 'areas', title: 'דלקות אוזניים חוזרות, נוזלים באוזניים וליקויי שמיעה', summary: '', details: [] },
+    { id: 'chronic-ear', page: 'surgery/tympanoplasty', group: 'areas', title: 'מחלות כרוניות של האוזן וניתוחי אוזניים', summary: '', details: [] },
+    { id: 'tongue-tie', page: 'surgery/tongue-tie', group: 'areas', title: 'לשון קשורה והפרעות בתנועת הלשון', summary: '', details: [] },
+    { id: 'neck-cysts', page: 'surgery/thyroglossal-cyst', group: 'areas', title: 'ציסטות ומומים מולדים באזור הראש והצוואר', summary: '', details: [] },
     { id: 'airway', group: 'areas', title: 'מומים מולדים של דרכי הנשימה', summary: '', details: [] },
     { id: 'craniofacial', group: 'areas', title: 'הפרעות נשימה הקשורות למומי פנים וגולגולת', summary: '', details: [] },
     { id: 'vascular', group: 'areas', title: 'מומים לימפתיים ווסקולריים באזור הראש והצוואר', summary: '', details: [] },
@@ -259,6 +260,15 @@ const he: Content = {
     'ai-or-microscope-4': 'ד״ר אורי מדג׳ר מנתח בעזרת מיקרוסקופ כירורגי',
     'hero-playroom': 'חדר משחקים צבעוני לילדים עם מדף אריה, ארגזי צעצועים ושטיח מכוניות',
     'ai-or-headlight-5': 'ד״ר אורי מדג׳ר מנתח עם פנס ראש ומשקפי הגדלה',
+    'v2-home-hero': 'ילד מחייך יושב על כיסא קטן ובודק את האוזן של דובי עם אוטוסקופ צעצוע',
+    'v2-visit-1': 'אמא מדברת בטלפון ומחייכת, ולידה פעוט עם ארנב צעצוע',
+    'v2-visit-2': 'אבא וילדה הולכים יד ביד בלובי של מרכז רפואי',
+    'v2-visit-3': 'ילד רגוע על ברכי אמו בזמן בדיקת אוזניים',
+    'v2-visit-4': 'אמא וילדה צוחקת בכניסה למרכז הרפואי',
+    'v2-head-services': 'פעוט בחלוק רופא בודק פיל צעצוע עם סטטוסקופ צעצוע',
+    'v2-head-appointment': 'הורה עוזר לילד לנעול נעל לפני היציאה',
+    'v2-head-accessibility': 'ילד עם מכשיר שמיעה צוחק עם הורה מעל ספר תמונות',
+    'v2-head-privacy': 'ילד לוחש באוזן של הורה',
   },
 
   /** Accessibility statement (Regulation 35ה). Physical items and contacts come from site.config.ts. */

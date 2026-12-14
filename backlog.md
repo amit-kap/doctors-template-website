@@ -7,12 +7,6 @@
 ### M6 v2 design
 Goal: The site looks and moves like the v2 Duet design on every page at 1440 and 390, with 0 axe violations. Spec: docs/v2-plan.md
 
-- **T54** `feat` **Graphic kit components**
-
-  One set of arch, disc, orbit and markers, and the four compositions from the graphic-language sheet, written with logical properties. Every page uses this one kit.
-
-  Done when: a test page shows all four compositions matching `graphic-language-v2.jpg`, in RTL and LTR.
-
 - **T55** `ux` **Header, menu, footer and corner buttons**
 
   The v2 header with the navy booking button, the mobile menu, and a footer whose last row keeps room for the fixed corner buttons. Nothing drifts.

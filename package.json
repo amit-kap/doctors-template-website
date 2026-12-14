@@ -19,6 +19,7 @@
     "@fontsource-variable/rubik": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
+    "lucide-react": "^1.89.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5"
@@ -27,6 +28,9 @@
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "@types/pixelmatch": "^5.2.6",
+    "@types/pngjs": "^6.0.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "axe-core": "^4.14.1",

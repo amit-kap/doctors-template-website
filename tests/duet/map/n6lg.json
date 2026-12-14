@@ -1,0 +1,56 @@
+{
+ "sections": [
+  "n6nx",
+  "n6o4",
+  "n6oa",
+  "n6n9"
+ ],
+ "nodes": {
+  "n6nx": "kit.scene",
+  "n6ny": "kit.scene.disc",
+  "n6nz": "kit.scene.orbit",
+  "n6o0": "kit.scene.arch",
+  "n6o1": "kit.scene.photo",
+  "n6o2": "kit.scene.dot",
+  "n6o3": "kit.scene.teal",
+  "n6o4": "kit.doctor",
+  "n6o5": "kit.doctor.disc",
+  "n6o6": "kit.doctor.orbit",
+  "n6o7": "kit.doctor.arch",
+  "n6o8": "kit.doctor.photo",
+  "n6o9": "kit.doctor.teal",
+  "n6oa": "kit.card",
+  "n6ob": "kit.card.orbit",
+  "n6oc": "kit.card.badge",
+  "n6od": "kit.card.icon",
+  "n6oe": "kit.card.body",
+  "n6of": "kit.card.title",
+  "n6og": "kit.card.more",
+  "n6oh": "kit.card.more-label",
+  "n6oi": "kit.card.more-arrow",
+  "n6n9": "kit.panel",
+  "n6na": "kit.panel.orbit",
+  "n6nb": "kit.panel.disc",
+  "n6nc": "kit.panel.dot",
+  "n6nd": "kit.panel.teal"
+ },
+ "skip": {
+  "n6lh": "Sheet title and intro: notes for the designer, not part of the site",
+  "n6lk": "Each element alone on a stage; the same elements are checked inside the four compositions",
+  "n6mi": "Sheet section title, not part of the site",
+  "n6mm": "Rule text beside a sample, not part of the site",
+  "n6mu": "Rule text beside a sample, not part of the site",
+  "n6n2": "Rule text beside a sample, not part of the site",
+  "n6ne": "Rule text beside a sample, not part of the site",
+  "n6nj": "Marker size table for the designer; the sizes are checked on the samples and the pages"
+ },
+ "ignore": {
+  "n6mh": "Sheet group frame",
+  "n6mj": "Sheet row frame",
+  "n6mz": "Sheet row frame",
+  "n6mk": "Sheet sample frame (cream, hairline)",
+  "n6ms": "Sheet sample frame (cream, hairline)",
+  "n6n0": "Sheet sample frame (cream, hairline)",
+  "n6n8": "Sheet sample frame (cream, hairline)"
+ }
+}

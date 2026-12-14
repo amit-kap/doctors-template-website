@@ -33,6 +33,8 @@ export interface Content {
     email: string;
     newWindow: string;
     readMore: string;
+    /** Title of the /kit/ page that shows the v2 graphic language (not linked, not indexed). */
+    kitTitle: string;
     allServices: string;
     aboutMore: string;
     hours: string;
@@ -97,7 +99,8 @@ export interface Content {
     languages: string[];
   };
   serviceGroups: { id: string; title: string }[];
-  services: { id: string; group: string; title: string; summary: string; details: string[] }[];
+  /** `page`: the surgery or guide page the area links to, as '<kind>/<slug>'. */
+  services: { id: string; page?: `${'surgery' | 'guides'}/${string}`; group: string; title: string; summary: string; details: string[] }[];
   visit: { title: string; text: string }[];
   insurance: { text: string; items: string[] };
   faq: { q: string; a: string }[];

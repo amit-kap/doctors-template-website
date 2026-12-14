@@ -4,8 +4,10 @@ import { img, BASE, type Ctx } from '../i18n';
 interface Props {
   ctx: Ctx; name: string; class?: string; width?: number; height?: number;
   eager?: boolean; decorative?: boolean; sizes?: string;
+  /** data-duet key (v2 design tests). */
+  duet?: string;
 }
-const { ctx, name, class: cls, width = 1600, height = 1067, eager, decorative, sizes } = Astro.props;
+const { ctx, name, class: cls, width = 1600, height = 1067, eager, decorative, sizes, duet } = Astro.props;
 const image = img(name);
 const src = image?.src.startsWith('/') ? `${BASE}${image.src}` : image?.src;
 const alt = decorative ? '' : ctx.t.images[name] ?? '';
@@ -13,6 +15,7 @@ const alt = decorative ? '' : ctx.t.images[name] ?? '';
 {image && (
   <img
     class={cls}
+    data-duet={duet}
     src={src}
     alt={alt}
     width={image.width ?? width}

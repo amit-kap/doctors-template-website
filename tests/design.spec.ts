@@ -20,8 +20,11 @@ const STYLE_PROPS: Record<string, string[]> = {
 const heightFor = (w: number) => (w >= 1000 ? 900 : 844);
 const label = (id: string) => `${id} "${design.nodes[id].name}"`;
 
-/** The depth-1 node (section) a node sits in, or the node itself. */
-function sectionOf(artboardId: string, id: string): string {
+/** The section a node sits in: the nearest listed section above it (or itself), else its depth-1 ancestor. */
+function sectionOf(artboardId: string, id: string, sections?: string[]): string {
+  if (sections) {
+    for (let cur: string | null = id; cur; cur = design.nodes[cur].parentId) if (sections.includes(cur)) return cur;
+  }
   let cur = id;
   while (design.nodes[cur].parentId && design.nodes[cur].parentId !== artboardId) cur = design.nodes[cur].parentId!;
   return cur;
@@ -35,8 +38,10 @@ async function measure(page: Page, targets: [string, string, number, string, num
     const out: Record<string, any> = {};
     const norm = (s: string) => s.replace(/\s+/g, ' ').trim();
     for (const [id, sel, nth, ssel, snth] of targets) {
-      const el = document.querySelectorAll(sel)[nth] as HTMLElement | undefined;
-      const sec = document.querySelectorAll(ssel)[snth] as HTMLElement | undefined;
+      // Only rendered elements count, so one key can name the desktop and the phone version of a part.
+      const shown = (q: string) => [...document.querySelectorAll(q)].filter((e) => e.getClientRects().length > 0);
+      const el = shown(sel)[nth] as HTMLElement | undefined;
+      const sec = shown(ssel)[snth] as HTMLElement | undefined;
       if (!el) { out[id] = { found: false }; continue; }
       const r = el.getBoundingClientRect();
       const s = sec ? sec.getBoundingClientRect() : { left: 0, top: -window.scrollY };
@@ -84,10 +89,11 @@ for (const [ab, meta] of ARTBOARDS) {
       for (const x of all) {
         const n = design.nodes[x.id];
         if (excluded(m, x.id)) continue;
-        const required = x.depth === 1 || !isLayoutOnly(n);
+        if (m.ignore && x.id in m.ignore) continue;
+        const required = (m.sections ? m.sections.includes(x.id) : x.depth === 1) || !isLayoutOnly(n);
         if (required && !m.nodes[x.id]) problems.push(`not linked: ${label(x.id)}`);
       }
-      for (const id of [...Object.keys(m.nodes), ...Object.keys(m.skip || {}), ...(m.pending || [])])
+      for (const id of [...Object.keys(m.nodes), ...Object.keys(m.skip || {}), ...Object.keys(m.ignore || {}), ...(m.pending || []), ...(m.sections || [])])
         if (!ids.has(id)) problems.push(`map names ${id}, which is not on this artboard`);
       for (const [id, why] of Object.entries(m.skip || {})) if (why.length < 10) problems.push(`skip ${id} needs a real reason`);
       expect(problems, problems.join('\n')).toEqual([]);
@@ -98,12 +104,12 @@ for (const [ab, meta] of ARTBOARDS) {
       const ids = checked();
       const types = Object.fromEntries(ids.map((id) => [id, design.nodes[id].type]));
       const refTargets = ids.map((id) => {
-        const sec = sectionOf(ab, id);
+        const sec = sectionOf(ab, id, m.sections);
         return [id, `[data-node="${id}"]`, 0, `[data-node="${sec}"]`, 0] as [string, string, number, string, number];
       });
       const siteTargets = ids.map((id) => {
         const k = keySelector(m.nodes[id]);
-        const sec = sectionOf(ab, id);
+        const sec = sectionOf(ab, id, m.sections);
         const sk = m.nodes[sec] ? keySelector(m.nodes[sec]) : { css: 'body', nth: 0 };
         return [id, k.css, k.nth, sk.css, sk.nth] as [string, string, number, string, number];
       });
@@ -126,6 +132,8 @@ for (const [ab, meta] of ARTBOARDS) {
         for (const [k, a, b] of [['width', r.w, s.w], ['height', r.h, s.h], ['x in section', r.x, s.x], ['y in section', r.y, s.y]] as const)
           if (Math.abs(a - b) > tol) problems.push(`${where}: ${k} ${b.toFixed(1)}, Duet ${a.toFixed(1)}`);
         for (const [p, v] of Object.entries(r.styles)) {
+          // An svg inherits its colour; it matters only when Duet sets one (icons drawn in currentColor).
+          if (n.type === 'svg' && p === 'color' && !('color' in n.styles)) continue;
           if (p === 'font-family-rubik') { if (s.styles[p] !== 'yes') problems.push(`${where}: font is ${s.styles[p]}, Duet Rubik`); continue; }
           const side = p.match(/^border-(top|bottom|left|right)-color$/)?.[1];
           if (side && r.styles[`border-${side}-width`] === '0px' && s.styles[`border-${side}-width`] === '0px') continue;
@@ -139,7 +147,7 @@ for (const [ab, meta] of ARTBOARDS) {
 
     test('sections: each section looks like Duet, pixel by pixel', async ({ browser }) => {
       test.setTimeout(180_000);
-      const sections = all.filter((x) => x.depth === 1 && !excluded(m, x.id) && m.nodes[x.id]).map((x) => x.id);
+      const sections = (m.sections ?? all.filter((x) => x.depth === 1).map((x) => x.id)).filter((id) => !excluded(m, id) && m.nodes[id]);
       const ctx = await browser.newContext({ reducedMotion: 'reduce' });
       const ref = await ctx.newPage();
       await openReference(ref, ab);
@@ -151,7 +159,7 @@ for (const [ab, meta] of ARTBOARDS) {
       for (const id of sections) {
         const k = keySelector(m.nodes[id]);
         const a = PNG.sync.read(await ref.locator(`[data-node="${id}"]`).screenshot({ animations: 'disabled' }));
-        const b = PNG.sync.read(await site.locator(k.css).nth(k.nth).screenshot({ animations: 'disabled' }));
+        const b = PNG.sync.read(await site.locator(k.css).locator('visible=true').nth(k.nth).screenshot({ animations: 'disabled' }));
         const w = Math.min(a.width, b.width), h = Math.min(a.height, b.height);
         const crop = (img: PNG) => { const o = new PNG({ width: w, height: h }); PNG.bitblt(img, o, 0, 0, w, h, 0, 0); return o; };
         const diff = new PNG({ width: w, height: h });

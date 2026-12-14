@@ -1,0 +1,40 @@
+---
+/**
+ * /kit/: the v2 graphic language, one sample of each composition, as on the Duet sheet
+ * "Graphic language v2" (n6lg). Not linked and not indexed; tests/design.spec.ts checks it against Duet.
+ */
+import { content, type Ctx } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import Figure from '../../components/v2/kit/Figure.astro';
+import PanelDecor from '../../components/v2/kit/PanelDecor.astro';
+import TreatmentCard from '../../components/v2/TreatmentCard.astro';
+
+const t = content.he;
+const ctx: Ctx = { lang: 'he', page: 'home', t };
+const sleep = t.services.find((s) => s.id === 'sleep')!;
+---
+<Base ctx={ctx} title={t.ui.kitTitle}>
+  <meta slot="head" name="robots" content="noindex" />
+  <div class="kit">
+    <h1>{t.ui.kitTitle}</h1>
+    <div class="row">
+      <div class="cell"><Figure ctx={ctx} preset="head" image="v2-head-services" tint="mint" crop={{ w: 368, h: 461, x: -29, y: -77 }} duet="kit.scene" decorative /></div>
+      <div class="cell"><Figure ctx={ctx} preset="doctorSm" image="ai-or-portrait-2" tint="mint" focus="50% 12%" duet="kit.doctor" decorative /></div>
+    </div>
+    <div class="row">
+      <div class="cell"><div class="card-box"><TreatmentCard ctx={ctx} area={sleep} index={0} layout="tall" duet="kit.card" /></div></div>
+      <div class="cell">
+        <div class="sample" data-duet="kit.panel"><PanelDecor preset="sample" duet="kit.panel" /></div>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .kit { display: grid; gap: 4rem; padding: 4rem 5rem; background: var(--v2-cream); font-family: var(--v2-font); }
+  h1 { color: var(--v2-navy); font-size: 2.5rem; line-height: 3rem; font-weight: 700; }
+  .row { display: flex; flex-wrap: wrap; gap: 6rem; align-items: flex-start; }
+  .cell { padding: 4rem 3rem 3rem; }
+  .card-box { inline-size: 17.625rem; }
+  .sample { position: relative; overflow: hidden; inline-size: 22.5rem; block-size: 13.75rem; border-radius: var(--v2-r-m); background: var(--v2-sky-tint); }
+</style>

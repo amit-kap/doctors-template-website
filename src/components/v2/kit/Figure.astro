@@ -1,0 +1,100 @@
+---
+/**
+ * Arch figure: the photo in an arch with its disc, orbit and markers (see geometry.ts for the rules).
+ * `preset` is the desktop drawing, `presetSm` the phone one (below 64rem); both must have the same parts.
+ * `duet` is the data-duet key of the box; the parts get `<duet>.disc`, `.orbit`, `.arch`, `.photo`, `.dot`, `.teal`.
+ */
+import { FIGURES, rem, type FigureName } from './geometry';
+import Orbit from './Orbit.astro';
+import Img from '../../Img.astro';
+import type { Ctx } from '../../../i18n';
+
+interface Props {
+  ctx: Ctx;
+  preset: FigureName;
+  presetSm?: FigureName;
+  /** Image name in site.config.ts → images. */
+  image: string;
+  /** Disc tint. */
+  tint: 'peach' | 'mint' | 'sky' | 'lilac';
+  /** Colour under the teal ring, so the ring line does not show through it. */
+  surface?: 'cream' | 'white';
+  /** object-position of the photo, desktop and phone. */
+  focus?: string;
+  focusSm?: string;
+  /** Explicit photo crop inside the arch, px (Duet places some photos this way). */
+  crop?: { w: number; h: number; x: number; y: number };
+  duet: string;
+  eager?: boolean;
+  decorative?: boolean;
+  class?: string;
+}
+const { ctx, preset, presetSm, image, tint, surface = 'cream', focus = '50% 50%', focusSm, crop, duet, eager, decorative, class: cls } = Astro.props;
+const d = FIGURES[preset];
+const m = FIGURES[presetSm ?? preset];
+if (('dot' in d) !== ('dot' in m)) throw new Error(`Figure ${preset}/${presetSm}: the presets must have the same parts`);
+
+/** Position and size as custom properties: desktop --a-*, phone --a-*-sm. */
+const v = (name: string, a: { x: number; y: number }, b: { x: number; y: number }, wa: number, ha: number, wb: number, hb: number) =>
+  `--${name}-x:${rem(a.x)};--${name}-y:${rem(a.y)};--${name}-w:${rem(wa)};--${name}-h:${rem(ha)};` +
+  `--${name}-x-sm:${rem(b.x)};--${name}-y-sm:${rem(b.y)};--${name}-w-sm:${rem(wb)};--${name}-h-sm:${rem(hb)};`;
+const style = [
+  `--box-w:${rem(d.box[0])};--box-h:${rem(d.box[1])};--box-w-sm:${rem(m.box[0])};--box-h-sm:${rem(m.box[1])};`,
+  v('disc', d.disc, m.disc, d.disc.size, d.disc.size, m.disc.size, m.disc.size),
+  v('orbit', d.orbit, m.orbit, d.orbit.size, d.orbit.size, m.orbit.size, m.orbit.size),
+  v('arch', d.arch, m.arch, d.arch.w, d.arch.h, m.arch.w, m.arch.h),
+  `--arch-top:${rem(d.arch.top)};--arch-bottom:${rem(d.arch.bottom)};--arch-top-sm:${rem(m.arch.top)};--arch-bottom-sm:${rem(m.arch.bottom)};`,
+  'dot' in d && 'dot' in m ? v('dot', d.dot, m.dot, d.dot.size, d.dot.size, m.dot.size, m.dot.size) : '',
+  v('teal', d.teal, m.teal, d.teal.size, d.teal.size, m.teal.size, m.teal.size),
+  `--teal-line:${rem(d.teal.line)};--teal-line-sm:${rem(m.teal.line)};`,
+  `--disc:var(--v2-${tint === 'sky' ? 'sky-tint' : tint});--surface:var(--v2-${surface});`,
+  `--focus:${focus};--focus-sm:${focusSm ?? focus};`,
+  crop ? `--crop-w:${rem(crop.w)};--crop-h:${rem(crop.h)};--crop-x:${rem(crop.x)};--crop-y:${rem(crop.y)};` : '',
+].join('');
+---
+<div class:list={['fig', cls]} style={style} data-duet={duet}>
+  <span class="disc" aria-hidden="true" data-duet={`${duet}.disc`}></span>
+  {/* The orbit size and radii can differ per breakpoint: draw both, show one. */}
+  <Orbit class="orbit-d" size={d.orbit.size} radii={d.orbit.radii} tone="sky" duet={`${duet}.orbit`} />
+  {presetSm && <Orbit class="orbit-m" size={m.orbit.size} radii={m.orbit.radii} tone="sky" duet={`${duet}.orbit`} />}
+  <div class:list={['arch', { crop: !!crop }]} data-duet={`${duet}.arch`}>
+    <Img ctx={ctx} name={image} class="photo" duet={`${duet}.photo`} eager={eager} decorative={decorative} sizes="(max-width: 64rem) 16rem, 26.5rem" />
+  </div>
+  {'dot' in d && <span class="dot" aria-hidden="true" data-duet={`${duet}.dot`}></span>}
+  <span class="teal" aria-hidden="true" data-duet={`${duet}.teal`}></span>
+  <slot />
+</div>
+
+<style>
+  .fig { position: relative; flex-shrink: 0; inline-size: var(--box-w); block-size: var(--box-h); }
+  .fig > * { position: absolute; }
+  /* Duet draws RTL: its `left` is the inline end. */
+  .disc, .fig :global(.orbit), .arch, .dot, .teal { inset-inline-end: var(--x); inset-block-start: var(--y); inline-size: var(--w); block-size: var(--h); }
+  .disc { --x: var(--disc-x); --y: var(--disc-y); --w: var(--disc-w); --h: var(--disc-h); border-radius: var(--v2-r-pill); background: var(--disc); }
+  .fig :global(.orbit) { --x: var(--orbit-x); --y: var(--orbit-y); --w: var(--orbit-w); --h: var(--orbit-h); }
+  .arch {
+    --x: var(--arch-x); --y: var(--arch-y); --w: var(--arch-w); --h: var(--arch-h);
+    overflow: hidden; background: var(--v2-sky-tint);
+    border-radius: var(--arch-top) var(--arch-top) var(--arch-bottom) var(--arch-bottom);
+  }
+  .arch :global(.photo) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: var(--focus); }
+  .arch.crop :global(.photo) { position: absolute; max-inline-size: none; object-fit: fill; inline-size: var(--crop-w); block-size: var(--crop-h); inset-inline-end: var(--crop-x); inset-block-start: var(--crop-y); }
+  .dot { --x: var(--dot-x); --y: var(--dot-y); --w: var(--dot-w); --h: var(--dot-h); border-radius: var(--v2-r-pill); background: var(--v2-coral); }
+  .teal {
+    --x: var(--teal-x); --y: var(--teal-y); --w: var(--teal-w); --h: var(--teal-h);
+    box-sizing: border-box; border-radius: var(--v2-r-pill); background: var(--surface); border: var(--teal-line) solid var(--v2-teal);
+  }
+  .fig :global(.orbit-m) { display: none; }
+
+  @media (max-width: 63.99rem) {
+    .fig { inline-size: var(--box-w-sm); block-size: var(--box-h-sm); }
+    .disc { --x: var(--disc-x-sm); --y: var(--disc-y-sm); --w: var(--disc-w-sm); --h: var(--disc-h-sm); }
+    .fig :global(.orbit) { --x: var(--orbit-x-sm); --y: var(--orbit-y-sm); --w: var(--orbit-w-sm); --h: var(--orbit-h-sm); }
+    .fig:has(:global(.orbit-m)) :global(.orbit-d) { display: none; }
+    .fig :global(.orbit-m) { display: block; }
+    .arch { --x: var(--arch-x-sm); --y: var(--arch-y-sm); --w: var(--arch-w-sm); --h: var(--arch-h-sm); border-radius: var(--arch-top-sm) var(--arch-top-sm) var(--arch-bottom-sm) var(--arch-bottom-sm); }
+    .arch :global(.photo) { object-position: var(--focus-sm); }
+    .dot { --x: var(--dot-x-sm); --y: var(--dot-y-sm); --w: var(--dot-w-sm); --h: var(--dot-h-sm); }
+    .teal { --x: var(--teal-x-sm); --y: var(--teal-y-sm); --w: var(--teal-w-sm); --h: var(--teal-h-sm); border-width: var(--teal-line-sm); }
+  }
+</style>

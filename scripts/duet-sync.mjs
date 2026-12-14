@@ -30,7 +30,7 @@ export const ARTBOARDS = {
   n5zi: { page: 'privacy', route: '/privacy/', width: 1440 },
   n5zk: { page: 'privacy', route: '/privacy/', width: 390 },
   n3w4: { page: 'form-states', route: null, width: 1600 },
-  n6lg: { page: 'graphic-language', route: null, width: 1600 },
+  n6lg: { page: 'graphic-language', route: '/kit/', width: 1600 },
   n2dw: { page: 'motion', route: null, width: 1600 },
 };
 

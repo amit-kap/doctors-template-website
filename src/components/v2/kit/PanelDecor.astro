@@ -1,0 +1,50 @@
+---
+/**
+ * Tinted-panel decoration: an orbit on the panel's top-left corner, a peach disc clipped bottom-right,
+ * the coral dot on the outer ring and the teal ring on the inner one (filled with the panel tint).
+ * Put it first inside a panel with position: relative and overflow: hidden; the panel's content
+ * needs position: relative to sit above it.
+ */
+import { PANELS, rem, type PanelName } from './geometry';
+import Orbit from './Orbit.astro';
+
+interface Props { preset: PanelName; presetSm?: PanelName; duet: string }
+const { preset, presetSm, duet } = Astro.props;
+const d = PANELS[preset];
+const m = PANELS[presetSm ?? preset];
+const vars = (p: typeof d, s = '') =>
+  `--o-x${s}:${rem(p.orbit.x)};--o-y${s}:${rem(p.orbit.y)};--o-s${s}:${rem(p.orbit.size)};` +
+  `--d-r${s}:${rem(p.disc.right)};--d-b${s}:${rem(p.disc.bottom)};--d-s${s}:${rem(p.disc.size)};` +
+  `--p-x${s}:${rem(p.dot.x)};--p-y${s}:${rem(p.dot.y)};--p-s${s}:${rem(p.dot.size)};` +
+  `--t-x${s}:${rem(p.teal.x)};--t-y${s}:${rem(p.teal.y)};--t-s${s}:${rem(p.teal.size)};--t-l${s}:${rem(p.teal.line)};`;
+---
+<span class="decor" style={vars(d) + vars(m, '-sm')} aria-hidden="true">
+  <Orbit class="po po-d" size={d.orbit.size} radii={d.orbit.radii} tone="white" duet={`${duet}.orbit`} />
+  {presetSm && <Orbit class="po po-m" size={m.orbit.size} radii={m.orbit.radii} tone="white" duet={`${duet}.orbit`} />}
+  <span class="disc" data-duet={`${duet}.disc`}></span>
+  <span class="dot" data-duet={`${duet}.dot`}></span>
+  <span class="teal" data-duet={`${duet}.teal`}></span>
+</span>
+
+<style>
+  /* display: contents keeps the parts positioned against the panel itself. */
+  .decor { display: contents; }
+  .decor > * { position: absolute; pointer-events: none; }
+  .decor :global(.po) { inset-inline-end: var(--o-x); inset-block-start: var(--o-y); inline-size: var(--o-s); block-size: var(--o-s); }
+  .decor :global(.po-m) { display: none; }
+  /* Duet's right / bottom: right is the inline start in RTL. */
+  .disc { inset-inline-start: var(--d-r); inset-block-end: var(--d-b); inline-size: var(--d-s); block-size: var(--d-s); border-radius: var(--v2-r-pill); background: var(--v2-peach); }
+  .dot { inset-inline-end: var(--p-x); inset-block-start: var(--p-y); inline-size: var(--p-s); block-size: var(--p-s); border-radius: var(--v2-r-pill); background: var(--v2-coral); }
+  .teal {
+    inset-inline-end: var(--t-x); inset-block-start: var(--t-y); inline-size: var(--t-s); block-size: var(--t-s);
+    box-sizing: border-box; border-radius: var(--v2-r-pill); background: var(--v2-sky-tint); border: var(--t-l) solid var(--v2-teal);
+  }
+  @media (max-width: 63.99rem) {
+    .decor :global(.po) { inset-inline-end: var(--o-x-sm); inset-block-start: var(--o-y-sm); inline-size: var(--o-s-sm); block-size: var(--o-s-sm); }
+    .decor:has(:global(.po-m)) :global(.po-d) { display: none; }
+    .decor :global(.po-m) { display: block; }
+    .disc { inset-inline-start: var(--d-r-sm); inset-block-end: var(--d-b-sm); inline-size: var(--d-s-sm); block-size: var(--d-s-sm); }
+    .dot { inset-inline-end: var(--p-x-sm); inset-block-start: var(--p-y-sm); inline-size: var(--p-s-sm); block-size: var(--p-s-sm); }
+    .teal { inset-inline-end: var(--t-x-sm); inset-block-start: var(--t-y-sm); inline-size: var(--t-s-sm); block-size: var(--t-s-sm); border-width: var(--t-l-sm); }
+  }
+</style>
