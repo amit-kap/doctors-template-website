@@ -1,6 +1,6 @@
 ---
 name: Doctors template website
-version: 1.1
+version: 1.2
 repo: https://github.com/amit-kap/doctors-template-website
 ---
 

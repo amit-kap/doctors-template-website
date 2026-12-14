@@ -4,16 +4,6 @@
 
 ## Open items
 
-### M6 v2 design
-Goal: The site looks and moves like the v2 Duet design on every page at 1440 and 390, with 0 axe violations. Spec: docs/v2-plan.md
-
-
-- **T63** `chore` **v2 accessibility pass and review**
-
-  axe, keyboard and focus on every page, and `docs/prd.md` and `docs/decisions.md` updated for v2.
-
-  Done when: axe reports 0 A/AA violations on all pages at 1440, 1024 and 390, and Amit approves each page against Duet.
-
 ---
 
 ## Needs input

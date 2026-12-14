@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+
+## 1.2 (2026-12-14)
+- **T63** `chore` v2 accessibility pass and review: axe, keyboard, focus and the accessibility panel pass on every v2 page, the home page and footer sit in the centred column on wide screens, and Amit approved each page against Duet.
 - **T57** `feat` Motion for the v2 pages: the hero, header bar, about statement, cards, visit path, credentials timeline, FAQ, map and closing panel move as the Duet motion sheet says (transform and opacity, under 5 seconds, nothing under reduced motion or "stop animations"), tested in Chromium and WebKit.
 - **T62** `chore` v2 images and icons: a new test checks on every page at 1440 and 390 that no loaded image is over 200 KB and that every icon is Lucide, one of the ten animal icons or a hidden kit shape.
 - **T60** `feat` Appointment page v2: contact buttons in the head, preferred-time pills and the form built to Duet, with every drawn state (focus, errors with a summary, sending, sent, failed) tested against sheet n3w4; it still sends, falls back as before and collects no health data.
