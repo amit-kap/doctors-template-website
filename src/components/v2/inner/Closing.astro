@@ -18,7 +18,7 @@ const book = bookLink(ctx);
 const wa = whatsappHref();
 ---
 <section class="closing" aria-labelledby="closing-title" data-duet="closing">
-  <div class="panel" data-duet="closing.panel" data-cta-panel>
+  <div class="panel" data-duet="closing.panel" data-cta-panel data-seq>
     <PanelDecor preset="panel" presetSm="panelSm" duet="closing.decor" orbit />
     <p class="label" data-duet="closing.label"><span data-duet="closing.label-text">{c.label}</span></p>
     <h2 class="title" id="closing-title" data-duet="closing.title">{c.title}</h2>
@@ -46,7 +46,7 @@ const wa = whatsappHref();
 </section>
 
 <style>
-  .closing { box-sizing: border-box; max-inline-size: var(--v2-page-max); margin-inline: auto; padding: 1.5rem 0.75rem 0; font-family: var(--v2-font); }
+  .closing { box-sizing: border-box; max-inline-size: var(--v2-page-max); margin-inline: auto; padding: 4.25rem 0.75rem 0; font-family: var(--v2-font); }
   .panel { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; padding: 3.5rem 1.25rem 3rem; border-radius: 2rem; background: var(--v2-sky-tint); }
   .panel > :not(.sr-only) { position: relative; }
   .label { margin: 0; padding: 0.375rem 0.875rem; border-radius: var(--v2-r-pill); background: var(--v2-white); color: var(--v2-navy); font-size: 0.875rem; font-weight: 700; line-height: 1.25rem; }
@@ -65,7 +65,7 @@ const wa = whatsappHref();
   .primary:focus-visible, .call:focus-visible, .wa:focus-visible { outline: 3px solid var(--v2-navy); outline-offset: 3px; }
 
   @media (min-width: 64rem) {
-    .closing { padding: 9rem clamp(2rem, 6.67vw, 6rem) 0; }
+    .closing { padding: 7.5rem clamp(2rem, 6.67vw, 6rem) 0; }
     .panel { padding: 7rem clamp(2rem, 6.67vw, 6rem); border-radius: var(--v2-r-panel); }
     .label { padding: 0.5rem 1rem; font-size: 0.9375rem; line-height: 1.5rem; }
     .title { inline-size: min(100%, 47.5rem); margin-block-start: 1.5rem; font-size: 4.5rem; line-height: 5rem; }

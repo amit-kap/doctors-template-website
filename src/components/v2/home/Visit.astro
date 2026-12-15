@@ -20,7 +20,7 @@ const DONE = 2; // steps drawn as done
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <section class="visit" aria-labelledby="visit-h" data-duet="visit" data-visit>
-  <div class="head" data-duet="visit.head" data-reveal>
+  <div class="head" data-duet="visit.head" data-reveal-kids>
     <Label duet="visit.label" tint="sky">{j.pathLabel}</Label>
     <h2 id="visit-h" class="title" data-duet="visit.title">{j.pathTitle}</h2>
     <p class="lead" data-duet="visit.lead">{j.visitIntro}</p>
@@ -37,11 +37,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <ol class="steps" role="list">
       {t.visit.map((s, i) => (
         <li class="step" data-step={i} data-state={i < DONE ? 'done' : 'upcoming'} data-duet="visit.step">
-          <span class="badge" aria-hidden="true" data-duet="visit.badge"><span class="num" data-duet="visit.badge-num">{pad(i + 1)}</span></span>
-          <div class="photo" style={`--tint:var(--v2-${TINTS[i]});--pos:${FOCUS[i]}`} data-duet="visit.photo">
+          <span class="badge" aria-hidden="true" data-duet="visit.badge" data-reveal><span class="num" data-duet="visit.badge-num">{pad(i + 1)}</span></span>
+          <div class="photo" style={`--tint:var(--v2-${TINTS[i]});--pos:${FOCUS[i]}`} data-duet="visit.photo" data-reveal>
             <Img ctx={ctx} name={`v2-visit-${i + 1}`} decorative width={895} height={1120} sizes="(max-width: 64rem) 90vw, 22.5rem" duet="visit.photo-img" />
           </div>
-          <div class="text" data-duet="visit.text">
+          <div class="text" data-duet="visit.text" data-reveal-kids>
             <p class="phase" style={`--tint:var(--v2-${TINTS[i]})`} data-duet="visit.phase"><span data-duet="visit.phase-text">{j.pathPhases[i]}</span></p>
             <h3 class="step-title" data-duet="visit.step-title">{s.title}</h3>
             <p class="step-text" data-duet="visit.step-text">{s.text}</p>
@@ -51,7 +51,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </ol>
     <span class="marker" aria-hidden="true" data-marker data-duet="visit.marker"><span class="marker-dot" data-duet="visit.marker-dot"></span></span>
   </div>
-  <div class="end" data-duet="visit.end" data-reveal>
+  <div class="end" data-duet="visit.end" data-reveal-kids>
     {/* One sentence per line (Amit, 2026-12-15). */}
     <p class="end-text" data-duet="visit.end-text">{j.pathEnd.split(/(?<=\.)\s+/).map((line, i) => <>{i > 0 && ' '}<span class="end-line">{line}</span></>)}</p>
     <Button variant="primary" icon="calendar" href={book.href} external={book.external} extra={book.external ? t.ui.newWindow : undefined} duet="visit.cta">{j.bookFirst}</Button>

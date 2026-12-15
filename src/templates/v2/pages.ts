@@ -192,7 +192,7 @@ export function appointmentPage(ctx: Ctx): InnerPage {
           ],
         }],
       },
-      { heading: t.ui.faqTitle, large: true, blocks: [{ type: 'faq', tone: 'navy', items: t.faq.map((f) => ({ q: f.q, a: [{ type: 'p' as const, text: f.a }] })) }] },
+      { heading: t.ui.faqTitle, blocks: [{ type: 'faq', items: t.faq.map((f) => ({ q: f.q, a: [{ type: 'p' as const, text: f.a }] })) }] },
     ],
     closing: false,
   };

@@ -27,7 +27,7 @@ export type InnerBlock =
   /** Treatment-area cards (animal icon, tint, orbit); `page` links to the area's page. */
   | { type: 'cards'; items: { id: string; title: string; page?: string }[] }
   /** Accordion; the first item starts open. */
-  | { type: 'faq'; items: { q: string; a: Block[] }[]; tone?: 'navy' }
+  | { type: 'faq'; items: { q: string; a: Block[] }[] }
   /** Yes/no cards (accessibility statement): a label and a pill. */
   | { type: 'access'; items: { label: string; yes: boolean; pill: string }[] }
   /** White card of contact rows: an icon circle and a line, with an optional link at its end. */
@@ -44,8 +44,6 @@ export type InnerBlock =
 export interface InnerRow {
   heading: string;
   blocks: InnerBlock[];
-  /** A large heading on phones (the appointment page's questions). */
-  large?: boolean;
 }
 
 export type InnerVisual =

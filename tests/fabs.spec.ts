@@ -96,7 +96,9 @@ for (const vp of VIEWPORTS) {
         for (const name of ['a11y', 'whatsapp', 'call'] as const) {
           const s = await siteButton(page, keys[name]);
           const where = `${route} ${name}`;
-          for (const [p, v] of Object.entries(R[name].box)) if (s.box[p] !== v) problems.push(`${where}: ${p} "${s.box[p]}", Duet "${v}"`);
+          // Decision 38 (#38): the WhatsApp button is the brand green #25D467, not Duet's #1E7B5E. Assert the decided value.
+          const want = name === 'whatsapp' ? { ...R[name].box, 'background-color': 'rgb(37, 212, 103)' } : R[name].box;
+          for (const [p, v] of Object.entries(want)) if (s.box[p] !== v) problems.push(`${where}: ${p} "${s.box[p]}", Duet "${v}"`);
           for (const [p, v] of Object.entries(R[name].icon)) if ((s.icon as Record<string, string>)[p] !== v) problems.push(`${where}: icon ${p} "${(s.icon as Record<string, string>)[p]}", Duet "${v}"`);
           if (!s.fixed) problems.push(`${where}: not position: fixed inside [data-duet-fixed]`);
           if (parseFloat(s.motion.transition) !== 0 || s.motion.animation !== 'none') problems.push(`${where}: moves (transition ${s.motion.transition}, animation ${s.motion.animation})`);

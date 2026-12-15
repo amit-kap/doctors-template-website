@@ -13,8 +13,8 @@ const labels = t.statement.physicalLabels;
 const access = (Object.entries(site.accessibility.physical) as [keyof typeof labels, boolean][]).filter(([, on]) => on).map(([k]) => labels[k]);
 ---
 <section class="loc" aria-labelledby="loc-h" data-duet="loc">
-  <div class="panel" data-duet="loc.panel">
-    <div class="top" data-duet="loc.details" data-reveal>
+  <div class="panel" data-duet="loc.panel" data-seq>
+    <div class="top" data-duet="loc.details" data-reveal-kids>
       <Label duet="loc.label" tint="sky" tintSm="mint">{t.journey.locationLabel}</Label>
       <h2 id="loc-h" class="title" data-duet="loc.title">{t.ui.directions}</h2>
       <p class="address" data-duet="loc.address">{t.address.street}, {t.address.city}</p>
@@ -24,7 +24,7 @@ const access = (Object.entries(site.accessibility.physical) as [keyof typeof lab
         <Button variant="outline" icon="pin" href={mapsHref()} external extra={t.ui.newWindow} duet="loc.maps">{t.ui.openMaps}</Button>
       </div>
     </div>
-    <div class="map" data-duet="loc.map" data-map>
+    <div class="map" data-duet="loc.map" data-reveal>
       {site.contact.mapsStaticKey ? (
         <picture data-duet-live>
           <source media="(max-width: 63.99rem)" srcset={mapsStaticSrc(ctx.lang, 480, 480)} />
@@ -35,7 +35,7 @@ const access = (Object.entries(site.accessibility.physical) as [keyof typeof lab
       )}
     </div>
     {access.length > 0 && (
-      <div class="access" data-duet="loc.access" data-reveal>
+      <div class="access" data-duet="loc.access" data-reveal-kids>
         <h3 class="access-title" data-duet="loc.access-title">{t.journey.accessTitle}</h3>
         <ul class="access-list" role="list" data-duet="loc.access-list">
           {access.map((a) => (
@@ -64,7 +64,7 @@ const access = (Object.entries(site.accessibility.physical) as [keyof typeof lab
   .access-title { margin: 0; font-size: 1rem; line-height: 1.5rem; font-weight: 700; letter-spacing: normal; color: var(--v2-navy); }
   .access-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.875rem; }
   .access-item { display: flex; align-items: center; gap: 0.75rem; }
-  .check { display: flex; align-items: center; justify-content: center; flex-shrink: 0; inline-size: 1.75rem; block-size: 1.75rem; border-radius: var(--v2-r-pill); background: var(--v2-mint); color: var(--v2-whatsapp); }
+  .check { display: flex; align-items: center; justify-content: center; flex-shrink: 0; inline-size: 1.75rem; block-size: 1.75rem; border-radius: var(--v2-r-pill); background: var(--v2-mint); color: var(--v2-success); }
   .check :global(.ck) { flex-shrink: 0; inline-size: 1rem; block-size: 1rem; }
   .access-text { font-size: 1rem; line-height: 1.5rem; color: var(--v2-body); }
 

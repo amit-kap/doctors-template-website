@@ -175,9 +175,9 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
     display: flex; flex: 1; align-items: center; justify-content: center; gap: 0.5rem; block-size: 3.25rem;
     border-radius: var(--v2-r-pill); text-decoration: none; font-size: 1rem; line-height: 1.5rem; font-weight: 700;
   }
-  .menu-call { border: 1px solid var(--v2-hairline); background: var(--v2-white); color: var(--v2-navy); }
-  .menu-wa { background: var(--v2-whatsapp); color: var(--v2-white); }
-  .menu :global(.menu-icon) { flex-shrink: 0; inline-size: 1.125rem; block-size: 1.125rem; }
+  .menu-call { border: 2px solid var(--v2-navy); background: var(--v2-white); color: var(--v2-navy); }
+  .menu-wa { background: var(--v2-whatsapp); color: var(--v2-cream); }
+  .menu :global(.menu-icon) { flex-shrink: 0; inline-size: 1.25rem; block-size: 1.25rem; }
 
   .nav-item, .brand, .book, .menu-link, .menu-call, .menu-wa { transition: none; }
   /* Nav buttons ease every hover and current-page change (Amit, 2026-12-14). */

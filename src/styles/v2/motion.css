@@ -3,30 +3,37 @@
  * `html.v2-motion:not([data-a11y-motion])`: the class is set in the page head only when the visitor allows
  * motion, and the accessibility panel's "stop animations" removes the gate again. Without the class
  * (reduced motion, no JavaScript) none of this applies and the page is in its final state.
- * Only transform and opacity move (the sheet's note), apart from the FAQ height and the map wipe it names.
+ * Only transform, translate and opacity move (the sheet's note), apart from the FAQ height it names.
  */
-:root { --v2-rise: 1rem; --v2-ease-out: cubic-bezier(0.2, 0.7, 0.2, 1); }
-/* Reveal on entering the screen (T64): one subtle timing for every section block, card, bubble and visit step. */
-:root { --v2-reveal-rise: 0.75rem; --v2-reveal-time: 500ms; --v2-ease-reveal: cubic-bezier(0.23, 1, 0.32, 1); }
-@media (max-width: 63.99rem) { :root { --v2-reveal-rise: 0.5rem; } }
+/* One entrance for every section (Amit, 2026-12-15): fade in and rise 24px over 800ms, the background first, then each element
+   from top to bottom, 150ms apart. The gaps are set in the script; the hero's are below (it plays on load, without the script). */
+:root { --v2-reveal-rise: 1.5rem; --v2-reveal-time: 800ms; --v2-reveal-gap: 150ms; --v2-ease-reveal: cubic-bezier(0.23, 1, 0.32, 1); }
 
-@keyframes v2-rise { from { opacity: 0; transform: translateY(var(--v2-rise)); } }
-@keyframes v2-photo { from { opacity: 0; transform: scale(0.96); } }
+@keyframes v2-reveal { from { opacity: 0; translate: 0 var(--v2-reveal-rise); } }
 @keyframes v2-wipe { from { transform: scaleX(0); } }
-@keyframes v2-pulse { 50% { transform: scale(1.14); } }
 @keyframes v2-turn { to { rotate: 360deg; } }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Hero, on load: the copy rises line by line (80ms apart), the photo fades in at 96% size, then the peach marker wipes in. */
-  html.v2-motion:not([data-a11y-motion]) [data-hero] :is(.tag, .line-1, .line-2, .intro, .actions, .address) { animation: v2-rise 600ms var(--v2-ease-out) backwards; animation-delay: calc(var(--n) * 80ms); }
+  /* Hero, on load: the shared entrance, top to bottom. Beside the copy (desktop) the photo is the highest, so it leads; on phones it
+     sits under the copy and comes last. The peach marker wipes in behind its word. */
+  html.v2-motion:not([data-a11y-motion]) [data-hero] :is(.tag, .line-1, .line-2, .intro, .actions, .address, [data-hero-visual]) { animation: v2-reveal var(--v2-reveal-time) var(--v2-ease-reveal) backwards; animation-delay: calc(var(--n) * var(--v2-reveal-gap)); }
   html.v2-motion:not([data-a11y-motion]) [data-hero] .tag { --n: 0; }
   html.v2-motion:not([data-a11y-motion]) [data-hero] .line-1 { --n: 1; }
   html.v2-motion:not([data-a11y-motion]) [data-hero] .line-2 { --n: 2; }
   html.v2-motion:not([data-a11y-motion]) [data-hero] .intro { --n: 3; }
   html.v2-motion:not([data-a11y-motion]) [data-hero] .actions { --n: 4; }
   html.v2-motion:not([data-a11y-motion]) [data-hero] .address { --n: 5; }
-  html.v2-motion:not([data-a11y-motion]) [data-hero-visual] { animation: v2-photo 800ms ease-out backwards; }
-  html.v2-motion:not([data-a11y-motion]) [data-hero] .marker { transform-origin: right center; animation: v2-wipe 600ms ease-out 300ms backwards; }
+  html.v2-motion:not([data-a11y-motion]) [data-hero] [data-hero-visual] { --n: 6; }
+  @media (min-width: 64rem) {
+    html.v2-motion:not([data-a11y-motion]) [data-hero] [data-hero-visual] { --n: 0; }
+    html.v2-motion:not([data-a11y-motion]) [data-hero] .tag { --n: 1; }
+    html.v2-motion:not([data-a11y-motion]) [data-hero] .line-1 { --n: 2; }
+    html.v2-motion:not([data-a11y-motion]) [data-hero] .line-2 { --n: 3; }
+    html.v2-motion:not([data-a11y-motion]) [data-hero] .intro { --n: 4; }
+    html.v2-motion:not([data-a11y-motion]) [data-hero] .actions { --n: 5; }
+    html.v2-motion:not([data-a11y-motion]) [data-hero] .address { --n: 6; }
+  }
+  html.v2-motion:not([data-a11y-motion]) [data-hero] .marker { transform-origin: right center; animation: v2-wipe 600ms ease-out calc(var(--n) * var(--v2-reveal-gap) + 300ms) backwards; }
   html.v2-motion[dir='ltr']:not([data-a11y-motion]) [data-hero] .marker { transform-origin: left center; }
 
   /* Figure loops (T65; the hero, and the home About portrait from 2026-12-14): slow ambient loops on any figure with [data-orbit-motion]. The coral dot (outer ring) and the teal circle (inner ring) travel full turns along
@@ -47,11 +54,12 @@
     html.v2-motion:not([data-a11y-motion]) [data-orbit-motion] { --ocx: calc(var(--orbit-x-sm) + var(--orbit-w-sm) / 2); --ocy: calc(var(--orbit-y-sm) + var(--orbit-h-sm) / 2); }
   }
 
-  /* Reveal (T64): section heads and bodies, treatment cards, guide bubbles, visit steps, inner page tops and the footer rise
-     12px (8px on phones) and fade in once, when they enter the screen (script adds .in, 60ms apart within a batch).
-     [data-reveal-kids] reveals each of its children. The transitions wait for [data-v2-ready], so nothing fades out when the class is set late. */
-  html.v2-motion[data-v2-ready]:not([data-a11y-motion]) :is([data-reveal], [data-reveal-kids] > *, [data-step]) { transition: opacity var(--v2-reveal-time) var(--v2-ease-reveal), transform var(--v2-reveal-time) var(--v2-ease-reveal); }
-  html.v2-motion:not([data-a11y-motion]) :is([data-reveal], [data-reveal-kids] > *, [data-step]):not(.in) { opacity: 0; transform: translateY(var(--v2-reveal-rise)); }
+  /* Every other section, when it enters the screen: [data-seq] is the section's background, [data-reveal] an element and
+     [data-reveal-kids] a group whose children are elements. A group inside a group only passes the turn on, unless it has
+     its own background. The script adds .in and the delay, and .done at the end. An animation, not
+     a transition, so elements keep their own hover transitions; `translate`, so they keep their own transform. */
+  html.v2-motion:not([data-a11y-motion]) :is([data-seq], [data-reveal], [data-reveal-kids] > :not([data-reveal-kids]:not([data-seq])), [data-cta-panel] > :not(.decor, .sr-only)):not(.in) { opacity: 0; }
+  html.v2-motion:not([data-a11y-motion]) :is([data-seq], [data-reveal], [data-reveal-kids] > :not([data-reveal-kids]:not([data-seq])), [data-cta-panel] > :not(.decor, .sr-only)).in:not(.done) { animation: v2-reveal var(--v2-reveal-time) var(--v2-ease-reveal) backwards; }
 
   /* Visit path: the badge fills as the marker passes it. */
   html.v2-motion[data-v2-ready]:not([data-a11y-motion]) [data-visit] .badge { transition: background-color 300ms, color 300ms, border-color 300ms; }
@@ -66,43 +74,11 @@
      The sheet fades from 30% opacity; muted is used instead so every word keeps 4.5:1 contrast wherever the scroll stops (WCAG 1.4.3). */
   html.v2-motion:not([data-a11y-motion]) [data-words] .w { color: color-mix(in srgb, var(--v2-navy) calc(100% * clamp(0, var(--p, 1) * var(--n) - var(--k), 1)), var(--v2-muted)); }
 
-  /* Credentials timeline: the line draws from the start edge, each dot pops in as the line reaches it, today's dot pulses twice. */
-  html.v2-motion:not([data-a11y-motion]) [data-timeline] .line { transform: scaleX(var(--p, 1)); transform-origin: right center; }
-  html.v2-motion[dir='ltr']:not([data-a11y-motion]) [data-timeline] .line { transform-origin: left center; }
-  @media (max-width: 63.99rem) {
-    html.v2-motion:not([data-a11y-motion]) [data-timeline] .line { transform: scaleY(var(--p, 1)); transform-origin: center top; }
-    html.v2-motion[dir='ltr']:not([data-a11y-motion]) [data-timeline] .line { transform-origin: center top; }
-  }
-  html.v2-motion[data-v2-ready]:not([data-a11y-motion]) [data-timeline] .tdot { transition: transform 400ms cubic-bezier(0.3, 1.6, 0.5, 1); }
-  html.v2-motion:not([data-a11y-motion]) [data-timeline] .item:not([data-in]) .tdot { transform: scale(0); }
-  /* The text under each dot (title, place) comes in with it: fades in and rises 8px, the place just after the title; the years stay (Amit, 2026-12-15). */
-  html.v2-motion[data-v2-ready]:not([data-a11y-motion]) [data-timeline] :is(.item-title, .item-place) { transition: opacity 500ms var(--v2-ease-reveal), transform 500ms var(--v2-ease-reveal); }
-  html.v2-motion[data-v2-ready]:not([data-a11y-motion]) [data-timeline] .item[data-in] .item-title { transition-delay: 100ms; }
-  html.v2-motion[data-v2-ready]:not([data-a11y-motion]) [data-timeline] .item[data-in] .item-place { transition-delay: 180ms; }
-  html.v2-motion:not([data-a11y-motion]) [data-timeline] .item:not([data-in]) :is(.item-title, .item-place) { opacity: 0; transform: translateY(0.5rem); }
-  html.v2-motion:not([data-a11y-motion]) [data-timeline] .current[data-in] .tdot { animation: v2-pulse 1600ms ease-in-out 450ms 2; }
-
   /* FAQ: the plus turns into a minus and its circle changes colour, in step with the answer (its height is animated by the script). */
   html.v2-motion[data-v2-ready]:not([data-a11y-motion]) [data-faq] summary :is(.toggle, .faq-toggle) { transition: background-color 300ms ease, color 300ms ease; }
   html.v2-motion[data-v2-ready]:not([data-a11y-motion]) [data-faq] summary svg { transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1), opacity 300ms ease, visibility 300ms; }
 
-  /* Map: wipes in from its start edge (the right in Hebrew). */
-  html.v2-motion[data-v2-ready]:not([data-a11y-motion]) [data-map] { transition: clip-path 500ms ease-out; }
-  html.v2-motion:not([data-a11y-motion]) [data-map]:not(.in) { clip-path: inset(0 0 0 100%); }
-  html.v2-motion[dir='ltr']:not([data-a11y-motion]) [data-map]:not(.in) { clip-path: inset(0 100% 0 0); }
-  html.v2-motion:not([data-a11y-motion]) [data-map].in { clip-path: inset(0); }
-  html.v2-motion:not([data-a11y-motion]) [data-map].done { clip-path: none; transition: none; }
-
-  /* Closing panel: grows from 92% to full size as it scrolls in (script sets --p). */
-  html.v2-motion:not([data-a11y-motion]) [data-cta-panel] { transform: scale(calc(0.92 + 0.08 * var(--p, 1))); }
-  /* Its copy rises line by line like the hero's, once, when the panel comes in (script adds .in) (Amit, 2026-12-15). */
-  html.v2-motion:not([data-a11y-motion]) [data-cta-panel]:not(.in) > :not(.decor, .sr-only) { opacity: 0; }
-  html.v2-motion:not([data-a11y-motion]) [data-cta-panel].in > :not(.decor, .sr-only) { animation: v2-rise 600ms var(--v2-ease-out) backwards; animation-delay: calc(var(--n, 4) * 80ms); }
-  html.v2-motion:not([data-a11y-motion]) [data-cta-panel] > :nth-child(2) { --n: 0; }
-  html.v2-motion:not([data-a11y-motion]) [data-cta-panel] > :nth-child(3) { --n: 1; }
-  html.v2-motion:not([data-a11y-motion]) [data-cta-panel] > :nth-child(4) { --n: 2; }
-  html.v2-motion:not([data-a11y-motion]) [data-cta-panel] > :nth-child(5) { --n: 3; }
-  /* Its decoration loops like the hero's figure, at the same speeds: the dots lap the outer ring (60s), the teal circles the inner
+  /* Closing panel: its decoration loops like the hero's figure, at the same speeds: the dots lap the outer ring (60s), the teal circles the inner
      one the other way (80s), the disc drifts on a 24px circle (24s). --q spaces the copies a quarter lap apart. */
   html.v2-motion:not([data-a11y-motion]) [data-panel-orbit] { --ocx: calc(var(--o-x) + var(--o-s) / 2); --ocy: calc(var(--o-y) + var(--o-s) / 2); --px: var(--p-x); --py: var(--p-y); --ps: var(--p-s); --tx: var(--t-x); --ty: var(--t-y); --ts: var(--t-s); }
   @media (max-width: 63.99rem) {
@@ -139,8 +115,8 @@
     ):hover:not(:disabled) { scale: 0.98; --v2-hover-tint: color-mix(in srgb, currentColor 12%, transparent); }
     /* Outline buttons (the outline variant and the call buttons) skip the grey wash: their fill stays, the text and
        icon lighten instead (Amit, 2026-12-14). !important because the shared button rule above carries an id in its list. */
-    html.v2-motion:not([data-a11y-motion]) :is(.btn:is(.outline, .call), .address-button, [data-cta-panel] .call) { transition: scale 200ms ease, color 200ms ease !important; }
-    html.v2-motion:not([data-a11y-motion]) :is(.btn:is(.outline, .call), .address-button, [data-cta-panel] .call):hover {
+    html.v2-motion:not([data-a11y-motion]) :is(.btn:is(.outline, .call), .address-button, .pill:is(.call, .mail), [data-cta-panel] .call) { transition: scale 200ms ease, color 200ms ease !important; }
+    html.v2-motion:not([data-a11y-motion]) :is(.btn:is(.outline, .call), .address-button, .pill:is(.call, .mail), [data-cta-panel] .call):hover {
       --v2-hover-tint: transparent !important; color: color-mix(in srgb, var(--v2-navy) 65%, white) !important;
     }
     /* Treatment and guide cards take the buttons' hover shrink, without the tint (Amit, 2026-12-14). */

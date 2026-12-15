@@ -69,8 +69,16 @@ for (const v of VIEWS) {
         await expect(shown(page, 'head.label-text')).toHaveText(guide ? L.guideLabel : L.surgeryLabel);
         await expect(shown(page, 'head.back')).toHaveAttribute('href', /\/services\/$/);
         await expect(shown(page, 'faq.item')).toHaveCount(topic.faq.length);
-        // The first question starts open.
-        if (topic.faq.length) await expect(shown(page, 'faq.answer')).toHaveCount(1);
+        // Every question starts closed and one opens at a time, as on the home page (decision 72).
+        const open = page.locator('[data-duet="faq.item"][open]');
+        await expect(open).toHaveCount(0);
+        if (topic.faq.length > 1) {
+          for (const i of [0, 1]) {
+            await shown(page, 'faq.row').nth(i).click();
+            await expect(open).toHaveCount(1);
+            await expect(shown(page, 'faq.item').nth(i)).toHaveAttribute('open', '');
+          }
+        }
         // Guides close with their own question; surgeries with the clinic's standard text.
         await expect(shown(page, 'closing.title')).toHaveText(guide ? he.guidesClosing.title : he.journey.ctaTitle);
       });

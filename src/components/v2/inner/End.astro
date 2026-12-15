@@ -9,8 +9,8 @@ import type { InnerEnd } from '../../../templates/v2/types';
 interface Props { end: InnerEnd }
 const { end } = Astro.props;
 ---
-<div class="end" data-duet="end" data-reveal>
-  <div class="end-content" data-duet="end.content">
+<div class="end" data-duet="end">
+  <div class="end-content" data-duet="end.content" data-reveal-kids>
     {end.email && (
       <p class="email" data-duet="end.email">
         <Mail className="email-icon" aria-hidden="true" {...{ 'data-duet': 'end.email-icon' }} />

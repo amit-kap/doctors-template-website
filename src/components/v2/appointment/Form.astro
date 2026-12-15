@@ -27,12 +27,12 @@ const subjects = [...t.services.map((s) => s.title), a.serviceOther];
   data-msg-error={a.error}
   data-msg-summary={a.errorsSummary}
   data-msg-mail={a.openingMail}
-  data-duet="form"
+  data-duet="form" data-seq
 >
   <div class="live" data-summary aria-live="polite"></div>
-  <p class="required" data-duet="form.required"><span class="req" aria-hidden="true">* </span>{a.required}</p>
+  <p class="required" data-duet="form.required" data-reveal><span class="req" aria-hidden="true">* </span>{a.required}</p>
 
-  <div class="grid" data-duet="form.grid">
+  <div class="grid" data-duet="form.grid" data-reveal-kids>
     <div class="field" data-duet="form.field">
       <label class="label" for="f-name" data-duet="form.label">{a.name}<span class="req" aria-hidden="true"> *</span></label>
       <input class="input" id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err" data-err={a.errName} data-duet="form.input" />
@@ -46,7 +46,7 @@ const subjects = [...t.services.map((s) => s.title), a.serviceOther];
     </div>
   </div>
 
-  <fieldset class="field choices" data-duet="form.field">
+  <fieldset class="field choices" data-duet="form.field" data-reveal>
     <legend class="label" data-duet="form.label">{a.preferred}</legend>
     <div class="pills" data-duet="form.choices">
       {a.preferredOptions.map((o, i) => (
@@ -58,7 +58,7 @@ const subjects = [...t.services.map((s) => s.title), a.serviceOther];
     </div>
   </fieldset>
 
-  <div class="field" data-duet="form.field">
+  <div class="field" data-duet="form.field" data-reveal>
     <label class="label" for="f-service" data-duet="form.label">{a.service}</label>
     <div class="select" data-duet="form.select">
       <span class="select-value" aria-hidden="true" data-select-value data-duet="form.select-value">{subjects[0]}</span>
@@ -69,12 +69,12 @@ const subjects = [...t.services.map((s) => s.title), a.serviceOther];
     </div>
   </div>
 
-  <p class="notice" data-duet="form.notice">
+  <p class="notice" data-duet="form.notice" data-reveal>
     <Lock className="notice-icon" aria-hidden="true" {...{ 'data-duet': 'form.notice-icon' }} />
     <span data-duet="form.notice-text">{a.privacyNotice}</span>
   </p>
 
-  <div class="consent" data-duet="form.consent">
+  <div class="consent" data-duet="form.consent" data-reveal>
     <div class="consent-row" data-duet="form.consent-row">
       <span class="check">
         <input class="checkbox" id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-err" data-err={a.errConsent} data-duet="form.checkbox" />
@@ -92,7 +92,7 @@ const subjects = [...t.services.map((s) => s.title), a.serviceOther];
   </div>
 
   <div class="live" data-result aria-live="polite" tabindex="-1"></div>
-  <button class="submit" type="submit" data-duet="form.submit">
+  <button class="submit" type="submit" data-duet="form.submit" data-reveal>
     <span data-submit-label data-duet="form.submit-label">{a.submit}</span>
     <ArrowLeft className="submit-icon" aria-hidden="true" {...{ 'data-duet': 'form.submit-icon' }} />
   </button>
@@ -138,7 +138,7 @@ const subjects = [...t.services.map((s) => s.title), a.serviceOther];
 
   .notice { display: flex; align-items: flex-start; gap: 0.75rem; margin: 0; padding: 1rem 1.25rem; border-radius: var(--v2-r-xs); background: var(--v2-mint); color: var(--v2-navy); font-size: 0.9375rem; line-height: 1.5rem; }
   .notice span { flex: 1; }
-  .notice :global(.notice-icon) { flex-shrink: 0; inline-size: 1.25rem; block-size: 1.25rem; margin-block-start: 2px; color: var(--v2-whatsapp); }
+  .notice :global(.notice-icon) { flex-shrink: 0; inline-size: 1.25rem; block-size: 1.25rem; margin-block-start: 2px; color: var(--v2-success); }
 
   .consent { display: flex; flex-direction: column; gap: 0.5rem; }
   .consent-row { display: flex; align-items: flex-start; gap: 0.75rem; }
@@ -161,12 +161,11 @@ const subjects = [...t.services.map((s) => s.title), a.serviceOther];
   .msg p { flex: 1; margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.5rem; }
   .msg :global(.msg-icon) { flex-shrink: 0; inline-size: 1.25rem; block-size: 1.25rem; margin-block-start: 2px; }
   .msg.error :global(.msg-icon) { color: var(--v2-error); }
-  .msg.success :global(.msg-icon) { color: var(--v2-whatsapp); }
+  .msg.success :global(.msg-icon) { color: var(--v2-success); }
 
-  .submit { display: flex; align-items: center; justify-content: center; gap: 0.75rem; box-sizing: border-box; inline-size: 100%; block-size: 3.5rem; padding: 0 1.75rem; border: 0; border-radius: var(--v2-r-pill); background: var(--v2-navy); color: var(--v2-white); font: inherit; font-size: 1.125rem; font-weight: 700; line-height: 1.5rem; cursor: pointer; }
+  .submit { display: flex; align-items: center; justify-content: center; gap: 0.75rem; box-sizing: border-box; inline-size: 100%; block-size: 3.5rem; padding: 0 1.75rem; border: 0; border-radius: var(--v2-r-pill); background: var(--v2-navy); color: var(--v2-white); font: inherit; font-size: 1.0625rem; font-weight: 700; line-height: 1.5rem; cursor: pointer; }
   .submit :global(.submit-icon) { flex-shrink: 0; inline-size: 1.25rem; block-size: 1.25rem; }
   :global([dir='ltr']) .submit :global(.submit-icon) { transform: scaleX(-1); }
-  .submit:hover { background: var(--v2-body); }
   .submit:focus-visible { outline: 3px solid var(--v2-navy); outline-offset: 3px; }
   .submit:disabled { background: var(--v2-disabled); cursor: default; }
   .submit[hidden] { display: none; }
@@ -177,7 +176,7 @@ const subjects = [...t.services.map((s) => s.title), a.serviceOther];
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
     .choice { inline-size: auto; }
     .choice-box { block-size: 3.5rem; }
-    .submit { inline-size: auto; align-self: flex-start; }
+    .submit { inline-size: auto; align-self: flex-start; font-size: 1.125rem; }
   }
   @media (forced-colors: active) {
     .input, .select, .choice-box, .checkbox { border: 1px solid CanvasText; }

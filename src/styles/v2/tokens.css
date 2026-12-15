@@ -33,6 +33,7 @@
   --v2-navy-line: #C5D0E8;
 
   /* Function */
+  --v2-success: #1E7B5E; /* check and lock icons on mint; the WhatsApp green is for WhatsApp only */
   --v2-whatsapp: #25D467;
   --v2-field-border: #7A84A6;
   --v2-error: #B42318;

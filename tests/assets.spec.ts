@@ -49,6 +49,12 @@ for (const route of ROUTES) {
         .filter((s) => {
           if (s.classList.contains('lucide')) return false; // Lucide
           if (s.parentElement?.closest('.animal')) return false; // the ten animal icons
+          // The two brand marks the client approved as the exceptions to "Lucide only" (decisions #63, and WhatsApp before it):
+          // WhatsAppIcon.astro (viewBox 2 2 20 20, one evenodd path) and WazeIcon.astro (viewBox 0 0 554 554). Decorative.
+          const vb = s.getAttribute('viewBox');
+          const decorative = s.getAttribute('aria-hidden') === 'true';
+          if (decorative && vb === '2 2 20 20' && s.querySelectorAll('path').length === 1 && s.querySelector('path[fill-rule="evenodd"]')) return false; // WhatsApp
+          if (decorative && vb === '0 0 554 554' && s.getAttribute('fill') === 'currentColor' && s.querySelectorAll('circle').length === 3) return false; // Waze
           const hidden = s.closest('[aria-hidden="true"]') !== null;
           const kit = s.matches('.orbit, [data-visit] svg, [data-kit]');
           return !(hidden && kit); // graphic kit shapes, decorative only

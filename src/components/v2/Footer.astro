@@ -142,7 +142,7 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
   .dock-row .fine { grid-area: fine; }
   .badge { grid-area: badge; justify-self: start; max-inline-size: 100%; padding-inline-start: 0.25rem; }
   .spot-contact { grid-area: spot; display: block; inline-size: var(--v2-fab); block-size: 2.5rem; }
-  .badge-text { display: flex; flex-direction: column; inline-size: 11.25rem; flex-shrink: 1; min-inline-size: 0; }
+  .badge-text { display: flex; flex-direction: column; inline-size: min(11.25rem, 100%); }
   .badge-title { font-size: 0.9375rem; line-height: 1.375rem; font-weight: 700; color: var(--v2-navy); }
   .badge-detail { font-size: 0.8125rem; line-height: 1.25rem; font-weight: 400; color: var(--v2-muted); }
 

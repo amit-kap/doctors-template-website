@@ -202,6 +202,7 @@ html[data-a11y-contrast][data-a11y-contrast] {
   --v2-teal: oklch(92% 0.18 100) !important;
   --v2-lilac-accent: oklch(92% 0.18 100) !important;
   --v2-whatsapp: white !important;
+  --v2-success: white !important;
   --v2-error: oklch(75% 0.17 25) !important;
   --v2-disabled: oklch(70% 0 none) !important;
   --v2-shadow-fab: none !important;

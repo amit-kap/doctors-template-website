@@ -32,14 +32,14 @@ const wa = whatsappHref();
 </div>
 
 <style>
+  /* The same buttons as the hero (Amit, 2026-12-15): 2px navy border, 20px icons, cream on green; the e-mail pill follows the call button. */
   .pills { display: flex; flex-direction: column; gap: 0.75rem; inline-size: 100%; margin-block-start: 1.5rem; }
   .pair { display: flex; gap: 0.75rem; inline-size: 100%; }
-  .pill { display: flex; flex: 1; align-items: center; justify-content: center; gap: 0.5rem; box-sizing: border-box; block-size: 3.25rem; border: 1px solid var(--v2-hairline); border-radius: var(--v2-r-pill); background: var(--v2-white); color: var(--v2-navy); text-decoration: none; }
-  .pill.wa { border: 0; background: var(--v2-whatsapp); color: var(--v2-white); }
-  .pill :global(.pill-icon) { flex-shrink: 0; inline-size: 1.125rem; block-size: 1.125rem; }
+  .pill { display: flex; flex: 1; align-items: center; justify-content: center; gap: 0.5rem; box-sizing: border-box; block-size: 3.25rem; border: 2px solid var(--v2-navy); border-radius: var(--v2-r-pill); background: var(--v2-white); color: var(--v2-navy); text-decoration: none; }
+  .pill.wa { border: 0; background: var(--v2-whatsapp); color: var(--v2-cream); }
+  .pill :global(.pill-icon) { flex-shrink: 0; inline-size: 1.25rem; block-size: 1.25rem; }
   .pill-text { font-size: 1rem; font-weight: 700; line-height: 1.5rem; }
   .mail { flex: none; inline-size: 100%; }
-  .pill:hover { text-decoration: underline; }
   .pill:focus-visible { outline: 3px solid var(--v2-navy); outline-offset: 3px; }
   .wa:focus-visible { outline-color: var(--v2-whatsapp); }
   @media (min-width: 64rem) {
@@ -47,8 +47,7 @@ const wa = whatsappHref();
     .pair { display: contents; }
     .pill { flex: none; block-size: 3.5rem; padding-inline: 1.5rem; }
     .mail { inline-size: auto; }
-    .pill :global(.pill-icon) { inline-size: 1.25rem; block-size: 1.25rem; }
-    .pill-text { font-size: 1.0625rem; }
+    .pill-text { font-size: 1.125rem; }
   }
   @media (forced-colors: active) { .pill { border: 1px solid CanvasText; } }
 </style>

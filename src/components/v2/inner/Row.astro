@@ -6,24 +6,17 @@ import Blocks from './Blocks.astro';
 
 interface Props { ctx: Ctx; row: InnerRow; id: string }
 const { ctx, row, id } = Astro.props;
-/** A row of treatment cards reveals card by card, so its content block does not also rise (one entrance per container). */
-const hasCards = row.blocks.some((b) => b.type === 'cards');
 ---
-<section class:list={['row', { large: row.large }]} aria-labelledby={id} data-duet="row">
+<section class="row" aria-labelledby={id} data-duet="row">
   <h2 class="heading" id={id} data-duet="row.heading" data-reveal>{row.heading}</h2>
-  <div class="content" data-duet="row.content" data-reveal={hasCards ? undefined : ''}><Blocks ctx={ctx} blocks={row.blocks} /></div>
+  <div class="content" data-duet="row.content" data-reveal-kids><Blocks ctx={ctx} blocks={row.blocks} /></div>
 </section>
 
 <style>
   .row { display: flex; flex-direction: column; gap: 1rem; padding-block: 2.5rem; border-block-start: 1px solid var(--v2-hairline); }
   .heading { margin: 0; color: var(--v2-navy); font-size: 1.625rem; font-weight: 700; line-height: 2.125rem; letter-spacing: var(--v2-tight); overflow-wrap: anywhere; }
   .content { display: flex; flex-direction: column; gap: 1rem; min-inline-size: 0; }
-  /* Phone: a large heading with the content 28px under it (the appointment page's questions). */
-  .row.large { gap: 1.75rem; padding-block-end: 0; padding-inline: 0.5rem; }
-  .row.large .heading { align-self: flex-start; padding-inline: 0; font-size: 2.25rem; line-height: 2.75rem; letter-spacing: var(--v2-tighter); }
   @media (min-width: 64rem) {
-    .row.large { gap: clamp(2rem, 5.55vw, 5rem); padding-block-end: 3.5rem; padding-inline: 0; }
-    .row.large .heading { align-self: auto; font-size: 2rem; line-height: 2.5rem; letter-spacing: var(--v2-tight); }
     .row { flex-direction: row; align-items: flex-start; justify-content: space-between; gap: clamp(2rem, 5.55vw, 5rem); padding-block: 3.5rem; }
     .heading { flex-shrink: 0; inline-size: clamp(13rem, 22.22vw, 20rem); font-size: 2rem; line-height: 2.5rem; }
     .content { flex: 1; gap: 1.25rem; }

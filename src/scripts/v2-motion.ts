@@ -46,78 +46,47 @@ if (root.classList.contains('v2-motion') && allowed.matches) {
     scrub(p, 0.9, 0.3, (v) => p.style.setProperty('--p', String(v)));
   });
 
-  /* Timeline: line and dots follow the scroll. On desktop the section pins with the timeline at the middle of the screen
-     and one screen-height of scroll drives it from start to end before the page moves on (Amit, 2026-12-14). */
-  const wide = matchMedia('(min-width: 64rem)');
-  $$('[data-timeline]').forEach((tl) => {
-    const items = Array.from(tl.querySelectorAll<HTMLElement>('.item'));
-    const set = (v: number) => {
-      tl.style.setProperty('--p', String(v));
-      items.forEach((it, i) => it.toggleAttribute('data-in', v > 0 && v >= i / Math.max(1, items.length - 1) - 0.001));
-    };
-    const sec = tl.closest<HTMLElement>('[data-pin]');
-    const panel = sec?.querySelector<HTMLElement>('.panel');
-    let pinTop = 0;
-    const layout = () => {
-      if (!sec || !panel) return false;
-      const pin = on() && wide.matches;
-      sec.toggleAttribute('data-pinned', pin);
-      if (!pin) return false;
-      const vh = innerHeight;
-      const tlMid = tl.getBoundingClientRect().top - panel.getBoundingClientRect().top + tl.offsetHeight / 2;
-      // The whole panel centred when it fits the screen, else the timeline centred.
-      pinTop = panel.offsetHeight <= vh ? (vh - panel.offsetHeight) / 2 : vh / 2 - tlMid;
-      sec.style.setProperty('--pin-top', `${pinTop}px`);
-      // One screen-height drives the timeline, then half a screen more holds it complete before release (Amit, 2026-12-14).
-      sec.style.setProperty('--pin-d', `${vh * 1.5}px`);
-      return true;
-    };
-    let pinned = layout();
-    addEventListener('resize', () => { pinned = layout(); });
-    new MutationObserver(() => { pinned = layout(); }).observe(root, { attributes: true, attributeFilter: ['data-a11y-motion'] });
-    scrub(tl, 0.9, 0.45, (v) => { if (!pinned) set(v); });
-    visits.push(() => {
-      if (!pinned || !sec) return;
-      // Pinned travel so far: how far the panel's natural top has gone above its pinned top.
-      const natural = sec.getBoundingClientRect().top + parseFloat(getComputedStyle(sec).paddingTop);
-      set(clamp((pinTop - natural) / innerHeight));
-    });
-  });
-
   /* Figure loops (T65): they pause while their figure is off screen. */
   const loops = new IntersectionObserver((es) => es.forEach((e) => e.target.toggleAttribute('data-off', !e.isIntersecting)));
   $$('[data-orbit-motion], [data-cta-panel]').forEach((f) => loops.observe(f));
 
-  /* Closing panel: its copy comes in once a quarter of the panel shows; it grows with the scroll. */
-  const panels = new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
-    e.target.classList.add('in'); panels.unobserve(e.target);
-  }), { threshold: 0.25 });
-  $$('[data-cta-panel]').forEach((panel) => panels.observe(panel));
-  $$('[data-cta-panel]').forEach((panel) => scrub(panel, 1, 0.5, (v) => panel.style.setProperty('--p', String(v))));
-
-  /* ---- Enter the screen: reveal (section blocks, cards, bubbles, page tops, footer) and the map wipe. ---- */
-  const io = new IntersectionObserver((entries) => {
+  /* ---- Section reveal (Amit, 2026-12-15): the background, then its elements one after another from top to bottom. ---- */
+  const AFTER_BACKGROUND = 250, BETWEEN = 150;
+  const free = new Map<Element, number>(); // per section (and visit step): when its next element may start
+  const pending = new Set<HTMLElement>();
+  const reveal = (entries: IntersectionObserverEntry[], io: IntersectionObserver) => {
     // An element with no box yet (first layout not done) is not "on screen": wait for the next change.
     const entering = entries.filter((e) => e.boundingClientRect.height > 0 && (e.isIntersecting || e.boundingClientRect.top < 0));
-    entering.sort((a, b) => (a.target.compareDocumentPosition(b.target) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
-    // Each section staggers its own blocks 60ms apart (heading, then body), sections entering together start together,
-    // the eighth and later arrive with the seventh, and blocks already scrolled past (a jump) come in at once.
-    const count = new Map<Element, number>();
+    // Page order, which reads top to bottom in every section. In a visit step and an inner page's top the drawn order differs by screen, so the highest goes first.
+    entering.sort((a, b) => {
+      const box = a.target.closest('[data-step], header');
+      const byTop = box && box === b.target.closest('[data-step], header') ? Math.round(a.boundingClientRect.top - b.boundingClientRect.top) : 0;
+      return byTop || (a.target.compareDocumentPosition(b.target) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+    });
+    let turn = 0; // sections that enter together play one after another
     entering.forEach((e) => {
       const el = e.target as HTMLElement;
-      io.unobserve(el);
-      if (el.hasAttribute('data-map')) { el.addEventListener('transitionend', () => el.classList.add('done'), { once: true }); }
-      else {
-        const sec = el.closest('section, header, footer') ?? document.body;
-        const k = count.get(sec) ?? 0;
-        count.set(sec, k + 1);
-        el.style.transitionDelay = e.isIntersecting ? `${Math.min(k, 6) * 60}ms` : '0ms';
-      }
+      io.unobserve(el); pending.delete(el);
+      const sec = el.closest('[data-step], section, header, footer') ?? document.body; // each visit step has its own sequence
+      const now = performance.now();
+      // Already scrolled past (a jump down the page): comes in at once.
+      const start = e.isIntersecting ? Math.max(now, free.get(sec) ?? 0, turn) : now;
+      if (e.isIntersecting) { turn = start + (el.hasAttribute('data-seq') ? AFTER_BACKGROUND : BETWEEN); free.set(sec, turn); }
+      el.style.animationDelay = `${Math.round(start - now)}ms`;
+      el.addEventListener('animationend', function end(ev) {
+        if (ev.target !== el || ev.animationName !== 'v2-reveal') return;
+        el.removeEventListener('animationend', end);
+        el.classList.add('done'); el.style.animationDelay = '';
+        queue(); // the visit path measures badges and photos that have just settled
+      });
       el.classList.add('in');
     });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  $$('[data-reveal], [data-reveal-kids] > *, [data-map]').forEach((el) => io.observe(el));
+    // A fast scroll can pass an element between two frames, without the observer seeing it: show those at once.
+    if (entering.length) pending.forEach((el) => { if (el.offsetHeight > 0 && el.getBoundingClientRect().bottom < 0) { pending.delete(el); el.classList.add('in', 'done'); } });
+  };
+  const io = new IntersectionObserver(reveal, { rootMargin: '0px 0px -12% 0px' });
+  const ioEnd = new IntersectionObserver(reveal); // the footer ends the page, so it cannot rise past a margin
+  $$('[data-seq], [data-reveal], [data-reveal-kids] > :not([data-reveal-kids]:not([data-seq])), [data-cta-panel] > :not(.decor, .sr-only)').forEach((el) => { pending.add(el); (el.closest('footer') ? ioEnd : io).observe(el); });
 
   /* ---- Visit path: the dotted line fills and the marker travels with the scroll. ---- */
   type Mode = { svg: SVGSVGElement; path: SVGPathElement; vbY: number; vbH: number; endX: number; endY: number; total: number; clip: SVGRectElement; cap?: boolean };
@@ -160,7 +129,7 @@ if (root.classList.contains('v2-motion') && allowed.matches) {
       if (!on() || !m) {
         marker.style.transform = '';
         reset(modes.wide); reset(modes.narrow);
-        steps.forEach((s, i) => { s.dataset.state = drawn[i]; s.classList.add('in'); });
+        steps.forEach((s, i) => { s.dataset.state = drawn[i]; });
         cur = null;
         return;
       }
@@ -196,7 +165,6 @@ if (root.classList.contains('v2-motion') && allowed.matches) {
         photo.style.setProperty('--by', `${by}px`);
         photo.style.setProperty('--br', `${Math.ceil(Math.hypot(Math.max(bx, p.width - bx), Math.max(by, p.height - by)))}px`);
         s.toggleAttribute('data-shown', done && p.top + p.height / 2 < innerHeight * 0.85);
-        if (s.getBoundingClientRect().top < innerHeight * 0.75) s.classList.add('in');
       });
     };
     visits.push(update);
