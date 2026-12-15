@@ -187,7 +187,7 @@ export function appointmentPage(ctx: Ctx): InnerPage {
           address: `${t.address.street}, ${t.address.city}`,
           notes: t.address.notes || undefined,
           actions: [
-            { label: t.ui.openWaze, href: wazeHref(), icon: 'navigation', newWindow: t.ui.newWindow },
+            { label: t.ui.openWaze, href: wazeHref(), icon: 'waze', newWindow: t.ui.newWindow },
             { label: t.ui.openMaps, href: mapsHref(), icon: 'map-pin', newWindow: t.ui.newWindow },
           ],
         }],

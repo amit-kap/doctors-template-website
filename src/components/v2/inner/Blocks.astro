@@ -3,7 +3,8 @@
  * The block types of the inner layout's content column. One element per drawn block type, same markup
  * on phone and desktop; the phone cuts are CSS (below 64rem).
  */
-import { Accessibility, ArrowLeft, Check, Navigation, Mail, MapPin, Minus, Phone, Plus, Quote, UserRound, X } from 'lucide-react';
+import { Accessibility, ArrowLeft, Check, Mail, MapPin, Minus, Phone, Plus, Quote, UserRound, X } from 'lucide-react';
+import WazeIcon from '../../WazeIcon.astro';
 import { latin, type Ctx } from '../../../i18n';
 import Img from '../../Img.astro';
 import Form from '../appointment/Form.astro';
@@ -17,7 +18,7 @@ const { lang, t } = ctx;
 const DOTS = ['sky', 'coral', 'teal', 'lilac-accent'];
 const TERM_TINTS = ['sky-tint', 'peach', 'mint', 'lilac'];
 const FOCUS: Record<string, string> = { 'conference-2021': '50% 20%', 'conference-lecture': '50% 20%', 'microtia-lecture': '50% 40%' };
-const NAV_ICONS = { navigation: Navigation, 'map-pin': MapPin };
+const NAV_ICONS = { waze: WazeIcon, 'map-pin': MapPin };
 const CONTACT_ICONS = { 'user-round': UserRound, phone: Phone, mail: Mail, 'map-pin': MapPin };
 const html = (text: string, lead?: string) => (lead ? `<strong>${latin(lead, lang)}:</strong> ` : '') + latin(text, lang);
 ---
@@ -268,9 +269,9 @@ const html = (text: string, lead?: string) => (lead ? `<strong>${latin(lead, lan
   .address-text { margin: 0; color: var(--v2-navy); font-size: 1.25rem; font-weight: 700; line-height: 1.875rem; }
   .address-notes { margin: 0.75rem 0 0; color: var(--v2-body); font-size: 0.9375rem; line-height: 1.625rem; }
   .address-actions { display: flex; flex-direction: column; gap: 0.75rem; inline-size: 100%; margin-block-start: 1.5rem; }
-  .address-button { display: flex; align-items: center; justify-content: center; gap: 0.5rem; box-sizing: border-box; block-size: 3rem; padding: 0 1.25rem; border: 2px solid var(--v2-navy); border-radius: var(--v2-r-pill); color: var(--v2-navy); font-size: 1rem; font-weight: 700; line-height: 1.5rem; text-decoration: none; }
+  /* Same measures as the home page's outline button (Amit, 2026-12-15). */
+  .address-button { display: flex; align-items: center; justify-content: center; gap: 0.75rem; box-sizing: border-box; block-size: 3.25rem; padding: 0 1.25rem; border: 2px solid var(--v2-navy); border-radius: var(--v2-r-pill); color: var(--v2-navy); font-size: 1rem; font-weight: 700; line-height: 1.5rem; text-decoration: none; }
   .address :global(.address-icon) { flex-shrink: 0; inline-size: 1.125rem; block-size: 1.125rem; }
-  .address-button:hover { background: var(--v2-sky-tint); }
   .address-button:focus-visible { outline: 3px solid var(--v2-navy); outline-offset: 3px; }
 
   .book-external { display: flex; align-items: center; justify-content: center; gap: 0.75rem; box-sizing: border-box; block-size: 3.5rem; padding: 0 1.75rem; border-radius: var(--v2-r-pill); background: var(--v2-navy); color: var(--v2-white); font-size: 1.125rem; font-weight: 700; line-height: 1.5rem; text-decoration: none; }
@@ -289,9 +290,11 @@ const html = (text: string, lead?: string) => (lead ? `<strong>${latin(lead, lan
   .faq-row::-webkit-details-marker { display: none; }
   .faq-row:focus-visible { outline: 3px solid var(--v2-navy); outline-offset: 4px; border-radius: 0.5rem; }
   .faq-q { flex: 1; color: var(--v2-navy); font-size: 1.0625rem; font-weight: 700; line-height: 1.625rem; }
-  .faq-toggle { display: flex; align-items: center; justify-content: center; flex-shrink: 0; inline-size: 2.25rem; block-size: 2.25rem; border-radius: var(--v2-r-pill); background: var(--v2-navy); color: var(--v2-white); }
+  .faq-toggle { position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0; inline-size: 2.25rem; block-size: 2.25rem; border-radius: var(--v2-r-pill); background: var(--v2-navy); color: var(--v2-white); }
   .faq-toggle :global(svg) { flex-shrink: 0; inline-size: 1.125rem; block-size: 1.125rem; }
-  .faq-item[open] :global(.t-plus), .faq-item:not([open]) :global(.t-minus) { display: none; }
+  .faq-toggle :global(.t-minus) { position: absolute; opacity: 0; visibility: hidden; transform: rotate(-90deg); }
+  .faq-item[open]:not([data-closing]) :global(.t-plus) { opacity: 0; visibility: hidden; transform: rotate(90deg); }
+  .faq-item[open]:not([data-closing]) :global(.t-minus) { opacity: 1; visibility: visible; transform: none; }
   .faq-a { display: flex; margin-block-start: 0.5rem; flex-direction: column; gap: 0.75rem; max-inline-size: 40rem; color: var(--v2-body); font-size: 1rem; line-height: 1.75rem; }
   .faq-a p { margin: 0; }
   .faq-li { position: relative; padding-inline-start: 1.25rem; }
@@ -341,8 +344,9 @@ const html = (text: string, lead?: string) => (lead ? `<strong>${latin(lead, lan
     .address { padding: 2.5rem; border-radius: var(--v2-r-card); }
     .address-text { font-size: 1.5rem; line-height: 2.25rem; }
     .address-notes { max-inline-size: 37.5rem; font-size: 1rem; line-height: 1.75rem; }
-    .address-actions { flex-direction: row; inline-size: auto; }
-    .address-button { padding: 0 1.25rem; }
+    .address-actions { flex-flow: row wrap; inline-size: auto; }
+    .address-button { block-size: 3.5rem; padding: 0 1.75rem; font-size: 1.125rem; }
+    .address :global(.address-icon) { inline-size: 1.25rem; block-size: 1.25rem; }
     .book-external { align-self: flex-start; }
     .faq.navy .faq-toggle { background: var(--v2-navy); color: var(--v2-white); }
     .faq.navy .faq-a { max-inline-size: 37.5rem; }
@@ -351,7 +355,7 @@ const html = (text: string, lead?: string) => (lead ? `<strong>${latin(lead, lan
     .faq-row { gap: 1.5rem; }
     .faq-q { flex: 0 1 auto; font-size: 1.25rem; line-height: 2rem; }
     .faq-toggle { inline-size: 2.5rem; block-size: 2.5rem; background: var(--v2-sky-tint); color: var(--v2-navy); }
-    .faq-item[open] .faq-toggle { background: var(--v2-navy); color: var(--v2-white); }
+    .faq-item[open]:not([data-closing]) .faq-toggle { background: var(--v2-navy); color: var(--v2-white); }
     .faq-a { font-size: 1.125rem; line-height: 2rem; }
     .timeline { gap: 1.5rem; padding: 2rem; border-radius: var(--v2-r-m); }
     .tl-item { flex-direction: row; gap: 1.5rem; padding-inline-start: 0; }

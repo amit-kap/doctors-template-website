@@ -37,7 +37,7 @@ export type InnerBlock =
   /** A primary link to the clinic's own booking system (replaces the form). */
   | { type: 'book-external'; label: string; href: string; newWindow: string }
   /** Address card: the address, directions and two navigation buttons. */
-  | { type: 'address'; address: string; notes?: string; actions: { label: string; href: string; icon: 'navigation' | 'map-pin'; newWindow: string }[] }
+  | { type: 'address'; address: string; notes?: string; actions: { label: string; href: string; icon: 'waze' | 'map-pin'; newWindow: string }[] }
   /** A primary button that opens the accessibility menu. */
   | { type: 'a11y-button'; label: string };
 

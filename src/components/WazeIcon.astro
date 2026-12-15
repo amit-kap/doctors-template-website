@@ -1,0 +1,16 @@
+---
+/**
+ * Waze mark, traced from the logo Amit supplied (2026-12-15). Lucide has no brand icons, so this one stays inline.
+ * Decorative: the label lives in the surrounding text. Takes the same class and data attributes as a Lucide icon.
+ */
+interface Props { class?: string; className?: string; [attr: string]: unknown }
+const { class: cls, className, ...rest } = Astro.props;
+---
+<svg class={cls ?? className} viewBox="0 0 554 554" width="24" height="24" aria-hidden="true" focusable="false" fill="currentColor" {...rest}>
+  <path fill="none" stroke="currentColor" stroke-width="27" stroke-linecap="round" stroke-linejoin="round" d="M248 484C335 484 383 479 425 455C497 412 540 335 540 250C538 115 435 13.5 302 13.5C183 13.5 70 115 70 250V285C70 325 45 343 14 345C30 391 70 435 115 459"/>
+  <path fill="none" stroke="currentColor" stroke-width="27" stroke-linecap="round" d="M245.5 290C287 364 380 364 420.5 290"/>
+  <circle cx="249.5" cy="193.5" r="27.5"/>
+  <circle cx="416" cy="193.5" r="27.5"/>
+  <circle cx="180" cy="484" r="69.5"/>
+  <path d="M305 498A70 70 0 1 0 438 459Z"/>
+</svg>

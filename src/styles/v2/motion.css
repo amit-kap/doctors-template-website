@@ -14,7 +14,6 @@
 @keyframes v2-photo { from { opacity: 0; transform: scale(0.96); } }
 @keyframes v2-wipe { from { transform: scaleX(0); } }
 @keyframes v2-pulse { 50% { transform: scale(1.14); } }
-@keyframes v2-icon { from { opacity: 0; transform: rotate(-90deg); } }
 @keyframes v2-turn { to { rotate: 360deg; } }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -83,8 +82,9 @@
   html.v2-motion:not([data-a11y-motion]) [data-timeline] .item:not([data-in]) :is(.item-title, .item-place) { opacity: 0; transform: translateY(0.5rem); }
   html.v2-motion:not([data-a11y-motion]) [data-timeline] .current[data-in] .tdot { animation: v2-pulse 1600ms ease-in-out 450ms 2; }
 
-  /* FAQ: the plus turns into a minus (the answer's height is animated by the script). */
-  html.v2-motion:not([data-a11y-motion]) [data-faq].touched summary svg { animation: v2-icon 200ms ease-out; }
+  /* FAQ: the plus turns into a minus and its circle changes colour, in step with the answer (its height is animated by the script). */
+  html.v2-motion[data-v2-ready]:not([data-a11y-motion]) [data-faq] summary :is(.toggle, .faq-toggle) { transition: background-color 300ms ease, color 300ms ease; }
+  html.v2-motion[data-v2-ready]:not([data-a11y-motion]) [data-faq] summary svg { transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1), opacity 300ms ease, visibility 300ms; }
 
   /* Map: wipes in from its start edge (the right in Hebrew). */
   html.v2-motion[data-v2-ready]:not([data-a11y-motion]) [data-map] { transition: clip-path 500ms ease-out; }
@@ -120,8 +120,8 @@
     ):hover:not(:disabled) { scale: 0.98; --v2-hover-tint: color-mix(in srgb, currentColor 12%, transparent); }
     /* Outline buttons (the outline variant and the hero's call button) skip the grey wash: their fill stays, the text and
        icon lighten instead (Amit, 2026-12-14). !important because the shared button rule above carries an id in its list. */
-    html.v2-motion:not([data-a11y-motion]) .btn:is(.outline, .call:not(.flat)) { transition: scale 200ms ease, color 200ms ease !important; }
-    html.v2-motion:not([data-a11y-motion]) .btn:is(.outline, .call:not(.flat)):hover {
+    html.v2-motion:not([data-a11y-motion]) :is(.btn:is(.outline, .call:not(.flat)), .address-button) { transition: scale 200ms ease, color 200ms ease !important; }
+    html.v2-motion:not([data-a11y-motion]) :is(.btn:is(.outline, .call:not(.flat)), .address-button):hover {
       --v2-hover-tint: transparent !important; color: color-mix(in srgb, var(--v2-navy) 65%, white) !important;
     }
     /* Treatment and guide cards take the buttons' hover shrink, without the tint (Amit, 2026-12-14). */

@@ -212,36 +212,52 @@ if (root.classList.contains('v2-motion') && allowed.matches) {
   new MutationObserver(queue).observe(root, { attributes: true, attributeFilter: ['data-a11y-motion', 'style'] });
   frame();
 
-  /* ---- FAQ: the answer's height eases open and closed (250ms). Native <details> stays the base. ---- */
+  /* ---- FAQ: the answer eases open and closed (300ms). Native <details> stays the base. ---- */
   $$('[data-faq]').forEach((faq) => {
-    faq.querySelectorAll('details').forEach((d) => {
+    /* Items that share a `name` open one at a time. The browser would shut the open one at once, so the script takes the names
+       over and closes it with the same easing (also when find-in-page opens an item). */
+    const closers = new Map<HTMLDetailsElement, () => void>();
+    const closeOthers = (d: HTMLDetailsElement) => { if (d.dataset.group) closers.forEach((close, o) => { if (o !== d && o.dataset.group === d.dataset.group) close(); }); };
+    faq.querySelectorAll<HTMLDetailsElement>('details[name]').forEach((d) => { d.dataset.group = d.name; d.removeAttribute('name'); });
+    faq.querySelectorAll<HTMLDetailsElement>('details').forEach((d) => {
       const summary = d.querySelector('summary');
       const body = Array.from(d.children).find((c) => c !== summary) as HTMLElement | undefined;
       if (!summary || !body) return;
       let anim: Animation | undefined;
       let closing = false;
-      const run = (from: number, to: number, done?: () => void) => {
+      const setClosing = (v: boolean) => { closing = v; d.toggleAttribute('data-closing', v); };
+      /* Height, the gap above and opacity move together; a reversed click carries on from where they are. */
+      type Frame = { height: string; marginTop: string; opacity: string };
+      const SHUT: Frame = { height: '0px', marginTop: '0px', opacity: '0' };
+      const look = (): Frame => { const c = getComputedStyle(body); return { height: `${body.getBoundingClientRect().height}px`, marginTop: c.marginTop, opacity: c.opacity }; };
+      const stop = () => { const a = anim; anim = undefined; a?.cancel(); };
+      const run = (from: Frame, to: Frame, done?: () => void) => {
         body.style.overflow = 'hidden';
-        anim = body.animate({ height: [`${from}px`, `${to}px`] }, { duration: 250, easing: 'ease' });
-        anim.onfinish = () => { body.style.overflow = ''; anim = undefined; done?.(); };
-        anim.oncancel = () => { body.style.overflow = ''; };
+        // Holds its last frame until `done` has run: the finish event can come a frame late, and a closing answer would flash open.
+        const a = body.animate([from, to] as unknown as Keyframe[], { duration: 300, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' });
+        anim = a;
+        a.onfinish = () => { if (anim !== a) return; anim = undefined; done?.(); a.cancel(); body.style.overflow = ''; };
       };
+      const close = () => {
+        if (!d.open || closing) return;
+        if (!on()) { d.open = false; return; }
+        const from = look();
+        stop();
+        setClosing(true);
+        run(from, SHUT, () => { d.open = false; setClosing(false); });
+      };
+      closers.set(d, close);
+      d.addEventListener('toggle', () => { if (d.open && !closing) closeOthers(d); });
       summary.addEventListener('click', (e) => {
         if (!on()) return;
         e.preventDefault();
-        faq.classList.add('touched');
-        const now = anim ? body.getBoundingClientRect().height : -1;
-        if (anim) { anim.cancel(); anim = undefined; }
-        if (!d.open || closing) {
-          closing = false;
-          d.open = true;
-          const full = body.getBoundingClientRect().height;
-          run(now >= 0 ? now : 0, full);
-        } else {
-          closing = true;
-          const full = body.getBoundingClientRect().height;
-          run(now >= 0 ? now : full, 0, () => { d.open = false; closing = false; });
-        }
+        if (d.open && !closing) { close(); return; }
+        const from = anim ? look() : SHUT;
+        stop();
+        setClosing(false);
+        d.open = true;
+        run(from, look());
+        closeOthers(d);
       });
     });
   });

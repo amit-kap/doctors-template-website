@@ -496,7 +496,7 @@ test.describe('credentials timeline', () => {
 
 test.describe('FAQ', () => {
   for (const route of ['/', '/surgery/tonsils/']) {
-    test(`${route}: the answer's height eases open and closed in 250ms, the plus turns into a minus`, async ({ browser }) => {
+    test(`${route}: the answer's height eases open and closed in 300ms, the plus turns into a minus`, async ({ browser }) => {
       const { ctx, page } = await open(browser, route);
       await page_waitFor(page);
       const item = '[data-faq] details:nth-child(2)';
@@ -506,10 +506,10 @@ test.describe('FAQ', () => {
       expect(await page.evaluate((s) => document.querySelector<HTMLDetailsElement>(s)!.open, item)).toBe(true);
       const body = `${item} > :not(summary)`;
       const t = await timing(page, body);
-      expect(t).toMatchObject({ duration: 250 });
-      const icon = await page.evaluate((s) => Array.from(document.querySelectorAll(`${s} summary svg`)).flatMap((v) => v.getAnimations()).map((a) => ({ name: (a as CSSAnimation).animationName, d: Number(a.effect!.getTiming().duration) })), item);
-      expect(icon).toEqual([{ name: 'v2-icon', d: 200 }]);
-      await freeze(page, body, 125);
+      expect(t).toMatchObject({ duration: 300 });
+      const icon = await page.evaluate((s) => document.querySelectorAll(`${s} summary svg`).length === 2 && Array.from(document.querySelectorAll(`${s} summary svg`)).every((v) => v.getAnimations().some((a) => (a as CSSTransition).transitionProperty === 'transform' && Number(a.effect!.getTiming().duration) === 300)), item);
+      expect(icon, 'plus and minus turn').toBe(true);
+      await freeze(page, body, 150);
       const mid = (await box(page, body)).h;
       await page.evaluate(() => document.getAnimations().forEach((a) => a.play()));
       await finishAll(page);
@@ -518,7 +518,7 @@ test.describe('FAQ', () => {
       expect(await page.evaluate((s) => document.querySelector<HTMLElement>(s)!.style.overflow, body)).toBe('');
       // Close again.
       await page.click(`${item} summary`);
-      expect(await timing(page, body)).toMatchObject({ duration: 250 });
+      expect(await timing(page, body)).toMatchObject({ duration: 300 });
       expect(await page.evaluate((s) => document.querySelector<HTMLDetailsElement>(s)!.open, item), 'stays open while it closes').toBe(true);
       await finishAll(page);
       expect(await page.evaluate((s) => document.querySelector<HTMLDetailsElement>(s)!.open, item)).toBe(false);
@@ -530,6 +530,20 @@ test.describe('FAQ', () => {
       await ctx.close();
     });
   }
+  test('home: all closed at first, and only one open at a time', async ({ browser }) => {
+    const opened = (page: Page) => page.evaluate(() => Array.from(document.querySelectorAll<HTMLDetailsElement>('[data-faq] details')).flatMap((d, i) => (d.open ? [i] : [])));
+    for (const o of [{}, { reduced: true }, { stopped: true }]) {
+      const { ctx, page } = await open(browser, '/', o);
+      await page.evaluate(() => document.querySelector('[data-faq]')!.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await finishAll(page);
+      expect(await opened(page)).toEqual([]);
+      for (const n of [0, 2, 1]) {
+        await page.click(`[data-faq] details:nth-child(${n + 1}) summary`);
+        await expect.poll(() => opened(page)).toEqual([n]);
+      }
+      await ctx.close();
+    }
+  });
   test('reduced motion: opens at once, nothing runs', async ({ browser }) => {
     for (const o of [{ reduced: true }, { stopped: true }]) {
       const { ctx, page } = await open(browser, '/', o);

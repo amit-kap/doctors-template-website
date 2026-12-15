@@ -20,8 +20,8 @@ const access = (Object.entries(site.accessibility.physical) as [keyof typeof lab
       <p class="address" data-duet="loc.address">{t.address.street}, {t.address.city}</p>
       {t.address.notes && <p class="notes" data-duet="loc.notes">{t.address.notes}</p>}
       <div class="nav" data-duet="loc.nav">
-        <Button variant="nav" icon="waze" href={wazeHref()} external extra={t.ui.newWindow} duet="loc.waze">{t.ui.openWaze}</Button>
-        <Button variant="nav" icon="pin" href={mapsHref()} external extra={t.ui.newWindow} duet="loc.maps">{t.ui.openMaps}</Button>
+        <Button variant="outline" icon="waze" href={wazeHref()} external extra={t.ui.newWindow} duet="loc.waze">{t.ui.openWaze}</Button>
+        <Button variant="outline" icon="pin" href={mapsHref()} external extra={t.ui.newWindow} duet="loc.maps">{t.ui.openMaps}</Button>
       </div>
     </div>
     <div class="map" data-duet="loc.map" data-map>
@@ -75,7 +75,7 @@ const access = (Object.entries(site.accessibility.physical) as [keyof typeof lab
     .title { margin-block-start: 1rem; font-size: 3.5rem; line-height: 4rem; }
     .address { margin-block-start: 2.5rem; font-size: 1.5rem; line-height: 2.25rem; }
     .notes { font-size: 1rem; line-height: 1.75rem; }
-    .nav { flex-direction: row; inline-size: auto; }
+    .nav { flex-flow: row wrap; inline-size: auto; }
     .map { grid-column: 2; grid-row: 1 / span 2; block-size: auto; min-block-size: 40rem; margin: 0; border-radius: 2.25rem; }
     .access { grid-column: 1; grid-row: 2; align-self: start; box-sizing: border-box; margin-block-start: 2.5rem; margin-block-end: 4rem; margin-inline-start: clamp(1.5rem, 5.556vw, 5rem); padding: 2rem 0 0; border-block-start: 1px solid var(--v2-hairline); gap: 1rem; }
     .access-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1.5rem; }
