@@ -103,7 +103,7 @@
     html.v2-motion:not([data-a11y-motion]) :is(
       .btn, .v2-header .book, .v2-header .menu-button, .v2-header .menu-call, .v2-header .menu-wa, .fab,
       .all-m, .pill, .submit, .book-external, .address-button, .a11y-button,
-      [data-cta-panel] :is(.primary, .call, .wa), [data-slot='button'], a[data-tone], #a11y-dialog button
+      [data-cta-panel] :is(.primary, .call, .wa), a[data-tone], #a11y-dialog button
     ) {
       transition: scale 200ms ease, --v2-hover-tint 200ms ease; will-change: scale; backface-visibility: hidden;
       background-image: linear-gradient(var(--v2-hover-tint), var(--v2-hover-tint));
@@ -111,7 +111,7 @@
     html.v2-motion:not([data-a11y-motion]) :is(
       .btn, .v2-header .book, .v2-header .menu-button, .v2-header .menu-call, .v2-header .menu-wa, .fab,
       .all-m, .pill, .submit, .book-external, .address-button, .a11y-button,
-      [data-cta-panel] :is(.primary, .call, .wa), [data-slot='button'], a[data-tone], #a11y-dialog button
+      [data-cta-panel] :is(.primary, .call, .wa), a[data-tone], #a11y-dialog button
     ):hover:not(:disabled) { scale: 0.98; --v2-hover-tint: color-mix(in srgb, currentColor 12%, transparent); }
     /* Outline buttons (the outline variant and the call buttons) skip the grey wash: their fill stays, the text and
        icon lighten instead (Amit, 2026-12-14). !important because the shared button rule above carries an id in its list. */

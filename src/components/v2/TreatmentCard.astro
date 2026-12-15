@@ -5,7 +5,7 @@
  *   layout "tall": home desktop (282 × 376 drawing), a row below 64rem.
  *   layout "row":  Treatment areas page, a row at every width.
  */
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from '@lucide/astro';
 import { CARD_ORBITS } from './kit/geometry';
 import Orbit from './kit/Orbit.astro';
 import AnimalIcon from './icons/AnimalIcon.astro';
@@ -37,11 +37,11 @@ const row = CARD_ORBITS.row;
     {link && layout === 'tall' && (
       <span class="more" data-duet={`${duet}.more`}>
         <span class="more-label" data-duet={`${duet}.more-label`}>{ctx.t.ui.readMore}</span>
-        {area.page && <ArrowLeft className="arrow-s" size={16} aria-hidden="true" {...{ 'data-duet': `${duet}.more-arrow` }} />}
+        {area.page && <ArrowLeft class="arrow-s" size={16} aria-hidden="true" {...{ 'data-duet': `${duet}.more-arrow` }} />}
       </span>
     )}
   </span>
-  {area.page && <ArrowLeft className="arrow-row" size={20} aria-hidden="true" {...{ 'data-duet': `${duet}.arrow` }} />}
+  {area.page && <ArrowLeft class="arrow-row" size={20} aria-hidden="true" {...{ 'data-duet': `${duet}.arrow` }} />}
 </Tag>
 
 <style>

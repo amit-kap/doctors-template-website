@@ -8,7 +8,7 @@
  * States: empty, focus, filled, errors (a summary on top and a message under each bad field),
  * sending (button greyed), sent (a message replaces the button), failed (a message, the button stays).
  */
-import { ArrowLeft, Check, ChevronDown, CircleAlert, CircleCheck, Lock } from 'lucide-react';
+import { ArrowLeft, Check, ChevronDown, CircleAlert, CircleCheck, Lock } from '@lucide/astro';
 import { site } from '../../../site.config';
 import { href, type Ctx } from '../../../i18n';
 
@@ -36,13 +36,13 @@ const subjects = [...t.services.map((s) => s.title), a.serviceOther];
     <div class="field" data-duet="form.field">
       <label class="label" for="f-name" data-duet="form.label">{a.name}<span class="req" aria-hidden="true"> *</span></label>
       <input class="input" id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err" data-err={a.errName} data-duet="form.input" />
-      <p class="err" id="f-name-err" hidden data-duet="form.error"><CircleAlert className="err-icon" aria-hidden="true" {...{ 'data-duet': 'form.error-icon' }} /><span data-err-text data-duet="form.error-text"></span></p>
+      <p class="err" id="f-name-err" hidden data-duet="form.error"><CircleAlert class="err-icon" aria-hidden="true" {...{ 'data-duet': 'form.error-icon' }} /><span data-err-text data-duet="form.error-text"></span></p>
     </div>
     <div class="field" data-duet="form.field">
       <label class="label" for="f-phone" data-duet="form.label">{a.phone}<span class="req" aria-hidden="true"> *</span></label>
       <input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required pattern="[0-9+\-\s\(\)]{9,}" aria-describedby="f-phone-hint f-phone-err" data-err={a.errPhone} data-duet="form.input" />
       <p class="hint" id="f-phone-hint" data-duet="form.hint">{a.phoneHint}</p>
-      <p class="err" id="f-phone-err" hidden data-duet="form.error"><CircleAlert className="err-icon" aria-hidden="true" {...{ 'data-duet': 'form.error-icon' }} /><span data-err-text data-duet="form.error-text"></span></p>
+      <p class="err" id="f-phone-err" hidden data-duet="form.error"><CircleAlert class="err-icon" aria-hidden="true" {...{ 'data-duet': 'form.error-icon' }} /><span data-err-text data-duet="form.error-text"></span></p>
     </div>
   </div>
 
@@ -62,7 +62,7 @@ const subjects = [...t.services.map((s) => s.title), a.serviceOther];
     <label class="label" for="f-service" data-duet="form.label">{a.service}</label>
     <div class="select" data-duet="form.select">
       <span class="select-value" aria-hidden="true" data-select-value data-duet="form.select-value">{subjects[0]}</span>
-      <ChevronDown className="select-icon" aria-hidden="true" {...{ 'data-duet': 'form.select-icon' }} />
+      <ChevronDown class="select-icon" aria-hidden="true" {...{ 'data-duet': 'form.select-icon' }} />
       <select class="select-el" id="f-service" name="service">
         {subjects.map((s) => <option>{s}</option>)}
       </select>
@@ -70,7 +70,7 @@ const subjects = [...t.services.map((s) => s.title), a.serviceOther];
   </div>
 
   <p class="notice" data-duet="form.notice" data-reveal>
-    <Lock className="notice-icon" aria-hidden="true" {...{ 'data-duet': 'form.notice-icon' }} />
+    <Lock class="notice-icon" aria-hidden="true" {...{ 'data-duet': 'form.notice-icon' }} />
     <span data-duet="form.notice-text">{a.privacyNotice}</span>
   </p>
 
@@ -78,11 +78,11 @@ const subjects = [...t.services.map((s) => s.title), a.serviceOther];
     <div class="consent-row" data-duet="form.consent-row">
       <span class="check">
         <input class="checkbox" id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-err" data-err={a.errConsent} data-duet="form.checkbox" />
-        <Check className="check-icon" aria-hidden="true" {...{ 'data-duet': 'form.check-icon' }} />
+        <Check class="check-icon" aria-hidden="true" {...{ 'data-duet': 'form.check-icon' }} />
       </span>
       <label class="consent-text" for="f-consent" data-duet="form.consent-text">{a.consent}{' '}<a href={href(ctx, 'privacy')} data-duet="form.consent-link">{t.ui.nav.privacy}</a><span class="req" aria-hidden="true"> *</span></label>
     </div>
-    <p class="err" id="f-consent-err" hidden data-duet="form.error"><CircleAlert className="err-icon" aria-hidden="true" {...{ 'data-duet': 'form.error-icon' }} /><span data-err-text data-duet="form.error-text"></span></p>
+    <p class="err" id="f-consent-err" hidden data-duet="form.error"><CircleAlert class="err-icon" aria-hidden="true" {...{ 'data-duet': 'form.error-icon' }} /><span data-err-text data-duet="form.error-text"></span></p>
   </div>
 
   <!-- Honeypot: hidden from people and assistive tech; bots fill it. -->
@@ -94,12 +94,12 @@ const subjects = [...t.services.map((s) => s.title), a.serviceOther];
   <div class="live" data-result aria-live="polite" tabindex="-1"></div>
   <button class="submit" type="submit" data-duet="form.submit" data-reveal>
     <span data-submit-label data-duet="form.submit-label">{a.submit}</span>
-    <ArrowLeft className="submit-icon" aria-hidden="true" {...{ 'data-duet': 'form.submit-icon' }} />
+    <ArrowLeft class="submit-icon" aria-hidden="true" {...{ 'data-duet': 'form.submit-icon' }} />
   </button>
 
   <!-- Message boxes the script copies into the live regions. -->
-  <template data-tpl="error"><div class="msg error" data-duet="form.message"><CircleAlert className="msg-icon" aria-hidden="true" {...{ 'data-duet': 'form.message-icon' }} /><p data-msg-text data-duet="form.message-text"></p></div></template>
-  <template data-tpl="success"><div class="msg success" data-duet="form.message"><CircleCheck className="msg-icon" aria-hidden="true" {...{ 'data-duet': 'form.message-icon' }} /><p data-msg-text data-duet="form.message-text"></p></div></template>
+  <template data-tpl="error"><div class="msg error" data-duet="form.message"><CircleAlert class="msg-icon" aria-hidden="true" {...{ 'data-duet': 'form.message-icon' }} /><p data-msg-text data-duet="form.message-text"></p></div></template>
+  <template data-tpl="success"><div class="msg success" data-duet="form.message"><CircleCheck class="msg-icon" aria-hidden="true" {...{ 'data-duet': 'form.message-icon' }} /><p data-msg-text data-duet="form.message-text"></p></div></template>
 </form>
 
 <style>

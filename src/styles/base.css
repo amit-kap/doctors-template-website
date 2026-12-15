@@ -1,11 +1,10 @@
 /* ==========================================================================
-   Site base: what Glaze does not cover. Defaults sit in @layer base, so Glaze's
-   utilities win over them. Page layout, header and footer are unlayered.
+   Site base: reset, element defaults and the few parts shared by every page.
+   The reset and defaults sit in @layer base, so any component style wins over them.
    Logical properties only, so RTL (he) and LTR (en) share one stylesheet.
    Sizes are rem, so the accessibility text-size control scales the whole page.
-   The accessibility modes are in a11y.css; the Glaze token mapping is in journey-glaze.css.
+   Design tokens: v2/tokens.css. Accessibility modes: a11y.css.
    ========================================================================== */
-
 
 /* Smooth page-to-page navigation without JavaScript: the browser crossfades the pages
    and keeps the header in place. Off when the visitor or the accessibility panel asks for less motion. */
@@ -17,13 +16,55 @@ html[data-a11y-motion]::view-transition-group(*),
 html[data-a11y-motion]::view-transition-old(*),
 html[data-a11y-motion]::view-transition-new(*) { animation: none; }
 
-/* ---------- Defaults (layered: Glaze and Tailwind utilities beat them) ---------- */
-@layer base {
-  *,
-  *::before,
-  *::after { min-width: 0; }
+/* ---------- Tokens of the parts outside the v2 drawing: accessibility panel, 404 page, skip link, focus ---------- */
+:root {
+  --bg: var(--v2-cream);
+  --surface: #ffffff;
+  --fg: #1b1b1f;
+  --muted: #45454d;
+  --line: oklch(88% 0.008 100);
+  --hover: oklch(91.5% 0.022 160);
+  --primary: #1b1b1f;      /* a clinic can override it: site.config.ts → brand */
+  --on-primary: #ffffff;
+  --focus: oklch(55% 0.2 260);
+  --font-body: var(--v2-font);
+}
 
-  :root {
+@layer base {
+  /* ---------- Reset ---------- */
+  *, ::before, ::after, ::backdrop, ::file-selector-button { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
+  * { border-color: var(--line); outline-color: var(--focus); }
+  *, ::before, ::after { min-width: 0; }
+  h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+  b, strong { font-weight: bolder; }
+  ol, ul, menu { list-style: none; }
+  summary { display: list-item; }
+  img, svg, video, iframe { display: block; vertical-align: middle; }
+  img, svg, video { max-width: 100%; height: auto; }
+  button, input, select, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    background-color: transparent;
+    border-radius: 0;
+    opacity: 1;
+  }
+  button, input:where([type='button'], [type='reset'], [type='submit']) { appearance: button; }
+  ::placeholder { opacity: 1; color: color-mix(in oklab, currentcolor 50%, transparent); }
+  textarea { resize: vertical; }
+  [hidden]:where(:not([hidden='until-found'])) { display: none !important; }
+  :where(button, a[href], summary, select, label:has(> input:is([type='checkbox'], [type='radio'])), input:is([type='checkbox'], [type='radio'])) { cursor: pointer; }
+  :where(:disabled, [aria-disabled='true']) { cursor: default; }
+
+  /* ---------- Defaults ---------- */
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    tab-size: 4;
+    font-family: var(--v2-font);
+    line-height: 1.5;
     scrollbar-gutter: stable;
     text-wrap: pretty;
     overflow-wrap: break-word;
@@ -32,110 +73,62 @@ html[data-a11y-motion]::view-transition-new(*) { animation: none; }
     -moz-osx-font-smoothing: grayscale;
     font-size: calc(100% * var(--a11y-scale, 1));
   }
-
   body {
     min-height: 100svh;
     background: var(--bg);
     color: var(--fg);
     font-family: var(--font-body);
-    font-size: var(--step-0);
-    line-height: 1.65;
+    font-size: clamp(1rem, 0.98rem + 0.1vw, 1.0625rem);
+    font-weight: 400;
+    line-height: 1.72;
   }
-
   h1, h2, h3, h4 { text-wrap: balance; }
-  h1, h2, h3 {
-    font-family: var(--font-display);
-    font-weight: var(--display-weight);
-    letter-spacing: var(--display-tracking);
-    line-height: 1.15;
-  }
-  h1 { font-size: var(--step-5); }
-  h2 { font-size: var(--step-3); }
-  h3 { font-size: var(--step-1); line-height: 1.3; }
-
-  svg { max-width: 100%; height: auto; }
-  button, a, [role='button'] { touch-action: manipulation; }
-
-  a { color: var(--primary); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-  @media (hover: hover) and (pointer: fine) {
-    a:hover { text-decoration-thickness: 2px; }
-  }
+  h1, h2, h3 { font-weight: 450; letter-spacing: -0.02em; line-height: 1.15; }
+  h3 { line-height: 1.3; }
+  button, a { touch-action: manipulation; }
+  a { color: var(--primary); text-decoration: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
   ::selection { background: color-mix(in oklch, var(--primary) 25%, transparent); }
 
   /* A focus ring never gets more than a 2px corner unless the element sets its own radius. */
   :focus-visible { border-radius: 2px; }
 }
 
-/* Focus: always visible, never removed. 2.4.7 / 2.4.11. Unlayered on purpose: Glaze's own focus
-   style is a 1px outline, this one is 3px and sits with it. */
+/* Focus: always visible, never removed. 2.4.7 / 2.4.11 */
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
-/* Anchor targets clear the sticky header. 2.4.11 */
-/* Focused controls scroll clear of the sticky header (96px; 76px on phones) and of the corner buttons (button + edge gap + 8px). WCAG 2.4.11 */
+/* Focused controls and anchor targets scroll clear of the sticky header (96px; 76px on phones) and of the corner buttons
+   (button + edge gap + 8px). WCAG 2.4.11 */
 html { scroll-padding-block: calc(var(--v2-header-h) + 0.5rem) calc(var(--v2-fab) + var(--v2-fab-edge) + 0.5rem); }
 @media (prefers-reduced-motion: no-preference) {
   html:focus-within { scroll-behavior: smooth; }
 }
 
-/* ---------- Tokens (Journey values are in themes.css) ---------- */
-:root {
-  /* fluid type scale: 360px → 1280px */
-  --step--1: clamp(0.875rem, 0.85rem + 0.11vw, 0.95rem);
-  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-  --step-1: clamp(1.2rem, 1.12rem + 0.36vw, 1.42rem);
-  --step-2: clamp(1.44rem, 1.3rem + 0.62vw, 1.8rem);
-  --step-3: clamp(1.72rem, 1.48rem + 1.05vw, 2.4rem);
-  --step-4: clamp(2.07rem, 1.66rem + 1.8vw, 3.25rem);
-  --step-5: clamp(2.48rem, 1.82rem + 2.9vw, 4.4rem);
-
-  --space-2xs: 0.25rem;
-  --space-xs: 0.5rem;
-  --space-s: 0.75rem;
-  --space-m: 1rem;
-  --space-l: 1.5rem;
-  --space-xl: 2rem;
-  --space-2xl: 3rem;
-  --section: clamp(3.5rem, 2rem + 6vw, 7.5rem);
-  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3rem);
-  --max: 76rem;
-
-  --on-primary: oklch(100% 0 none);
-  --focus: oklch(55% 0.2 260);
-  --error: oklch(48% 0.19 27);
-}
-
-/* ---------- Layout helpers ---------- */
-.wrap {
-  inline-size: min(100% - 2 * var(--gutter), var(--max));
-  margin-inline: auto;
-}
-.section-tight { padding-block: calc(var(--section) * 0.6); }
-.stack > * + * { margin-block-start: var(--stack, var(--space-m)); }
-.lead { font-size: var(--step-1); line-height: 1.55; color: var(--j-muted); max-inline-size: 38em; }
-.muted { color: var(--j-muted); }
-
-.visually-hidden:not(:focus):not(:active) {
-  clip-path: inset(50%);
-  block-size: 1px;
-  inline-size: 1px;
-  overflow: hidden;
+/* Text for screen readers only */
+.sr-only {
   position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  border-width: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
 /* Skip link (2.4.1) */
 .skip-link {
   position: absolute;
-  inset-block-start: var(--space-s);
-  inset-inline-start: var(--space-s);
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
   z-index: 100;
-  padding: var(--space-s) var(--space-m);
+  padding: 0.75rem 1rem;
   background: var(--fg);
   color: var(--bg);
-  border-radius: var(--radius-s);
+  border-radius: 12px;
   font-weight: 600;
   transform: translateY(-200%);
 }
@@ -144,56 +137,9 @@ html { scroll-padding-block: calc(var(--v2-header-h) + 0.5rem) calc(var(--v2-fab
 /* Latin runs inside Hebrew text (3.1.2) */
 .lt { unicode-bidi: isolate; }
 
-/* ---------- Header, footer and corner buttons: src/components/v2/ ---------- */
-/* Accessibility settings opener (on the accessibility statement page). */
-.a11y-open { gap: 0.6em; }
-.a11y-open svg { inline-size: 1.4em; block-size: 1.4em; }
-
-/* ---------- Accessibility panel (the rest is Glaze classes in A11yPanel.astro) ---------- */
-.a11y-dialog {
-  border: 0;
-  border-radius: 14px;
-  background: var(--surface);
-  color: var(--fg);
-  box-shadow: 0 20px 60px -20px oklch(0% 0 none / 0.45);
-  font-family: system-ui, 'IBM Plex Sans Hebrew', sans-serif;
-}
-.a11y-dialog::backdrop { background: oklch(0% 0 none / 0.35); }
-
-/* ---------- Content ---------- */
-.license {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.25em 1em;
-  font-size: var(--step--1);
-  color: var(--j-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.hours { inline-size: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.hours th, .hours td { padding-block: 0.45rem; text-align: start; border-block-end: 1px solid var(--line); }
-.hours th { font-weight: 500; }
-.hours td { text-align: end; }
-.hours tr[data-today] { font-weight: 700; }
-.hours .is-closed { color: var(--j-muted); }
-
-.page-head { padding-block: calc(var(--section) * 0.7) calc(var(--section) * 0.4); }
-.page-head h1 { font-size: var(--step-4); }
-.prose { max-inline-size: 44em; }
-.prose > * + * { margin-block-start: var(--space-m); }
-.prose h2 { font-size: var(--step-2); margin-block-start: var(--space-2xl); }
-.prose ul { padding-inline-start: 1.25em; display: grid; gap: var(--space-xs); }
-
-/* Form status and required marker (3.3.x) */
-.req { color: var(--error); }
-.form-status { padding: var(--space-m); border-radius: var(--radius-s); font-weight: 600; }
-.form-status:empty { display: none; }
-.form-status[data-kind='success'] { background: color-mix(in oklch, oklch(55% 0.13 150) 14%, var(--surface)); }
-.form-status[data-kind='error'] { background: color-mix(in oklch, var(--error) 12%, var(--surface)); }
-
 /* ---------- Windows High Contrast / forced colors ---------- */
 @media (forced-colors: active) {
-  .a11y-open, a[data-tone], #a11y-dialog button { border: 2px solid ButtonText; }
+  a[data-tone], #a11y-dialog button { border: 2px solid ButtonText; }
   #a11y-dialog [aria-pressed='true'] { outline: 3px solid Highlight; }
   .v2-header a[aria-current='page'], .v2-footer a[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 3px; }
 }

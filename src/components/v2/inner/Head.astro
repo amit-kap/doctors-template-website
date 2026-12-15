@@ -6,7 +6,7 @@
  *   none:   the text alone.
  * The `actions` slot sits under the intro (the appointment page's contact buttons).
  */
-import { Accessibility, ArrowRight } from 'lucide-react';
+import { Accessibility, ArrowRight } from '@lucide/astro';
 import Figure from '../kit/Figure.astro';
 import type { Ctx } from '../../../i18n';
 import type { InnerHead } from '../../../templates/v2/types';
@@ -19,11 +19,11 @@ const v = head.visual;
   <div class="text" data-duet="head.text" data-reveal-kids>
     {head.back && (
       <a class="back" href={head.back.href} data-duet="head.back">
-        <ArrowRight className="back-icon" aria-hidden="true" {...{ 'data-duet': 'head.back-icon' }} />
+        <ArrowRight class="back-icon" aria-hidden="true" {...{ 'data-duet': 'head.back-icon' }} />
         <span data-duet="head.back-label">{head.back.label}</span>
       </a>
     )}
-    {head.label && <p class="label" data-duet="head.label">{head.labelIcon && <Accessibility className="label-icon" aria-hidden="true" {...{ 'data-duet': 'head.label-icon' }} />}<span data-duet="head.label-text">{head.label}</span></p>}
+    {head.label && <p class="label" data-duet="head.label">{head.labelIcon && <Accessibility class="label-icon" aria-hidden="true" {...{ 'data-duet': 'head.label-icon' }} />}<span data-duet="head.label-text">{head.label}</span></p>}
     <h1 class="title" data-duet="head.title">{head.title}</h1>
     {head.intro && head.intro.length > 0 && (
       <div class="intro" data-duet="head.intro" data-reveal-kids>
@@ -37,7 +37,7 @@ const v = head.visual;
       focus={v.focus} focusSm={v.focusSm ?? v.focus} duet="head.visual" eager class="visual" reveal />
   )}
   {v?.kind === 'scene' && (
-    <Figure ctx={ctx} preset="head" image={v.image} tint={v.tint} crop={v.crop} duet="head.visual" eager class="visual scene-visual" reveal />
+    <Figure ctx={ctx} preset="head" image={v.image} tint={v.tint} crop={v.crop} duet="head.visual" class="visual scene-visual" reveal />
   )}
 </header>
 

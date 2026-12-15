@@ -26,7 +26,7 @@ export type InnerBlock =
   | { type: 'links'; items: { title: string; href: string }[] }
   /** Treatment-area cards (animal icon, tint, orbit); `page` links to the area's page. */
   | { type: 'cards'; items: { id: string; title: string; page?: string }[] }
-  /** Accordion; the first item starts open. */
+  /** Accordion: all closed, one open at a time. */
   | { type: 'faq'; items: { q: string; a: Block[] }[] }
   /** Yes/no cards (accessibility statement): a label and a pill. */
   | { type: 'access'; items: { label: string; yes: boolean; pill: string }[] }

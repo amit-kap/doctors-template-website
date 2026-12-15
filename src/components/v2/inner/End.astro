@@ -3,7 +3,7 @@
  * The note under the last row: an optional e-mail line and the date the page was updated
  * (accessibility statement, privacy policy). Desktop: indented to the content column.
  */
-import { Mail } from 'lucide-react';
+import { Mail } from '@lucide/astro';
 import type { InnerEnd } from '../../../templates/v2/types';
 
 interface Props { end: InnerEnd }
@@ -13,7 +13,7 @@ const { end } = Astro.props;
   <div class="end-content" data-duet="end.content" data-reveal-kids>
     {end.email && (
       <p class="email" data-duet="end.email">
-        <Mail className="email-icon" aria-hidden="true" {...{ 'data-duet': 'end.email-icon' }} />
+        <Mail class="email-icon" aria-hidden="true" {...{ 'data-duet': 'end.email-icon' }} />
         <span data-duet="end.email-text">{end.email.label}: <a href={`mailto:${end.email.address}`} dir="ltr">{end.email.address}</a></span>
       </p>
     )}

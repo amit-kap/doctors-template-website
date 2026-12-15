@@ -5,7 +5,7 @@
  * row keeps their spots free, so at the end of the page each rests in its spot.
  * The accessibility button opens the panel in A11yPanel.astro.
  */
-import { Accessibility, Phone } from 'lucide-react';
+import { Accessibility, Phone } from '@lucide/astro';
 import WhatsAppIcon from '../WhatsAppIcon.astro';
 import { site } from '../../site.config';
 import { whatsappHref, type Ctx } from '../../i18n';
@@ -15,18 +15,18 @@ const { t } = Astro.props.ctx;
 const wa = whatsappHref();
 ---
 <button class="fab fab-a11y" type="button" aria-haspopup="dialog" aria-controls="a11y-dialog" data-a11y-open data-duet="fab.a11y" data-duet-fixed>
-  <Accessibility className="icon icon-a11y" aria-hidden="true" />
+  <Accessibility class="icon icon-a11y" aria-hidden="true" />
   <span class="sr-only">{t.a11y.open}</span>
 </button>
 <div class="fabs" role="group" aria-label={t.ui.contactGroup} data-duet-fixed>
   {wa && (
     <a class="fab fab-wa" href={wa} target="_blank" rel="noopener" data-duet="fab.whatsapp">
-      <WhatsAppIcon className="icon" aria-hidden="true" />
+      <WhatsAppIcon class="icon" aria-hidden="true" />
       <span class="sr-only">{t.ui.whatsappFull} {t.ui.newWindow}</span>
     </a>
   )}
   <a class="fab fab-call" href={`tel:${site.contact.phoneHref}`} data-duet="fab.call">
-    <Phone className="icon" aria-hidden="true" />
+    <Phone class="icon" aria-hidden="true" />
     <span class="sr-only">{t.ui.callFull}</span>
   </a>
 </div>
@@ -43,7 +43,6 @@ const wa = whatsappHref();
   .fab-a11y { position: fixed; z-index: 30; inset-block-end: var(--v2-fab-edge); inset-inline-start: var(--v2-fab-edge); }
   .fabs { position: fixed; z-index: 30; inset-block-end: var(--v2-fab-edge); inset-inline-end: var(--v2-fab-edge); display: flex; flex-direction: column; gap: 0.5rem; }
   .fab:focus-visible { outline: 3px solid var(--v2-navy); outline-offset: 3px; }
-  .sr-only { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   @media (min-width: 64rem) {
     .fab :global(.icon) { inline-size: 1.5rem; block-size: 1.5rem; }
     .fab :global(.icon-a11y) { inline-size: 1.625rem; block-size: 1.625rem; }

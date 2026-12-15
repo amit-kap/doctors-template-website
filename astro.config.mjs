@@ -1,8 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { defineConfig } from 'astro/config';
-import react from '@astrojs/react';
-import tailwindcss from '@tailwindcss/vite';
 import { site } from './src/site.config.ts';
 
 /** "<name> <version> (build N)" for <meta name="generator">: name and version from concept.md, build = commits on main. */
@@ -23,6 +21,5 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   devToolbar: { enabled: false },
-  integrations: [react()],
-  vite: { plugins: [tailwindcss()], define: { __GENERATOR__: JSON.stringify(generator()) } },
+  vite: { define: { __GENERATOR__: JSON.stringify(generator()) } },
 });

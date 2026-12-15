@@ -1,6 +1,6 @@
 # Doctor clinic website template
 
-A white-label website for a doctor's private clinic in Israel. Hebrew only (RTL), one layout (Journey), built to Israeli accessibility law.
+A white-label website for a doctor's private clinic in Israel. Hebrew only (RTL), one design, built to Israeli accessibility law.
 
 ## Run it
 
@@ -13,18 +13,16 @@ Open http://localhost:4321.
 
 ## The layout
 
-**Journey**: a calm premium look, soft colour washes and a scroll-driven first-visit path (reference video in `ref/`). Its home, about, services and appointment pages live in `src/templates/`; the accessibility statement and privacy policy are in `src/views/`.
-
-Landing, Profile and Family were removed on 2026-12-10 (`docs/decisions.md` 5). They are in git history before that date.
+One design (v2), drawn in Duet: `docs/v2-build.md`. The home page is `src/templates/v2/Home.astro`; every other page passes data to `src/templates/v2/Inner.astro`.
 
 ## Make a site for a clinic
 
-1. **`src/site.config.ts`**: fill phones, license numbers, hours, address, accessibility contact and physical access.
-2. **`src/content/he.ts`** and **`src/content/en.ts`**: every text on the site. TypeScript flags anything missing.
-3. **Photos**: put the clinic's own photos in `public/images/` and point `images` in the config at them (`src: '/images/portrait.webp'`, with `width` and `height`). Alt texts go in `he.ts` → `images`. The header logo is `doctor.logo`.
+1. **`src/site.config.ts`**: fill the site address, phones, accessibility contact and physical access.
+2. **`src/content/he.ts`** and **`src/content/he-topics.ts`**: every text on the site. TypeScript flags anything missing.
+3. **Photos**: put the clinic's own photos in `public/images/` and point `images` in the config at them (`src: '/images/portrait.webp'`, with `width` and `height`). Alt texts go in `he.ts` → `images`. The header and share image is `doctor.portrait`.
 4. **Form**: set `contact.formEndpoint` (Formspree, Web3Forms or your own API), or `contact.bookingUrl` to link to the clinic's own booking system (Israeli options: Medform, Klinix, Tipulog; name it in `contact.bookingProvider`). Every book button then opens it in a new window; embeds are not recommended because their accessibility is unverified. With neither, book buttons go to our request form, which opens an email draft.
 5. **Check**: `npm run check:launch`. It fails on leftover demo values and warns on wording the advertising rules forbid.
-6. **Build**: `npm run build` → static files in `dist/`, ready for any static host (Netlify, Vercel, Cloudflare Pages).
+6. **Build**: `npm run build` → static files in `dist/`, ready for any static host. `public/_headers` sets caching and security headers on Cloudflare Pages.
 
 Optional: a brand colour in `site.brand.primary` (keep 4.5:1 contrast with white).
 
@@ -36,14 +34,14 @@ Built in:
 
 - `lang` and `dir` on every page; logical CSS so one stylesheet serves RTL and LTR.
 - Skip link, landmarks, one `h1` per page, visible focus, 44px targets.
-- Text contrast 4.5:1 or more in the Journey palette.
+- Text contrast 4.5:1 or more, except on the WhatsApp green buttons (`docs/decisions.md` 38).
 - Reflows at 320px and at 200% text with no horizontal scroll; respects reduced motion.
 - Accessible form: labels, text errors tied to fields, error summary, no CAPTCHA.
 - Accessibility statement page with the reg. 35ה contents, linked from the header, footer and panel.
 - Clear "accessible site" indication: a footer badge and a header link to the accessibility statement, which also opens the display-settings panel.
 - A native accessibility panel (text size, contrast, greyscale, links, readable font, spacing, stop motion, focus). No third-party overlay: the Commission says toolbars are optional and never replace real compliance.
 
-Verified: axe-core finds 0 WCAG 2.0–2.2 A/AA violations on all 12 pages (6 pages × 2 languages), checked 2026-12-10.
+Verified on every build: `npm test` runs axe-core (WCAG A/AA) on every page at three widths, with the WhatsApp green as the one listed exception.
 
 Still needed before launch (manual):
 
@@ -60,7 +58,7 @@ Physicians Regulations (Prohibited Advertising) 2008 ([Nevo](https://www.nevo.co
 - No praise of the doctor's own skill and no comparisons.
 - "מומחה/מומחית" only with an approved specialist title.
 
-License numbers, when set in `site.config.ts`, are shown with a link to the [Ministry of Health register](https://www.gov.il/he/service/licensed-medical-practitioners). Ory asked to hide them, so both are `''`.
+License numbers are not shown: Ory asked to hide them.
 
 ## Privacy (Amendment 13)
 
@@ -70,17 +68,17 @@ The form collects only name, phone, topic and preferred time, with a notice and 
 
 ```
 src/site.config.ts      one file per clinic: data, images
-src/content/he.ts, en.ts all text, one file per language
-src/templates/          Journey home, about, services, appointment
-src/views/              accessibility statement, privacy policy
-src/components/         header, footer, accessibility panel, form, …
-src/styles/glaze.css    Glaze (Tailwind) import, then journey-glaze.css
-src/styles/journey-glaze.css  the Journey look mapped onto Glaze tokens
-src/styles/base.css     defaults (in @layer base), tokens, page layout, header, footer
-src/styles/themes.css   the Journey palette and type
+src/content/            all text (he.ts, he-topics.ts)
+src/templates/v2/       home page, and the inner page layout with its data (pages.ts)
+src/components/v2/      header, footer, corner buttons, home sections, inner page parts, form, shapes
+src/components/         accessibility panel, image, WhatsApp and Waze icons
+src/styles/v2/          design tokens and fonts; motion
+src/styles/base.css     reset, element defaults, focus
 src/styles/a11y.css     accessibility modes (data-a11y-* on <html>)
-src/pages/[...path].astro  one router: page × language
-scripts/prelaunch-check.mjs
+src/scripts/            motion script
+src/pages/              one router for every page, 404, robots.txt, sitemap.xml
+public/_headers         caching and security headers (Cloudflare Pages)
+scripts/                launch check, Duet sync
 ```
 
 Add a language: add it to the `Lang` type and `languages` in the config, then create `src/content/<lang>.ts`. RTL languages (`he`, `ar`) are detected in `src/i18n.ts`.

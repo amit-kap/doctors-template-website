@@ -3,7 +3,7 @@
  * Home hero: label, headline (the second line carries the peach marker), intro, booking and contact
  * buttons, address, and the arch figure. Motion (T57) hooks: [data-hero], .line, .marker, [data-hero-visual].
  */
-import { MapPin } from 'lucide-react';
+import { MapPin } from '@lucide/astro';
 import { site } from '../../../site.config';
 import { bookLink, whatsappHref, type Ctx } from '../../../i18n';
 import Figure from '../kit/Figure.astro';
@@ -33,7 +33,7 @@ const label = [j.heroLabel, j.heroPlace].filter(Boolean).join(' ');
       </div>
     </div>
     <p class="address" data-duet="hero.address">
-      <MapPin className="pin" aria-hidden="true" {...{ 'data-duet': 'hero.address-icon' }} />
+      <MapPin class="pin" aria-hidden="true" {...{ 'data-duet': 'hero.address-icon' }} />
       <span data-duet="hero.address-text">{t.address.street}, {t.address.city}</span>
     </p>
   </div>

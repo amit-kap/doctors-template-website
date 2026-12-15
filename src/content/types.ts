@@ -20,12 +20,10 @@ export interface Content {
     nav: Record<'home' | 'about' | 'services' | 'appointment' | 'accessibility' | 'privacy', string>;
     skipToContent: string;
     menu: string;
-    closeMenu: string;
     mainNav: string;
     footerNav: string;
     footerClinic: string;
     book: string;
-    bookShort: string;
     call: string;
     callFull: string;
     /** Accessible name of the group of corner buttons (WhatsApp, call). */
@@ -38,18 +36,12 @@ export interface Content {
     /** Title of the /kit/ page that shows the v2 graphic language (not linked, not indexed). */
     kitTitle: string;
     allServices: string;
-    hours: string;
-    closed: string;
-    days: string[];
     address: string;
     directions: string;
     openWaze: string;
     openMaps: string;
     /** Accessible name of the embedded map (iframe title). */
     mapTitle: string;
-    licenseLabel: string;
-    specialistLicenseLabel: string;
-    verifyLicense: string;
     faqTitle: string;
     insuranceTitle: string;
     credentialsTitle: string;
@@ -62,16 +54,10 @@ export interface Content {
     statementUpdated: string;
     rights: string;
     medicalDisclaimer: string;
-    photoCredit: string;
     notFoundTitle: string;
     notFoundText: string;
     backHome: string;
-    openNow: string;
-    closedNow: string;
-    until: string;
-    opens: string;
     today: string;
-    tomorrow: string;
     /** Year column of a timeline entry that is still current, e.g. a position held today. */
     timelineNow: string;
   };
@@ -145,7 +131,7 @@ export interface Content {
   guidesClosing: { title: string; text: string; cta: string };
   /** Labels for the surgery / guide pages. */
   topicLabels: Record<'surgeriesTitle' | 'surgeriesIntro' | 'guidesTitle' | 'guidesIntro' | 'backToServices' | 'breadcrumb' | 'surgeryLabel' | 'guideLabel' | 'faqTitle' | 'listAria', string>;
-  /** Texts used only by the Journey layout. */
+  /** Texts of the home page sections. */
   journey: {
     heroLabel: string;
     /** Words after the hero label, e.g. the area. '' shows the label alone. */

@@ -1,6 +1,6 @@
 ---
 /** Location panel: address, directions buttons, the clinic's accessibility list and the live Google map. */
-import { Check } from 'lucide-react';
+import { Check } from '@lucide/astro';
 import { site } from '../../../site.config';
 import { mapsEmbedSrc, mapsHref, mapsStaticSrc, wazeHref, type Ctx } from '../../../i18n';
 import Label from './Label.astro';
@@ -40,7 +40,7 @@ const access = (Object.entries(site.accessibility.physical) as [keyof typeof lab
         <ul class="access-list" role="list" data-duet="loc.access-list">
           {access.map((a) => (
             <li class="access-item" data-duet="loc.access-item">
-              <span class="check" aria-hidden="true" data-duet="loc.check"><Check className="ck" {...{ 'data-duet': 'loc.check-icon' }} /></span>
+              <span class="check" aria-hidden="true" data-duet="loc.check"><Check class="ck" {...{ 'data-duet': 'loc.check-icon' }} /></span>
               <span class="access-text" data-duet="loc.access-text">{a}</span>
             </li>
           ))}

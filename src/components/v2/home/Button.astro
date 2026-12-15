@@ -6,7 +6,7 @@
  * Desktop sizes from 64rem, phone sizes below (full width, or half each for call and wa).
  * Keys: `<duet>`, `<duet>.label` and `<duet>.icon`.
  */
-import { Phone, MapPin, CalendarDays, Stethoscope } from 'lucide-react';
+import { Phone, MapPin, CalendarDays, Stethoscope } from '@lucide/astro';
 import WazeIcon from '../../WazeIcon.astro';
 import WhatsAppIcon from '../../WhatsAppIcon.astro';
 import ArrowIcon from './ArrowIcon.astro';
@@ -28,10 +28,10 @@ const Icon = icon && ICONS[icon];
 ---
 <a class:list={['btn', variant]} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined} aria-label={ariaLabel} data-duet={duet}>
   {(variant === 'primary' || variant === 'outline') && (Icon
-    ? <><Icon className="ico" aria-hidden="true" {...{ 'data-duet': `${duet}.icon` }} /><span class="blabel" data-duet={`${duet}.label`}><slot /></span></>
+    ? <><Icon class="ico" aria-hidden="true" {...{ 'data-duet': `${duet}.icon` }} /><span class="blabel" data-duet={`${duet}.label`}><slot /></span></>
     : <><span class="blabel" data-duet={`${duet}.label`}><slot /></span><ArrowIcon class="ico" duet={`${duet}.icon`} /></>)}
-  {variant === 'call' && <><Phone className="ico" aria-hidden="true" {...{ 'data-duet': `${duet}.icon` }} /><span class="blabel" dir="ltr" data-duet={`${duet}.label`}><slot /></span></>}
-  {variant === 'wa' && <><WhatsAppIcon className="ico" aria-hidden="true" {...{ 'data-duet': `${duet}.icon` }} /><span class="blabel" data-duet={`${duet}.label`}><slot /></span></>}
+  {variant === 'call' && <><Phone class="ico" aria-hidden="true" {...{ 'data-duet': `${duet}.icon` }} /><span class="blabel" dir="ltr" data-duet={`${duet}.label`}><slot /></span></>}
+  {variant === 'wa' && <><WhatsAppIcon class="ico" aria-hidden="true" {...{ 'data-duet': `${duet}.icon` }} /><span class="blabel" data-duet={`${duet}.label`}><slot /></span></>}
   {extra && <span class="sr-only">{extra}</span>}
 </a>
 <style>
@@ -52,7 +52,6 @@ const Icon = icon && ICONS[icon];
   .wa { background: var(--v2-whatsapp); color: var(--v2-white); }
   .btn:focus-visible { outline: 3px solid var(--v2-navy); outline-offset: 3px; }
   .primary:focus-visible { outline-color: var(--v2-sky); }
-  .sr-only { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   @media (min-width: 64rem) {
     .btn { inline-size: auto; padding-inline: 1.75rem; font-size: 1.125rem; }
     .primary, .outline { block-size: 3.5rem; }

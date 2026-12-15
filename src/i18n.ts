@@ -36,6 +36,10 @@ export function topicHref(ctx: Pick<Ctx, 'lang'>, kind: TopicKind, slug: string)
   return `${BASE}${langSeg}/${kind}/${slug}/`;
 }
 
+/** The page's public address (canonical link, sitemap). It ignores the deploy base path, so a demo copy points to the real site. */
+export const canonicalHref = (ctx: Ctx) =>
+  new URL((ctx.topic ? topicHref(ctx, ctx.topic.kind, ctx.topic.slug) : href(ctx, ctx.page)).slice(BASE.length), site.url).href;
+
 /** The "book" target: the clinic's own booking system (new window) if set, else our request form. */
 export function bookLink(ctx: Pick<Ctx, 'lang'>): { href: string; external: boolean } {
   const url = site.contact.bookingUrl;
@@ -59,15 +63,6 @@ export const mapsStaticSrc = (lang: string, w: number, h: number) => {
     + `&language=${lang}&markers=color:0x1b1b1f%7C${q}&style=feature:poi.business%7Cvisibility:off&key=${site.contact.mapsStaticKey}`;
 };
 export const wazeHref = () => `https://waze.com/ul?q=${encodeURIComponent(site.contact.mapsQuery)}&navigate=yes`;
-export const registerHref = () => 'https://www.gov.il/he/service/licensed-medical-practitioners';
-
-/** Days with their hours, Sunday first (Israeli week). */
-export function weekHours() {
-  return [0, 1, 2, 3, 4, 5, 6].map((day) => {
-    const h = site.hours.find((x) => x.day === day);
-    return { day, open: h?.open, close: h?.close };
-  });
-}
 
 export function formatDate(iso: string, lang: Lang) {
   return new Intl.DateTimeFormat(lang === 'he' ? 'he-IL' : 'en-GB', { dateStyle: 'long' }).format(new Date(iso));

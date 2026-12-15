@@ -2,15 +2,51 @@
 import { site } from '../site.config';
 import { content, href, type Ctx } from '../i18n';
 import Base from '../layouts/Base.astro';
-import LinkButton from '../components/LinkButton.astro';
 const lang = site.languages[0];
 const t = content[lang];
 const ctx: Ctx = { lang, page: 'home', t };
 ---
-<Base ctx={ctx} title={t.ui.notFoundTitle}>
-  <section class="wrap page-head stack">
+<Base ctx={ctx} title={t.ui.notFoundTitle} noindex>
+  <section class="not-found">
     <h1>{t.ui.notFoundTitle}</h1>
-    <p class="lead">{t.ui.notFoundText}</p>
-    <p><LinkButton href={href(ctx, 'home')}>{t.ui.backHome}</LinkButton></p>
+    <p class="text">{t.ui.notFoundText}</p>
+    <p><a class="home" data-tone="primary" href={href(ctx, 'home')}>{t.ui.backHome}</a></p>
   </section>
 </Base>
+
+<style>
+  .not-found {
+    --gutter: clamp(1.25rem, 0.6rem + 3vw, 3rem);
+    --section: clamp(3.5rem, 2rem + 6vw, 7.5rem);
+    inline-size: min(100% - 2 * var(--gutter), 76rem);
+    margin-inline: auto;
+    padding-block: calc(var(--section) * 0.7) calc(var(--section) * 0.4);
+  }
+  .not-found > * + * { margin-block-start: 1rem; }
+  h1 { font-size: clamp(2.07rem, 1.66rem + 1.8vw, 3.25rem); }
+  .text { max-inline-size: 38em; color: var(--muted); font-size: clamp(1.2rem, 1.12rem + 0.36vw, 1.42rem); line-height: 1.55; }
+  .home {
+    display: inline-flex;
+    align-items: center;
+    justify-content: safe center;
+    max-inline-size: 100%;
+    min-block-size: 3rem;
+    padding: 0.5rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--primary);
+    background-clip: padding-box;
+    color: var(--on-primary);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    overflow-wrap: anywhere;
+    user-select: none;
+    transition: background-color 100ms, translate 100ms;
+  }
+  .home:active { translate: 0 1px; }
+  @media (hover: hover) {
+    .home:hover { background-color: color-mix(in oklab, var(--primary) 80%, transparent); }
+  }
+</style>

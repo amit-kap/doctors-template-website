@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **T66** `chore` Remove Glaze from the v2 pages: Glaze, Tailwind and React are gone, every page lays out exactly as before, stylesheets are about a third of their size, and the "readable font" setting works on every page again.
+- **T64** `feat` v2 section reveal: every section on every page comes in once, its background first and then each element from top to bottom (800ms, 24px).
 - **T8** `ux` Finish the Journey design: dropped, v2 replaced the Journey design.
 - **T25** `chore` Get full-size photos 04 and 05: dropped, v2 does not use those photos.
 

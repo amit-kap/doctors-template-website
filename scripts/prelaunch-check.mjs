@@ -34,7 +34,7 @@ if (/mapsStaticKey: ''/.test(readFileSync(join(root, 'src/site.config.ts'), 'utf
 for (const f of files) {
   const lines = readFileSync(join(root, f), 'utf8').split('\n');
   lines.forEach((line, i) => {
-    const code = line.replace(/\/\/.*$/, '').replace(/^\s*\*.*$/, '');
+    const code = line.replace(/(?<!:)\/\/.*$/, '').replace(/^\s*\*.*$/, '');
     for (const d of DEMO) if (code.includes(d)) errors.push(`${f}:${i + 1}  demo value still present: ${d}`);
     for (const [w, why] of ADS) if (code.toLowerCase().includes(w.toLowerCase())) warnings.push(`${f}:${i + 1}  "${w}" – ${why}`);
     if (/מומח[הי]ת?|Specialist/.test(code) && /specialty/.test(code))

@@ -13,8 +13,7 @@ const t = content.he;
 const ctx: Ctx = { lang: 'he', page: 'home', t };
 const sleep = t.services.find((s) => s.id === 'sleep')!;
 ---
-<Base ctx={ctx} title={t.ui.kitTitle}>
-  <meta slot="head" name="robots" content="noindex" />
+<Base ctx={ctx} title={t.ui.kitTitle} noindex>
   <div class="kit">
     <h1>{t.ui.kitTitle}</h1>
     <div class="row">

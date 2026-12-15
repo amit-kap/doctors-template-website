@@ -3,7 +3,7 @@
  * The three direct ways to reach the clinic, in the appointment page's head: call, WhatsApp, e-mail.
  * Desktop: one row of pills. Phone: call and WhatsApp side by side, e-mail under them.
  */
-import { Mail, Phone } from 'lucide-react';
+import { Mail, Phone } from '@lucide/astro';
 import WhatsAppIcon from '../../WhatsAppIcon.astro';
 import { site } from '../../../site.config';
 import { whatsappHref, type Ctx } from '../../../i18n';
@@ -15,18 +15,18 @@ const wa = whatsappHref();
 <div class="pills" data-duet="pills">
   <div class="pair">
     <a class="pill call" href={`tel:${site.contact.phoneHref}`} data-duet="pills.call">
-      <Phone className="pill-icon" aria-hidden="true" {...{ 'data-duet': 'pills.call-icon' }} />
+      <Phone class="pill-icon" aria-hidden="true" {...{ 'data-duet': 'pills.call-icon' }} />
       <span class="sr-only">{t.ui.callFull}: </span><span class="pill-text" dir="ltr" data-duet="pills.call-text">{site.contact.phone}</span>
     </a>
     {wa && (
       <a class="pill wa" href={wa} target="_blank" rel="noopener" data-duet="pills.wa">
-        <WhatsAppIcon className="pill-icon" aria-hidden="true" {...{ 'data-duet': 'pills.wa-icon' }} />
+        <WhatsAppIcon class="pill-icon" aria-hidden="true" {...{ 'data-duet': 'pills.wa-icon' }} />
         <span class="pill-text" data-duet="pills.wa-label">{t.ui.whatsapp}</span><span class="sr-only"> {t.ui.newWindow}</span>
       </a>
     )}
   </div>
   <a class="pill mail" href={`mailto:${site.contact.email}`} data-duet="pills.email">
-    <Mail className="pill-icon" aria-hidden="true" {...{ 'data-duet': 'pills.email-icon' }} />
+    <Mail class="pill-icon" aria-hidden="true" {...{ 'data-duet': 'pills.email-icon' }} />
     <span class="sr-only">{t.ui.email}: </span><span class="pill-text" dir="ltr" data-duet="pills.email-text">{site.contact.email}</span>
   </a>
 </div>

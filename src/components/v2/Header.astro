@@ -6,7 +6,7 @@
  * The current page's link is marked (aria-current); on the appointment page no link is, and the booking
  * button takes the sky ring.
  */
-import { ArrowLeft, CalendarDays, Menu, Phone, X } from 'lucide-react';
+import { ArrowLeft, CalendarDays, Menu, Phone, X } from '@lucide/astro';
 import Img from '../Img.astro';
 import WhatsAppIcon from '../WhatsAppIcon.astro';
 import { site } from '../../site.config';
@@ -40,13 +40,13 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
 
     <div class="actions" data-duet="header.actions">
       <a class="book" href={book.href} aria-current={onBookPage ? 'page' : undefined} target={book.external ? '_blank' : undefined} rel={book.external ? 'noopener' : undefined} data-duet="header.book">
-        <CalendarDays className="book-icon" aria-hidden="true" {...{ 'data-duet': 'header.book-arrow' }} />
+        <CalendarDays class="book-icon" aria-hidden="true" {...{ 'data-duet': 'header.book-arrow' }} />
         <span data-duet="header.book-label">{t.ui.book}</span>
         {book.external && <span class="sr-only">{t.ui.newWindow}</span>}
       </a>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="v2-menu" data-menu-toggle data-duet="header.menu-button">
-        <Menu className="icon i-open" aria-hidden="true" {...{ 'data-duet': 'header.menu-icon' }} />
-        <X className="icon i-close" aria-hidden="true" {...{ 'data-duet': 'header.menu-icon' }} />
+        <Menu class="icon i-open" aria-hidden="true" {...{ 'data-duet': 'header.menu-icon' }} />
+        <X class="icon i-close" aria-hidden="true" {...{ 'data-duet': 'header.menu-icon' }} />
         <span class="sr-only">{t.ui.menu}</span>
       </button>
     </div>
@@ -56,18 +56,18 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
     {items.map((p) => (
       <a class="menu-link" href={href(ctx, p)} aria-current={current(p)} data-duet="menu.link">
         <span data-duet="menu.link-label">{t.ui.nav[p]}</span>
-        <ArrowLeft className="menu-arrow" aria-hidden="true" {...{ 'data-duet': 'menu.link-arrow' }} />
+        <ArrowLeft class="menu-arrow" aria-hidden="true" {...{ 'data-duet': 'menu.link-arrow' }} />
       </a>
     ))}
     <div class="menu-contact" data-duet="menu.contact">
       <div class="menu-row" data-duet="menu.contact-row">
         <a class="menu-call" href={`tel:${site.contact.phoneHref}`} aria-label={`${t.ui.call}: ${site.contact.phone}`} data-duet="menu.call">
-          <Phone className="menu-icon" aria-hidden="true" {...{ 'data-duet': 'menu.call-icon' }} />
+          <Phone class="menu-icon" aria-hidden="true" {...{ 'data-duet': 'menu.call-icon' }} />
           <span dir="ltr" data-duet="menu.call-number">{site.contact.phone}</span>
         </a>
         {wa && (
           <a class="menu-wa" href={wa} target="_blank" rel="noopener" aria-label={`${t.ui.whatsappFull} ${t.ui.newWindow}`} data-duet="menu.whatsapp">
-            <WhatsAppIcon className="menu-icon" aria-hidden="true" {...{ 'data-duet': 'menu.whatsapp-icon' }} />
+            <WhatsAppIcon class="menu-icon" aria-hidden="true" {...{ 'data-duet': 'menu.whatsapp-icon' }} />
             <span data-duet="menu.whatsapp-label">{t.ui.whatsapp}</span>
           </a>
         )}
@@ -188,7 +188,6 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
     outline: 3px solid var(--v2-navy); outline-offset: 3px; border-radius: var(--v2-r-pill);
   }
   .menu-link:focus-visible { border-radius: var(--v2-r-s); }
-  .sr-only { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   @media (prefers-reduced-motion: no-preference) {
     :global(html:not([data-a11y-motion])) .menu:not([hidden]) { animation: drop 200ms ease-out; }

@@ -4,7 +4,7 @@
  * is open at a time (the shared `name`; Amit, 2026-12-15).
  * T57 hook: the answer height easing on [data-faq] details.
  */
-import { Minus, Plus } from 'lucide-react';
+import { Minus, Plus } from '@lucide/astro';
 import type { Ctx } from '../../../i18n';
 import Label from './Label.astro';
 
@@ -23,8 +23,8 @@ const { t } = ctx;
         <summary class="q-row" data-duet={i === 0 ? 'faq.row' : undefined}>
           <span class="q" data-duet="faq.q">{f.q}</span>
           <span class="toggle" aria-hidden="true" data-duet="faq.toggle">
-            <Plus className="ic ic-plus" {...{ 'data-duet': 'faq.icon' }} />
-            <Minus className="ic ic-minus" {...{ 'data-duet': 'faq.icon' }} />
+            <Plus class="ic ic-plus" {...{ 'data-duet': 'faq.icon' }} />
+            <Minus class="ic ic-minus" {...{ 'data-duet': 'faq.icon' }} />
           </span>
         </summary>
         <p class="answer" data-duet="faq.answer">{f.a}</p>

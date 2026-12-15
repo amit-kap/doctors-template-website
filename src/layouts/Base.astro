@@ -1,33 +1,33 @@
 ---
-import '../styles/glaze.css';
 // Rubik's Hebrew and Latin files load with the HTML, so text does not reflow when they arrive.
 import rubikHebrew from '@fontsource-variable/rubik/files/rubik-hebrew-wght-normal.woff2?url';
 import rubikLatin from '@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2?url';
 import '../styles/v2/tokens.css';
 import '../styles/base.css';
-import '../styles/themes.css';
 import '../styles/a11y.css';
 import '../styles/v2/motion.css';
 import { site } from '../site.config';
-import { dirOf, href, topicHref, type Ctx } from '../i18n';
+import { BASE, canonicalHref, dirOf, img, type Ctx } from '../i18n';
 import Header from '../components/v2/Header.astro';
 import Footer from '../components/v2/Footer.astro';
 import CornerButtons from '../components/v2/CornerButtons.astro';
 import A11yPanel from '../components/A11yPanel.astro';
 import { generator } from '../build-info';
 
-interface Props { ctx: Ctx; title?: string }
-const { ctx, title } = Astro.props;
+interface Props { ctx: Ctx; title?: string; description?: string; noindex?: boolean }
+/** `description`: the page's own text for search results and shared links; the site's text without it. `noindex`: keep out of search. */
+const { ctx, title, description, noindex } = Astro.props;
 const { t, lang } = ctx;
 const pageTitle = title ? `${title} | ${t.meta.siteName}` : t.meta.siteName;
-const brandStyle = [
-  site.brand.primary && `--primary:${site.brand.primary}`,
-  site.brand.accent && `--j-accent:${site.brand.accent}`,
-].filter(Boolean).join(';');
-const canonical = new URL(ctx.topic ? topicHref(ctx, ctx.topic.kind, ctx.topic.slug) : href(ctx, ctx.page), site.url).href;
+const brandStyle = site.brand.primary && `--primary:${site.brand.primary}`;
+/** Up to 160 characters, cut at the end of a word. */
+const shorten = (text: string) => (text.length <= 160 ? text : `${text.slice(0, 159).replace(/[\s,.–-]+\S*$/, '')}…`);
+const canonical = canonicalHref(ctx);
+const desc = shorten(description ?? t.meta.description);
+const shareImage = img(site.doctor.portrait);
 ---
 <!doctype html>
-<html lang={lang} dir={dirOf(lang)} data-template="journey" style={brandStyle || undefined}>
+<html lang={lang} dir={dirOf(lang)} style={brandStyle || undefined}>
   <head>
     <meta charset="utf-8" />
     <link rel="preload" href={rubikHebrew} as="font" type="font/woff2" crossorigin />
@@ -35,13 +35,18 @@ const canonical = new URL(ctx.topic ? topicHref(ctx, ctx.topic.kind, ctx.topic.s
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
     <title>{pageTitle}</title>
-    <meta name="description" content={t.meta.description} />
+    <meta name="description" content={desc} />
     {generator && <meta name="generator" content={generator} />}
-    <link rel="canonical" href={canonical} />
-    <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} type="image/svg+xml" />
-    <link rel="preconnect" href="https://images.unsplash.com" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href={`${BASE}/favicon.png`} type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href={`${BASE}/apple-touch-icon.png`} />
     <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.meta.siteName} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    {shareImage && <meta property="og:image" content={new URL(shareImage.src, site.url).href} />}
+    {shareImage && <meta property="og:image:alt" content={t.images[site.doctor.portrait]} />}
     <meta property="og:locale" content="he_IL" />
     <!-- Apply saved accessibility settings before first paint (no flash). -->
     <script is:inline>
@@ -62,7 +67,6 @@ const canonical = new URL(ctx.topic ? topicHref(ctx, ctx.topic.kind, ctx.topic.s
         }
       } catch (e) {}
     </script>
-    <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main">{t.ui.skipToContent}</a>

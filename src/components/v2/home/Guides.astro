@@ -1,6 +1,6 @@
 ---
 /** Parent guides: four speech-bubble cards that link to the guide pages. Desktop: cards with a link line, the 2nd and 4th lower. */
-import { MessageCircleQuestionMark } from 'lucide-react';
+import { MessageCircleQuestionMark } from '@lucide/astro';
 import { topicHref, type Ctx } from '../../../i18n';
 import ArrowIcon from './ArrowIcon.astro';
 
@@ -18,7 +18,7 @@ const TINTS = ['sky-tint', 'peach', 'mint', 'lilac'];
     {t.guides.map((g, i) => (
       <li data-reveal>
         <a class="bubble" href={topicHref(ctx, 'guides', g.slug)} style={`--tint:var(--v2-${TINTS[i % 4]})`} data-duet="guide">
-          <span class="icon" aria-hidden="true" data-duet="guide.icon"><MessageCircleQuestionMark className="q" {...{ 'data-duet': 'guide.icon-svg' }} /></span>
+          <span class="icon" aria-hidden="true" data-duet="guide.icon"><MessageCircleQuestionMark class="q" {...{ 'data-duet': 'guide.icon-svg' }} /></span>
           <span class="body">
             <span class="g-title" data-duet="guide.title">{g.title}</span>
             <span class="link"><span class="link-label" data-duet="guide.link-label">{t.ui.readMore}</span><ArrowIcon class="a" duet="guide.arrow" /></span>
@@ -33,7 +33,7 @@ const TINTS = ['sky-tint', 'peach', 'mint', 'lilac'];
   .guides { box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; padding: 6.75rem 1.25rem 0; font-family: var(--v2-font); color: var(--v2-navy); }
   .head { display: flex; flex-direction: column; align-items: flex-start; }
   .title { margin: 0; font-size: 2.25rem; line-height: 2.75rem; font-weight: 700; letter-spacing: -0.02em; color: var(--v2-navy); text-wrap: wrap; }
-  .lead { margin: 0.75rem 0 0; font-size: 1.0625rem; line-height: 1.75rem; color: var(--v2-body); text-wrap: wrap; }
+  .lead { margin: 0.75rem 0 0; max-inline-size: 38em; font-size: 1.0625rem; line-height: 1.75rem; color: var(--v2-body); text-wrap: wrap; }
   .bubbles { list-style: none; inline-size: 100%; display: flex; flex-direction: column; gap: 0.75rem; margin: 1.75rem 0 0; padding: 0; }
   .bubble { box-sizing: border-box; display: flex; align-items: center; gap: 1rem; padding: 1.25rem; border-radius: 1.75rem 1.75rem 0.5rem 1.75rem; border-end-start-radius: 0.5rem; border-end-end-radius: 1.75rem; background: var(--v2-white); box-shadow: var(--v2-shadow-soft); color: var(--v2-navy); text-decoration: none; }
   .icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; inline-size: 2.75rem; block-size: 2.75rem; border-radius: var(--v2-r-pill); background: var(--v2-sky-tint); }

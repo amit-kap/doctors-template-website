@@ -3,7 +3,7 @@
  * The block types of the inner layout's content column. One element per drawn block type, same markup
  * on phone and desktop; the phone cuts are CSS (below 64rem).
  */
-import { Accessibility, ArrowLeft, Check, Mail, MapPin, Minus, Phone, Plus, Quote, UserRound, X } from 'lucide-react';
+import { Accessibility, ArrowLeft, Check, Mail, MapPin, Minus, Phone, Plus, Quote, UserRound, X } from '@lucide/astro';
 import WazeIcon from '../../WazeIcon.astro';
 import { latin, type Ctx } from '../../../i18n';
 import Img from '../../Img.astro';
@@ -31,7 +31,7 @@ const html = (text: string, lead?: string) => (lead ? `<strong>${latin(lead, lan
     case 'quote':
       return (
         <figure class="quote" data-duet="quote">
-          <span class="quote-badge" data-duet="quote.badge"><Quote className="quote-icon" aria-hidden="true" {...{ 'data-duet': 'quote.icon' }} /></span>
+          <span class="quote-badge" data-duet="quote.badge"><Quote class="quote-icon" aria-hidden="true" {...{ 'data-duet': 'quote.icon' }} /></span>
           <blockquote class="quote-text" data-duet="quote.text">{b.text}</blockquote>
         </figure>
       );
@@ -103,7 +103,7 @@ const html = (text: string, lead?: string) => (lead ? `<strong>${latin(lead, lan
       return (
         <ul class="links" role="list" data-duet="links" data-seq data-reveal-kids>
           {b.items.map((it) => (
-            <li><a class="link-row" href={it.href} data-duet="links.row"><span class="link-title" data-duet="links.title">{it.title}</span><ArrowLeft className="link-arrow" aria-hidden="true" {...{ 'data-duet': 'links.arrow' }} /></a></li>
+            <li><a class="link-row" href={it.href} data-duet="links.row"><span class="link-title" data-duet="links.title">{it.title}</span><ArrowLeft class="link-arrow" aria-hidden="true" {...{ 'data-duet': 'links.arrow' }} /></a></li>
           ))}
         </ul>
       );
@@ -120,7 +120,7 @@ const html = (text: string, lead?: string) => (lead ? `<strong>${latin(lead, lan
             <li class="access-card" data-duet="access.card">
               <span class="access-label" data-duet="access.label">{it.label}</span>
               <span class:list={['access-pill', { no: !it.yes }]} data-duet="access.pill">
-                {it.yes ? <Check className="pill-icon" aria-hidden="true" {...{ 'data-duet': 'access.pill-icon' }} /> : <X className="pill-icon" aria-hidden="true" {...{ 'data-duet': 'access.pill-icon' }} />}
+                {it.yes ? <Check class="pill-icon" aria-hidden="true" {...{ 'data-duet': 'access.pill-icon' }} /> : <X class="pill-icon" aria-hidden="true" {...{ 'data-duet': 'access.pill-icon' }} />}
                 <span data-duet="access.pill-label">{it.pill}</span>
               </span>
             </li>
@@ -134,7 +134,7 @@ const html = (text: string, lead?: string) => (lead ? `<strong>${latin(lead, lan
             const Icon = CONTACT_ICONS[it.icon];
             return (
               <li class="contact-row" data-duet="contact.row">
-                <span class="contact-icon" aria-hidden="true" data-duet="contact.icon"><Icon className="contact-glyph" {...{ 'data-duet': 'contact.glyph' }} /></span>
+                <span class="contact-icon" aria-hidden="true" data-duet="contact.icon"><Icon class="contact-glyph" {...{ 'data-duet': 'contact.glyph' }} /></span>
                 <span class="contact-text" data-duet="contact.text">{it.text}{it.link && <>{' '}<a class="contact-link" href={it.link.href} dir="ltr">{it.link.text}</a></>}</span>
               </li>
             );
@@ -147,7 +147,7 @@ const html = (text: string, lead?: string) => (lead ? `<strong>${latin(lead, lan
       return (
         <a class="book-external" href={b.href} target="_blank" rel="noopener" data-duet="book-external">
           <span>{b.label}</span><span class="sr-only">{b.newWindow}</span>
-          <ArrowLeft className="book-arrow" aria-hidden="true" />
+          <ArrowLeft class="book-arrow" aria-hidden="true" />
         </a>
       );
     case 'address':
@@ -160,7 +160,7 @@ const html = (text: string, lead?: string) => (lead ? `<strong>${latin(lead, lan
               const Icon = NAV_ICONS[x.icon];
               return (
                 <a class="address-button" href={x.href} target="_blank" rel="noopener" data-duet="address.button">
-                  <Icon className="address-icon" aria-hidden="true" {...{ 'data-duet': 'address.icon' }} />
+                  <Icon class="address-icon" aria-hidden="true" {...{ 'data-duet': 'address.icon' }} />
                   <span data-duet="address.button-label">{x.label}</span><span class="sr-only">{x.newWindow}</span>
                 </a>
               );
@@ -171,7 +171,7 @@ const html = (text: string, lead?: string) => (lead ? `<strong>${latin(lead, lan
     case 'a11y-button':
       return (
         <button class="a11y-button" type="button" aria-haspopup="dialog" aria-controls="a11y-dialog" data-a11y-open data-duet="a11y-button">
-          <Accessibility className="a11y-button-icon" aria-hidden="true" {...{ 'data-duet': 'a11y-button.icon' }} />
+          <Accessibility class="a11y-button-icon" aria-hidden="true" {...{ 'data-duet': 'a11y-button.icon' }} />
           <span data-duet="a11y-button.label">{b.label}</span>
         </button>
       );
@@ -183,8 +183,8 @@ const html = (text: string, lead?: string) => (lead ? `<strong>${latin(lead, lan
               <summary class="faq-row" data-duet="faq.row">
                 <span class="faq-q" data-duet="faq.question" set:html={latin(it.q, lang)} />
                 <span class="faq-toggle" aria-hidden="true" data-duet="faq.toggle">
-                  <Plus className="t-plus" {...{ 'data-duet': 'faq.plus' }} />
-                  <Minus className="t-minus" {...{ 'data-duet': 'faq.minus' }} />
+                  <Plus class="t-plus" {...{ 'data-duet': 'faq.plus' }} />
+                  <Minus class="t-minus" {...{ 'data-duet': 'faq.minus' }} />
                 </span>
               </summary>
               <div class="faq-a" data-duet="faq.answer">

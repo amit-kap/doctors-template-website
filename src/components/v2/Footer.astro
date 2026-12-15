@@ -4,7 +4,7 @@
  * and the fine print. 80px stay free under it (Amit, 2026-12-15), where the fixed corner buttons rest at the end of the page.
  * On phones the two stacked contact buttons reach 40px higher, so the last row leaves them an empty spot (aria-hidden).
  */
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone } from '@lucide/astro';
 import Img from '../Img.astro';
 import WhatsAppIcon from '../WhatsAppIcon.astro';
 import { site } from '../../site.config';
@@ -51,21 +51,21 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
     <div class="clinic" data-duet="footer.clinic">
       <h2 class="col-title" data-duet="footer.col-title">{t.ui.footerClinic}</h2>
       <p class="row address" data-duet="footer.address">
-        <MapPin className="row-icon" aria-hidden="true" {...{ 'data-duet': 'footer.row-icon' }} />
+        <MapPin class="row-icon" aria-hidden="true" {...{ 'data-duet': 'footer.row-icon' }} />
         <span class="row-text" data-duet="footer.address-text">{t.address.street}, {t.address.city}</span>
       </p>
       <a class="row phone" href={`tel:${site.contact.phoneHref}`} aria-label={`${t.ui.call}: ${site.contact.phone}`} data-duet="footer.phone">
-        <Phone className="row-icon" aria-hidden="true" {...{ 'data-duet': 'footer.row-icon' }} />
+        <Phone class="row-icon" aria-hidden="true" {...{ 'data-duet': 'footer.row-icon' }} />
         <span class="row-text ltr" dir="ltr" data-duet="footer.phone-text"><span class="ul">{site.contact.phone}</span></span>
       </a>
       {wa && (
         <a class="row" href={wa} target="_blank" rel="noopener" aria-label={`${t.ui.whatsappFull} ${t.ui.newWindow}`} data-duet="footer.whatsapp">
-          <WhatsAppIcon className="row-icon" aria-hidden="true" {...{ 'data-duet': 'footer.row-icon' }} />
+          <WhatsAppIcon class="row-icon" aria-hidden="true" {...{ 'data-duet': 'footer.row-icon' }} />
           <span class="row-text" data-duet="footer.whatsapp-text"><span class="ul">{t.ui.whatsapp}</span></span>
         </a>
       )}
       <a class="row" href={`mailto:${site.contact.email}`} data-duet="footer.email">
-        <Mail className="row-icon" aria-hidden="true" {...{ 'data-duet': 'footer.row-icon' }} />
+        <Mail class="row-icon" aria-hidden="true" {...{ 'data-duet': 'footer.row-icon' }} />
         <span class="row-text ltr" dir="ltr" data-duet="footer.email-text"><span class="ul">{site.contact.email}</span></span>
       </a>
     </div>
@@ -106,7 +106,6 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
     :global(html:not([data-a11y-motion])) .ul { transition: background-size 300ms ease; }
   }
   .v2-footer a:focus-visible { outline: 3px solid var(--v2-navy); outline-offset: 3px; border-radius: 2px; }
-  .sr-only { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   /* ---- Phone (390 drawing) ---- */
   .columns { display: flex; flex-direction: column; gap: 2rem; padding-inline: 0.25rem; }

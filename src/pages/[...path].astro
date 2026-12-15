@@ -10,6 +10,7 @@ import Base from '../layouts/Base.astro';
 import Home from '../templates/v2/Home.astro';
 import Inner from '../templates/v2/Inner.astro';
 import { aboutPage, accessibilityPage, appointmentPage, privacyPage, servicesPage, topicPage } from '../templates/v2/pages';
+import type { InnerPage } from '../templates/v2/types';
 import ContactPills from '../components/v2/appointment/ContactPills.astro';
 
 export function getStaticPaths() {
@@ -41,13 +42,16 @@ const titles: Record<PageId, string | undefined> = {
   accessibility: t.ui.nav.accessibility,
   privacy: t.ui.nav.privacy,
 };
+const builders: Record<Exclude<PageId, 'home'>, (ctx: Ctx) => InnerPage> = {
+  about: aboutPage, services: servicesPage, appointment: appointmentPage, accessibility: accessibilityPage, privacy: privacyPage,
+};
+const inner = topicData ? topicPage(ctx, topicData) : page === 'home' ? undefined : builders[page](ctx);
+/** Search and share text: the page's own intro, or its first paragraph. */
+const first = inner?.rows[0]?.blocks[0];
+const description = inner?.head.intro?.[0] ?? (first?.type === 'p' ? first.text : undefined);
 ---
-<Base ctx={ctx} title={topicData ? topicData.title : titles[page]}>
-  {topicData && <Inner ctx={ctx} page={topicPage(ctx, topicData)} />}
-  {!topicData && page === 'home' && <Home ctx={ctx} />}
-  {!topicData && page === 'about' && <Inner ctx={ctx} page={aboutPage(ctx)} />}
-  {!topicData && page === 'services' && <Inner ctx={ctx} page={servicesPage(ctx)} />}
-  {!topicData && page === 'appointment' && <Inner ctx={ctx} page={appointmentPage(ctx)}><ContactPills slot="head-actions" ctx={ctx} /></Inner>}
-  {!topicData && page === 'accessibility' && <Inner ctx={ctx} page={accessibilityPage(ctx)} />}
-  {!topicData && page === 'privacy' && <Inner ctx={ctx} page={privacyPage(ctx)} />}
+<Base ctx={ctx} title={topicData ? topicData.title : titles[page]} description={description}>
+  {inner ? (
+    <Inner ctx={ctx} page={inner}>{page === 'appointment' && <ContactPills slot="head-actions" ctx={ctx} />}</Inner>
+  ) : <Home ctx={ctx} />}
 </Base>
