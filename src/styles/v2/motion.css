@@ -124,8 +124,8 @@
     html.v2-motion:not([data-a11y-motion]) .btn:is(.outline, .call:not(.flat)):hover {
       --v2-hover-tint: transparent !important; color: color-mix(in srgb, var(--v2-navy) 65%, white) !important;
     }
-    /* Treatment cards take the buttons' hover shrink, without the tint (Amit, 2026-12-14). */
-    html.v2-motion:not([data-a11y-motion]) a.card { transition: scale 200ms ease; will-change: scale; backface-visibility: hidden; }
-    html.v2-motion:not([data-a11y-motion]) a.card:hover { scale: 0.98; }
+    /* Treatment and guide cards take the buttons' hover shrink, without the tint (Amit, 2026-12-14). */
+    html.v2-motion:not([data-a11y-motion]) :is(a.card, a.bubble) { transition: scale 200ms ease; will-change: scale; backface-visibility: hidden; }
+    html.v2-motion:not([data-a11y-motion]) :is(a.card, a.bubble):hover { scale: 0.98; }
   }
 }
