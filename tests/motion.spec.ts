@@ -198,24 +198,14 @@ test.describe('hero figure (T65)', () => {
     await ctx.close();
   });
 
-  test('desktop: the photo slides down to 20px inside its arch as the hero scrolls away; none on phones', async ({ browser }) => {
-    const photo = '[data-hero-visual] .arch .photo';
+  test('the photo stays still inside its arch when the page scrolls (no parallax)', async ({ browser }) => {
     const { ctx, page } = await open(browser, '/');
     await page_waitFor(page);
-    await scrollBy(page, 0);
-    expect((await matrix(page, photo)).ty).toBeCloseTo(0, 1);
-    expect((await matrix(page, photo)).sx).toBeCloseTo(1.08, 3);
-    await scrollBy(page, 300);
-    const mid = (await matrix(page, photo)).ty;
-    expect(mid).toBeGreaterThan(2); expect(mid).toBeLessThan(20);
-    await scrollBy(page, 3000);
-    expect((await matrix(page, photo)).ty).toBeCloseTo(20, 1);
+    for (const y of [0, 300]) {
+      await scrollBy(page, y);
+      expect(await css(page, '[data-hero-visual] .arch .photo', 'transform')).toBe('none');
+    }
     await ctx.close();
-    const m = await open(browser, '/', { viewport: PHONE });
-    await page_waitFor(m.page);
-    await scrollBy(m.page, 300);
-    expect(await css(m.page, photo, 'transform')).toBe('none');
-    await m.ctx.close();
   });
 });
 

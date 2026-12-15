@@ -87,11 +87,6 @@ if (root.classList.contains('v2-motion') && allowed.matches) {
   /* Figure loops (T65): they pause while their figure is off screen. */
   const loops = new IntersectionObserver((es) => es.forEach((e) => e.target.toggleAttribute('data-off', !e.isIntersecting)));
   $$('[data-orbit-motion]').forEach((f) => loops.observe(f));
-  /* Hero photo follows the scroll (the CSS applies it on desktop only). */
-  const heroVisual = document.querySelector<HTMLElement>('[data-hero-visual]');
-  if (heroVisual) {
-    scrub(heroVisual, 1, 0, () => heroVisual.style.setProperty('--hp', String(clamp(scrollY / Math.max(1, heroVisual.offsetHeight)))));
-  }
 
   /* Closing panel. */
   $$('[data-cta-panel]').forEach((panel) => scrub(panel, 1, 0.5, (v) => panel.style.setProperty('--p', String(v))));
