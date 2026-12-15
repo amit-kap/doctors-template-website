@@ -99,8 +99,8 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
   }
   .links { list-style: none; padding: 0; margin: 0; }
   .v2-footer a { color: inherit; text-decoration: none; }
-  /* On hover a 2px line draws under the text, as on the cards, here from left to right (Amit, 2026-12-15). */
-  .ul { display: inline-block; max-inline-size: 100%; background: linear-gradient(currentColor, currentColor) left bottom / 0% 2px no-repeat; }
+  /* On hover a 2px line draws under the text, from right to left, as on the cards (Amit, 2026-12-15). */
+  .ul { display: inline-block; max-inline-size: 100%; background: linear-gradient(currentColor, currentColor) right bottom / 0% 2px no-repeat; }
   .v2-footer a:hover .ul { background-size: 100% 2px; }
   @media (prefers-reduced-motion: no-preference) {
     :global(html:not([data-a11y-motion])) .ul { transition: background-size 300ms ease; }
