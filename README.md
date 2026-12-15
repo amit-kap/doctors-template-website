@@ -20,8 +20,10 @@ npm install
 
 ## Deploy
 
+Push to `main`. Cloudflare builds the site and publishes it, so only approved changes go to `main`; unfinished work stays on a branch. Run `npm run check:launch` first. Settings are in `wrangler.jsonc`.
+
+The demo on GitHub Pages is separate:
+
 ```bash
 npm run deploy
 ```
-
-It builds for GitHub Pages and publishes with `gh-pages`. For a clinic, `npm run build` writes static files to `dist/` for any static host. Run `npm run check:launch` first.

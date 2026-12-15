@@ -9,3 +9,4 @@ test-report/
 playwright/.cache/
 .claude/worktrees/
 review/
+.wrangler/

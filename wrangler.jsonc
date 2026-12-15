@@ -1,0 +1,13 @@
+{
+  // Cloudflare hosting: static files only, free plan. The clinic's domain is connected at launch.
+  "name": "orymadgar",
+  "account_id": "160130bc7787ee204b1fc440e76727bc",
+  "compatibility_date": "2026-12-15",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
