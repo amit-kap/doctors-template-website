@@ -57,10 +57,11 @@
   /* Visit path: the badge fills as the marker passes it. */
   html.v2-motion[data-v2-ready]:not([data-a11y-motion]) [data-visit] .badge { transition: background-color 300ms, color 300ms, border-color 300ms; }
   html.v2-motion:not([data-a11y-motion]) [data-visit] [data-marker] { will-change: transform; }
-  /* Each step's photo stays hidden (its tinted frame shows) until the marker reaches the step's badge, then fades in; it hides
-     again if the visitor scrolls back above it (Amit, 2026-12-14). With motion off every photo shows. */
-  html.v2-motion:not([data-a11y-motion]) [data-visit] [data-step] .photo img { transition: opacity 600ms ease; }
-  html.v2-motion:not([data-a11y-motion]) [data-visit] [data-step]:not([data-state='done']) .photo img { opacity: 0; }
+  /* Each step's photo stays hidden (its tinted frame shows) until the marker reaches the step's badge, then it opens in a circle
+     from that badge while it settles from 112% to its size; it closes again if the visitor scrolls back above (Amit, 2026-12-15;
+     a plain fade before). The script sets the circle's centre and radius. With motion off every photo shows. */
+  html.v2-motion:not([data-a11y-motion]) [data-visit] [data-step] .photo img { clip-path: circle(var(--br, 150%) at var(--bx, 50%) var(--by, 50%)); transition: clip-path 1000ms cubic-bezier(0.45, 0, 0.2, 1), transform 1400ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  html.v2-motion:not([data-a11y-motion]) [data-visit] [data-step]:not([data-shown]) .photo img { clip-path: circle(0px at var(--bx, 50%) var(--by, 50%)); transform: scale(1.12); }
 
   /* About statement: words go from the muted text colour to navy one after another with scroll (script sets --p on the paragraph).
      The sheet fades from 30% opacity; muted is used instead so every word keeps 4.5:1 contrast wherever the scroll stops (WCAG 1.4.3). */

@@ -356,19 +356,25 @@ test.describe('treatment cards and guide bubbles', () => {
 });
 
 test.describe('visit path', () => {
+  /** Scroll, then wait until the marker has glided to its place (it eases there, 2026-12-15). */
+  const placeV = async (page: Page, sel: string, frac: number) => {
+    await place(page, sel, frac);
+    let prev = '';
+    await expect.poll(async () => { const now = await css(page, '[data-marker]', 'transform'); const same = now === prev; prev = now; return same; }, { intervals: [100] }).toBe(true);
+  };
   const states = (page: Page) => page.evaluate(() => Array.from(document.querySelectorAll('[data-step]')).map((s) => (s as HTMLElement).dataset.state));
   const markerY = (page: Page) => matrix(page, '[data-marker]').then((m) => m.ty);
   const clipH = (page: Page) => page.evaluate(() => Number(Array.from(document.querySelectorAll('[data-visit] clipPath rect')).find((r) => r.closest('svg')!.getBoundingClientRect().width > 0)!.getAttribute('height')));
   for (const [name, vp] of [['desktop', DESKTOP], ['phone', PHONE]] as const) {
     test(`${name}: steps turn done and the marker travels as you scroll, and back when you scroll up`, async ({ browser }) => {
       const { ctx, page } = await openWaiting(browser, '/', { viewport: vp }, '[data-step]', 3);
-      await place(page, '[data-visit] .stage', 1);
+      await placeV(page, '[data-visit] .stage', 1);
       expect(await states(page)).toEqual(['upcoming', 'upcoming', 'upcoming', 'upcoming']);
       expect(await css(page, '[data-step]', 'opacity', 3)).toBe('0'); // later steps wait to rise in
       const seen: { done: number; y: number; clip: number }[] = [];
       const total = await page.evaluate(() => (document.querySelector('[data-visit] .stage') as HTMLElement).offsetHeight);
       for (let y = innerHeight0(vp); y >= -total; y -= Math.round(total / 8)) {
-        await place(page, '[data-visit] .stage', y / vp.height);
+        await placeV(page, '[data-visit] .stage', y / vp.height);
         seen.push({ done: (await states(page)).filter((s) => s === 'done').length, y: await markerY(page), clip: await clipH(page) });
       }
       expect(seen[seen.length - 1].done).toBe(4); // path complete
@@ -383,7 +389,7 @@ test.describe('visit path', () => {
       await finishAll(page);
       for (let i = 0; i < 4; i++) expect(await css(page, '[data-step]', 'opacity', i)).toBe('1');
       // Back to the top of the section.
-      await place(page, '[data-visit] .stage', 1);
+      await placeV(page, '[data-visit] .stage', 1);
       expect(await states(page)).toEqual(['upcoming', 'upcoming', 'upcoming', 'upcoming']);
       await ctx.close();
     });
@@ -396,14 +402,14 @@ test.describe('visit path', () => {
       expect(await timing(page, '[data-step]', 0, 'opacity')).toMatchObject({ duration: 500 });
       expect(await css(page, '[data-step] .badge', 'transition-property')).toContain('background-color');
       expect(await css(page, '[data-step] .badge', 'transition-duration')).toContain('0.3s');
-      expect((await states(page))[0]).toBe('done');
+      await expect.poll(async () => (await states(page))[0]).toBe('done');
       await ctx.close();
     });
 
     test(`${name}: reduced motion shows the drawn state (steps 1 and 2 done) and nothing moves`, async ({ browser }) => {
       for (const o of [{ reduced: true }, { stopped: true }]) {
         const { ctx, page } = await open(browser, '/', { ...o, viewport: vp });
-        await place(page, '[data-visit] .stage', 0.5);
+        await placeV(page, '[data-visit] .stage', 0.5);
         expect(await states(page)).toEqual(['done', 'done', 'upcoming', 'upcoming']);
         expect(await css(page, '[data-marker]', 'transform')).toBe('none');
         for (let i = 0; i < 4; i++) expect(await css(page, '[data-step]', 'opacity', i)).toBe('1');
@@ -416,7 +422,7 @@ test.describe('visit path', () => {
   test('desktop: when the path is complete the steps sit where the reduced-motion steps sit', async ({ browser }) => {
     const m = await open(browser, '/');
     await page_waitFor(m.page);
-    await place(m.page, '[data-visit] .end', 0.5);
+    await placeV(m.page, '[data-visit] .end', 0.5);
     await finishAll(m.page);
     const r = await open(browser, '/', { reduced: true });
     for (const s of ['[data-step]', '[data-step] .badge', '[data-step] .photo', '[data-visit] .end']) {
@@ -426,6 +432,21 @@ test.describe('visit path', () => {
       }
     }
     await m.ctx.close(); await r.ctx.close();
+  });
+
+  test('photos are closed until the marker reaches their badge, then open in a circle; all show with motion off', async ({ browser }) => {
+    const radius = (page: Page, n: number) => css(page, '[data-step] .photo img', 'clip-path', n).then((c) => Number(/circle\(([\d.]+)px/.exec(c)?.[1] ?? NaN));
+    const { ctx, page } = await open(browser, '/');
+    await page_waitFor(page);
+    await placeV(page, '[data-visit] .stage', 1);
+    for (let i = 0; i < 4; i++) expect(await radius(page, i)).toBe(0);
+    await placeV(page, '[data-visit] .stage', 0.2);
+    await expect.poll(() => radius(page, 0)).toBeGreaterThan(400);
+    expect(await radius(page, 3)).toBe(0);
+    await ctx.close();
+    const r = await open(browser, '/', { reduced: true });
+    for (let i = 0; i < 4; i++) expect(await css(r.page, '[data-step] .photo img', 'clip-path', i)).toBe('none');
+    await r.ctx.close();
   });
 });
 const innerHeight0 = (vp: { height: number }) => vp.height * 1;

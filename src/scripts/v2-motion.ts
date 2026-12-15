@@ -147,12 +147,16 @@ if (root.classList.contains('v2-motion') && allowed.matches) {
     const desktop = matchMedia('(min-width: 64rem)');
 
     const reset = (m: Mode | null) => { if (m) m.clip.setAttribute('height', String(m.endY - m.vbY)); };
+    /* Where the path's progress is drawn (0 to 1), and when it was last drawn: the marker glides to the scroll's position. */
+    let cur: number | null = null;
+    let last = 0;
     const update = () => {
       const m = desktop.matches ? modes.wide : modes.narrow;
       if (!on() || !m) {
         marker.style.transform = '';
         reset(modes.wide); reset(modes.narrow);
         steps.forEach((s, i) => { s.dataset.state = drawn[i]; s.classList.add('in'); });
+        cur = null;
         return;
       }
       const r = m.svg.getBoundingClientRect();
@@ -161,8 +165,15 @@ if (root.classList.contains('v2-motion') && allowed.matches) {
       const stageBottom = stage.getBoundingClientRect().bottom;
       const top = vpY(m.path.getPointAtLength(0).y);
       const bottom = Math.min(vpY(m.path.getPointAtLength(m.total).y), m.cap ? stageBottom - 8 : Infinity);
-      // The marker follows a line 60% down the screen (was the middle), so it starts sooner (Amit, 2026-12-14).
-      const target = clamp(innerHeight * 0.6, top, bottom);
+      // The marker starts when the path's top is 85% down the screen and ends when the path's end is 60% down (the closing text and button in view under it), so it starts
+      // sooner and covers the path over a longer scroll; it also eases to its place instead of jumping (Amit, 2026-12-15).
+      const goal = clamp((innerHeight * 0.85 - top) / (bottom - top + innerHeight * 0.25));
+      const now = performance.now();
+      const away = bottom < 0 || top > innerHeight;
+      if (cur === null || away || Math.abs(goal - cur) < 0.0005) cur = goal;
+      else { cur += (goal - cur) * (1 - Math.exp(-Math.min(now - last, 32) / 250)); queue(); }
+      last = now;
+      const target = top + (bottom - top) * cur;
       let lo = 0, hi = m.total;
       for (let i = 0; i < 24; i++) { const mid = (lo + hi) / 2; if (vpY(m.path.getPointAtLength(mid).y) < target) lo = mid; else hi = mid; }
       const pt = m.path.getPointAtLength(hi);
@@ -170,7 +181,16 @@ if (root.classList.contains('v2-motion') && allowed.matches) {
       marker.style.transform = `translate(${(pt.x - m.endX) * k}px, ${(pt.y - m.endY) * k}px)`;
       steps.forEach((s) => {
         const b = s.querySelector('.badge')!.getBoundingClientRect();
-        s.dataset.state = target > b.top + b.height / 2 + 0.5 ? 'done' : 'upcoming';
+        const done = target > b.top + b.height / 2 + 0.5;
+        s.dataset.state = done ? 'done' : 'upcoming';
+        // The photo opens in a circle from its badge, once the marker is there and the photo is well on screen.
+        const photo = s.querySelector<HTMLElement>('.photo')!;
+        const p = photo.getBoundingClientRect();
+        const bx = b.left + b.width / 2 - p.left, by = b.top + b.height / 2 - p.top;
+        photo.style.setProperty('--bx', `${bx}px`);
+        photo.style.setProperty('--by', `${by}px`);
+        photo.style.setProperty('--br', `${Math.ceil(Math.hypot(Math.max(bx, p.width - bx), Math.max(by, p.height - by)))}px`);
+        s.toggleAttribute('data-shown', done && p.top + p.height / 2 < innerHeight * 0.85);
         if (s.getBoundingClientRect().top < innerHeight * 0.75) s.classList.add('in');
       });
     };

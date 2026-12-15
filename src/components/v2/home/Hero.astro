@@ -43,6 +43,8 @@ const label = [j.heroLabel, j.heroPlace].filter(Boolean).join(' ');
 </section>
 
 <style>
+  /* The drifting disc swings past the screen edge on phones: clip it, so the page does not scroll sideways. */
+  @media (max-width: 63.99rem) { .hero { overflow-x: clip; } }
   /* Hero buttons (Amit, 2026-12-14): every icon is 20px; the filled buttons (first visit, WhatsApp) take the page's cream
      for their label and icon instead of white. */
   .actions :global(.btn .ico) { inline-size: 1.25rem; block-size: 1.25rem; }
