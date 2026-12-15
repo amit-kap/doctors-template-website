@@ -4,12 +4,14 @@
  * the coral dot on the outer ring and the teal ring on the inner one (filled with the panel tint).
  * Put it first inside a panel with position: relative and overflow: hidden; the panel's content
  * needs position: relative to sit above it.
+ * `orbit`: the hero's slow loops (motion.css). Only a quarter of the rings shows, so each marker has three copies a quarter
+ * lap apart: one is always in view. With motion off the copies lie exactly under the drawn marker.
  */
 import { PANELS, rem, type PanelName } from './geometry';
 import Orbit from './Orbit.astro';
 
-interface Props { preset: PanelName; presetSm?: PanelName; duet: string }
-const { preset, presetSm, duet } = Astro.props;
+interface Props { preset: PanelName; presetSm?: PanelName; duet: string; orbit?: boolean }
+const { preset, presetSm, duet, orbit } = Astro.props;
 const d = PANELS[preset];
 const m = PANELS[presetSm ?? preset];
 const vars = (p: typeof d, s = '') =>
@@ -18,10 +20,11 @@ const vars = (p: typeof d, s = '') =>
   `--p-x${s}:${rem(p.dot.x)};--p-y${s}:${rem(p.dot.y)};--p-s${s}:${rem(p.dot.size)};` +
   `--t-x${s}:${rem(p.teal.x)};--t-y${s}:${rem(p.teal.y)};--t-s${s}:${rem(p.teal.size)};--t-l${s}:${rem(p.teal.line)};`;
 ---
-<span class="decor" style={vars(d) + vars(m, '-sm')} aria-hidden="true">
+<span class="decor" style={vars(d) + vars(m, '-sm')} aria-hidden="true" data-panel-orbit={orbit}>
   <Orbit class="po po-d" size={d.orbit.size} radii={d.orbit.radii} tone="white" duet={`${duet}.orbit`} />
   {presetSm && <Orbit class="po po-m" size={m.orbit.size} radii={m.orbit.radii} tone="white" duet={`${duet}.orbit`} />}
   <span class="disc" data-duet={`${duet}.disc`}></span>
+  {orbit && [1, 2, 3].map((q) => <><span class="dot" style={`--q:${q}`}></span><span class="teal" style={`--q:${q}`}></span></>)}
   <span class="dot" data-duet={`${duet}.dot`}></span>
   <span class="teal" data-duet={`${duet}.teal`}></span>
 </span>

@@ -95,6 +95,25 @@
 
   /* Closing panel: grows from 92% to full size as it scrolls in (script sets --p). */
   html.v2-motion:not([data-a11y-motion]) [data-cta-panel] { transform: scale(calc(0.92 + 0.08 * var(--p, 1))); }
+  /* Its copy rises line by line like the hero's, once, when the panel comes in (script adds .in) (Amit, 2026-12-15). */
+  html.v2-motion:not([data-a11y-motion]) [data-cta-panel]:not(.in) > :not(.decor, .sr-only) { opacity: 0; }
+  html.v2-motion:not([data-a11y-motion]) [data-cta-panel].in > :not(.decor, .sr-only) { animation: v2-rise 600ms var(--v2-ease-out) backwards; animation-delay: calc(var(--n, 4) * 80ms); }
+  html.v2-motion:not([data-a11y-motion]) [data-cta-panel] > :nth-child(2) { --n: 0; }
+  html.v2-motion:not([data-a11y-motion]) [data-cta-panel] > :nth-child(3) { --n: 1; }
+  html.v2-motion:not([data-a11y-motion]) [data-cta-panel] > :nth-child(4) { --n: 2; }
+  html.v2-motion:not([data-a11y-motion]) [data-cta-panel] > :nth-child(5) { --n: 3; }
+  /* Its decoration loops like the hero's figure, at the same speeds: the dots lap the outer ring (60s), the teal circles the inner
+     one the other way (80s), the disc drifts on a 24px circle (24s). --q spaces the copies a quarter lap apart. */
+  html.v2-motion:not([data-a11y-motion]) [data-panel-orbit] { --ocx: calc(var(--o-x) + var(--o-s) / 2); --ocy: calc(var(--o-y) + var(--o-s) / 2); --px: var(--p-x); --py: var(--p-y); --ps: var(--p-s); --tx: var(--t-x); --ty: var(--t-y); --ts: var(--t-s); }
+  @media (max-width: 63.99rem) {
+    html.v2-motion:not([data-a11y-motion]) [data-panel-orbit] { --ocx: calc(var(--o-x-sm) + var(--o-s-sm) / 2); --ocy: calc(var(--o-y-sm) + var(--o-s-sm) / 2); --px: var(--p-x-sm); --py: var(--p-y-sm); --ps: var(--p-s-sm); --tx: var(--t-x-sm); --ty: var(--t-y-sm); --ts: var(--t-s-sm); }
+  }
+  html.v2-motion:not([data-a11y-motion]) [data-panel-orbit] > .dot { transform-origin: calc(var(--ocx) - var(--px)) calc(var(--ocy) - var(--py)); animation: v2-turn 60s linear calc(var(--q, 0) * -15s) infinite; }
+  html.v2-motion:not([data-a11y-motion]) [data-panel-orbit] > .teal { transform-origin: calc(var(--ocx) - var(--tx)) calc(var(--ocy) - var(--ty)); animation: v2-turn 80s linear calc(var(--q, 0) * -20s) infinite reverse; }
+  html.v2-motion[dir='ltr']:not([data-a11y-motion]) [data-panel-orbit] > .dot { transform-origin: calc(var(--px) + var(--ps) - var(--ocx)) calc(var(--ocy) - var(--py)); }
+  html.v2-motion[dir='ltr']:not([data-a11y-motion]) [data-panel-orbit] > .teal { transform-origin: calc(var(--tx) + var(--ts) - var(--ocx)) calc(var(--ocy) - var(--ty)); }
+  html.v2-motion:not([data-a11y-motion]) [data-panel-orbit] > .disc { transform-origin: calc(50% + 1.5rem) 50%; animation: v2-turn 24s linear infinite; }
+  html.v2-motion:not([data-a11y-motion]) [data-cta-panel][data-off] [data-panel-orbit] > * { animation-play-state: paused; }
 
   /* The hover tint: a wash of the button's own text colour over its fill, 12%, so a navy button lightens, a white one
      takes a navy tint and a green one lightens, with one rule for every colour. A registered property lets it fade in. */
@@ -118,10 +137,10 @@
       .all-m, .pill, .submit, .book-external, .address-button, .a11y-button,
       [data-cta-panel] :is(.primary, .call, .wa), [data-slot='button'], a[data-tone], #a11y-dialog button
     ):hover:not(:disabled) { scale: 0.98; --v2-hover-tint: color-mix(in srgb, currentColor 12%, transparent); }
-    /* Outline buttons (the outline variant and the hero's call button) skip the grey wash: their fill stays, the text and
+    /* Outline buttons (the outline variant and the call buttons) skip the grey wash: their fill stays, the text and
        icon lighten instead (Amit, 2026-12-14). !important because the shared button rule above carries an id in its list. */
-    html.v2-motion:not([data-a11y-motion]) :is(.btn:is(.outline, .call:not(.flat)), .address-button) { transition: scale 200ms ease, color 200ms ease !important; }
-    html.v2-motion:not([data-a11y-motion]) :is(.btn:is(.outline, .call:not(.flat)), .address-button):hover {
+    html.v2-motion:not([data-a11y-motion]) :is(.btn:is(.outline, .call), .address-button, [data-cta-panel] .call) { transition: scale 200ms ease, color 200ms ease !important; }
+    html.v2-motion:not([data-a11y-motion]) :is(.btn:is(.outline, .call), .address-button, [data-cta-panel] .call):hover {
       --v2-hover-tint: transparent !important; color: color-mix(in srgb, var(--v2-navy) 65%, white) !important;
     }
     /* Treatment and guide cards take the buttons' hover shrink, without the tint (Amit, 2026-12-14). */

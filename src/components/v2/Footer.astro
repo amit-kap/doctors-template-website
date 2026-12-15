@@ -1,13 +1,14 @@
 ---
 /**
- * v2 footer, on every page: brand, site links, clinic contact, and a last row ("dock") that leaves the
- * corner buttons' spots free. The corner buttons are fixed; at the end of the page they rest in those spots.
- * The spots are empty boxes (aria-hidden): the buttons themselves are in CornerButtons.astro.
+ * v2 footer, on every page: brand, site links, clinic contact, and a last row ("dock") with the accessibility note
+ * and the fine print. 80px stay free under it (Amit, 2026-12-15), where the fixed corner buttons rest at the end of the page.
+ * On phones the two stacked contact buttons reach 40px higher, so the last row leaves them an empty spot (aria-hidden).
  */
 import { Mail, MapPin, Phone } from 'lucide-react';
+import Img from '../Img.astro';
 import WhatsAppIcon from '../WhatsAppIcon.astro';
 import { site } from '../../site.config';
-import { BASE, bookLink, href, whatsappHref, type Ctx, type PageId } from '../../i18n';
+import { bookLink, href, whatsappHref, type Ctx, type PageId } from '../../i18n';
 
 interface Props { ctx: Ctx }
 const { ctx } = Astro.props;
@@ -29,9 +30,7 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
   <div class="columns" data-duet="footer.columns" data-reveal-kids>
     <div class="brand-col" data-duet="footer.brand-col">
       <div class="brand" data-duet="footer.brand">
-        <span class="tile" data-duet="footer.logo-tile">
-          {site.doctor.logo && <img class="logo" src={`${BASE}${site.doctor.logo}`} alt="" width="40" height="48" data-duet="footer.logo" />}
-        </span>
+        {site.doctor.portrait && <span class="avatar" data-duet="footer.logo"><Img ctx={ctx} name={site.doctor.portrait} decorative /></span>}
         <span class="brand-text" data-duet="footer.brand-text">
           <span class="name" data-duet="footer.name">{t.doctor.fullName}</span>
           <span class="line" data-duet="footer.line">{t.doctor.brandLine}</span>
@@ -44,7 +43,7 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
       <h2 class="col-title" id="v2-footer-nav" data-duet="footer.col-title">{t.ui.footerNav}</h2>
       <ul class="links" role="list" data-duet="footer.links">
         {links.map((l) => (
-          <li><a href={l.href} aria-current={current(l.page)} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined} data-duet="footer.link">{t.ui.nav[l.page]}{l.external && <span class="sr-only"> {t.ui.newWindow}</span>}</a></li>
+          <li><a href={l.href} aria-current={current(l.page)} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined} data-duet="footer.link"><span class="ul">{t.ui.nav[l.page]}</span>{l.external && <span class="sr-only"> {t.ui.newWindow}</span>}</a></li>
         ))}
       </ul>
     </nav>
@@ -57,17 +56,17 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
       </p>
       <a class="row phone" href={`tel:${site.contact.phoneHref}`} aria-label={`${t.ui.call}: ${site.contact.phone}`} data-duet="footer.phone">
         <Phone className="row-icon" aria-hidden="true" {...{ 'data-duet': 'footer.row-icon' }} />
-        <span class="row-text ltr" dir="ltr" data-duet="footer.phone-text">{site.contact.phone}</span>
+        <span class="row-text ltr" dir="ltr" data-duet="footer.phone-text"><span class="ul">{site.contact.phone}</span></span>
       </a>
       {wa && (
         <a class="row" href={wa} target="_blank" rel="noopener" aria-label={`${t.ui.whatsappFull} ${t.ui.newWindow}`} data-duet="footer.whatsapp">
           <WhatsAppIcon className="row-icon" aria-hidden="true" {...{ 'data-duet': 'footer.row-icon' }} />
-          <span class="row-text" data-duet="footer.whatsapp-text">{t.ui.whatsapp}</span>
+          <span class="row-text" data-duet="footer.whatsapp-text"><span class="ul">{t.ui.whatsapp}</span></span>
         </a>
       )}
       <a class="row" href={`mailto:${site.contact.email}`} data-duet="footer.email">
         <Mail className="row-icon" aria-hidden="true" {...{ 'data-duet': 'footer.row-icon' }} />
-        <span class="row-text ltr" dir="ltr" data-duet="footer.email-text">{site.contact.email}</span>
+        <span class="row-text ltr" dir="ltr" data-duet="footer.email-text"><span class="ul">{site.contact.email}</span></span>
       </a>
     </div>
   </div>
@@ -75,7 +74,6 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
   <div class="dock" data-duet="footer.dock" data-reveal-kids>
     <div class="dock-row" data-duet="footer.dock-row">
       <div class="badge" data-duet="footer.badge">
-        <span class="spot spot-a11y" aria-hidden="true" data-fab-spot="a11y"></span>
         <p class="badge-text" data-duet="footer.badge-text">
           <span class="badge-title" data-duet="footer.badge-title">{t.ui.accessibleSite}</span>
           <span class="badge-detail" data-duet="footer.badge-detail">{t.ui.accessibleSiteLong}</span>
@@ -95,13 +93,18 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
   .v2-footer {
     --pad: clamp(1.5rem, 8.333vw, 7.5rem); /* side margin of the content: 120 at the 1440 drawing */
     display: flex; flex-direction: column;
-    padding: 4rem var(--v2-fab-edge) var(--v2-fab-edge);
+    padding: 4rem var(--v2-fab-edge) 5rem;
     max-inline-size: var(--v2-page-max); margin-inline: auto; /* the same centred 1440 column as the pages */
     font-family: var(--v2-font); color: var(--v2-body);
   }
   .links { list-style: none; padding: 0; margin: 0; }
   .v2-footer a { color: inherit; text-decoration: none; }
-  .v2-footer a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+  /* On hover a 2px line draws under the text, as on the cards, here from left to right (Amit, 2026-12-15). */
+  .ul { display: inline-block; max-inline-size: 100%; background: linear-gradient(currentColor, currentColor) left bottom / 0% 2px no-repeat; }
+  .v2-footer a:hover .ul { background-size: 100% 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-a11y-motion])) .ul { transition: background-size 300ms ease; }
+  }
   .v2-footer a:focus-visible { outline: 3px solid var(--v2-navy); outline-offset: 3px; border-radius: 2px; }
   .sr-only { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -109,8 +112,9 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
   .columns { display: flex; flex-direction: column; gap: 2rem; padding-inline: 0.25rem; }
   .brand-col { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
   .brand { display: flex; align-items: center; gap: 0.5rem; }
-  .tile { display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .logo { flex-shrink: 0; inline-size: 2.5rem; block-size: 3rem; object-fit: contain; }
+  /* The doctor's portrait in a circle, cropped to the face, as in the header (Amit, 2026-12-15). */
+  .avatar { flex-shrink: 0; overflow: hidden; inline-size: 2.5rem; block-size: 2.5rem; border-radius: var(--v2-r-pill); background: var(--v2-sky-tint); }
+  .avatar :global(img) { display: block; inline-size: 140%; max-inline-size: none; block-size: auto; margin-inline-start: -20%; }
   .brand-text { display: flex; flex-direction: column; }
   .name { font-size: 1rem; line-height: 1.25rem; font-weight: 700; color: var(--v2-navy); }
   .line { font-size: 0.75rem; line-height: 1rem; font-weight: 400; color: var(--v2-muted); }
@@ -134,13 +138,10 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
 
   /* The last row. On the phone it is a grid: the fine print across the top, the badge and the contact spot under it. */
   .dock { display: contents; }
-  .dock-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'fine fine' 'badge spot'; justify-content: space-between; align-items: end; row-gap: 1.5rem; grid-template-rows: auto minmax(6.5rem, auto); }
+  .dock-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'fine fine' 'badge spot'; justify-content: space-between; align-items: end; row-gap: 1.5rem; }
   .dock-row .fine { grid-area: fine; }
-  .badge { grid-area: badge; justify-self: start; max-inline-size: 100%; display: flex; align-items: center; gap: 0.75rem; }
-  .spot-contact { grid-area: spot; }
-  .spot { display: block; flex-shrink: 0; inline-size: var(--v2-fab); }
-  .spot-a11y { align-self: flex-end; block-size: var(--v2-fab); } /* level with the bottom: the fixed button rests here */
-  .spot-contact { block-size: 6.5rem; }
+  .badge { grid-area: badge; justify-self: start; max-inline-size: 100%; padding-inline-start: 0.25rem; }
+  .spot-contact { grid-area: spot; display: block; inline-size: var(--v2-fab); block-size: 2.5rem; }
   .badge-text { display: flex; flex-direction: column; inline-size: 11.25rem; flex-shrink: 1; min-inline-size: 0; }
   .badge-title { font-size: 0.9375rem; line-height: 1.375rem; font-weight: 700; color: var(--v2-navy); }
   .badge-detail { font-size: 0.8125rem; line-height: 1.25rem; font-weight: 400; color: var(--v2-muted); }
@@ -154,7 +155,7 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
     }
     .brand-col { flex: 0 1 22.5rem; align-items: stretch; gap: 1.25rem; }
     .brand { gap: 1rem; }
-    .tile { inline-size: 4rem; block-size: 4rem; background: var(--v2-white); border-radius: var(--v2-r-s); }
+    .avatar { inline-size: 4rem; block-size: 4rem; }
     .name { font-size: 1.375rem; line-height: 2rem; }
     .line { font-size: 0.9375rem; line-height: 1.5rem; }
     .specialty { font-size: 1rem; line-height: 1.75rem; }
@@ -173,28 +174,19 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
     .phone .row-text { font-weight: 700; color: var(--v2-navy); }
     .row-text.ltr { text-align: start; }
 
+    /* The same column as the rows above: the corner buttons stay in the side margins, so the row needs no spots. */
     .dock {
-      display: flex; align-items: flex-end;
-      margin-block-start: 4rem; padding-block-start: 2rem; min-block-size: 7.5rem; border-block-start: 1px solid var(--v2-hairline);
+      display: flex; inline-size: min(100% - 2 * (var(--pad) - var(--v2-fab-edge)), 75rem); margin-inline: auto;
+      margin-block-start: 4rem; padding-block-start: 2rem; border-block-start: 1px solid var(--v2-hairline);
     }
-    .dock-row { display: flex; flex: 1; align-items: stretch; gap: clamp(2rem, 5.556vw, 5rem); }
+    .dock-row { display: flex; flex: 1; align-items: flex-start; gap: clamp(2rem, 5.556vw, 5rem); }
     .dock-row .fine { flex: 1 1 0; margin: 0; padding: 0; border: 0; }
-    .badge { flex: 0 0 20.5rem; align-self: flex-end; gap: 1.5rem; }
-    .badge-text { inline-size: auto; flex: 1; }
+    .badge { flex: 0 0 20.5rem; padding: 0; }
+    .badge-text { inline-size: auto; }
     .badge-title { font-size: 1rem; line-height: 1.5rem; }
     .badge-detail { font-size: 0.875rem; line-height: 1.25rem; }
-    .spot-a11y { block-size: var(--v2-fab); }
-    .spot-contact { flex-shrink: 0; align-self: flex-end; block-size: 7.5rem; }
+    .spot-contact { display: none; }
     .disclaimer, .rights { font-size: 0.875rem; line-height: 1.5rem; }
     .dock-row .disclaimer { align-self: stretch; }
-  }
-  /* Wider than the 1440 drawing: the corner buttons stay at the screen edges, outside the centre column,
-     so the last row drops their spots and takes the same width as the columns above it. */
-  @media (min-width: 90.0625rem) {
-    .spot { display: none; }
-    .dock { inline-size: min(100% - 2 * (var(--pad) - var(--v2-fab-edge)), 75rem); margin-inline: auto; }
-    /* No button rests beside the badge any more, so it lines up with the top of the fine print. */
-    .dock-row { align-items: flex-start; }
-    .badge { align-self: flex-start; }
   }
 </style>

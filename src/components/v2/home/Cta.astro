@@ -15,14 +15,14 @@ const wa = whatsappHref();
 ---
 <section class="cta" aria-labelledby="cta-h" data-duet="cta">
   <div class="panel" data-duet="cta.panel" data-cta-panel>
-    <PanelDecor preset="panel" presetSm="panelSm" duet="cta.decor" />
+    <PanelDecor preset="panel" presetSm="panelSm" duet="cta.decor" orbit />
     <Label duet="cta.label" tint="white">{j.ctaLabel}</Label>
     <h2 id="cta-h" class="title" data-duet="cta.title">{j.ctaTitle}</h2>
     <p class="text" data-duet="cta.text">{j.ctaText}</p>
     <div class="actions" data-duet="cta.actions">
-      <Button variant="primary" href={book.href} external={book.external} extra={book.external ? t.ui.newWindow : undefined} duet="cta.book">{j.bookFirst}</Button>
+      <Button variant="primary" icon="calendar" href={book.href} external={book.external} extra={book.external ? t.ui.newWindow : undefined} duet="cta.book">{j.bookFirst}</Button>
       <div class="row" data-duet="cta.contact-row">
-        <Button variant="call" flat href={`tel:${site.contact.phoneHref}`} ariaLabel={`${t.ui.call}: ${site.contact.phone}`} duet="cta.call">{site.contact.phone}</Button>
+        <Button variant="call" href={`tel:${site.contact.phoneHref}`} ariaLabel={`${t.ui.call}: ${site.contact.phone}`} duet="cta.call">{site.contact.phone}</Button>
         {wa && <Button variant="wa" href={wa} external extra={t.ui.newWindow} duet="cta.wa">{t.ui.whatsapp}</Button>}
       </div>
     </div>
@@ -36,6 +36,9 @@ const wa = whatsappHref();
   .title { margin: 1.25rem 0 0; font-size: 2.5rem; line-height: 3rem; font-weight: 700; letter-spacing: -0.02em; color: var(--v2-navy); text-align: center; text-wrap: wrap; }
   .text { margin: 1rem 0 0; font-size: 1.0625rem; line-height: 1.75rem; color: var(--v2-body); text-align: center; text-wrap: wrap; }
   .actions { display: flex; flex-direction: column; gap: 0.75rem; inline-size: 100%; margin-block-start: 1.75rem; }
+  /* Same as the hero's buttons: 20px icons, cream text on the filled ones (Amit, 2026-12-15). */
+  .actions :global(.btn .ico) { inline-size: 1.25rem; block-size: 1.25rem; }
+  .actions :global(.btn.primary), .actions :global(.btn.wa) { color: var(--v2-cream); }
   .row { position: relative; display: flex; gap: 0.75rem; inline-size: 100%; }
 
   @media (min-width: 64rem) {

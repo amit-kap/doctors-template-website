@@ -557,6 +557,26 @@ test.describe('FAQ', () => {
 });
 
 test.describe('map and closing panel', () => {
+  for (const [name, vp] of [['desktop', DESKTOP], ['phone', PHONE]] as const) {
+    test(`${name}: the closing panel's copy rises once, and one dot and one teal circle are always in view on their rings`, async ({ browser }) => {
+      const { ctx, page } = await open(browser, '/', { viewport: vp });
+      await page_waitFor(page);
+      expect(await css(page, '[data-cta-panel] .title', 'opacity')).toBe('0');
+      await place(page, '[data-cta-panel]', 0.2);
+      await page.waitForFunction(() => document.querySelector('[data-cta-panel]')!.classList.contains('in'));
+      await finishAll(page);
+      expect(await css(page, '[data-cta-panel] .title', 'opacity')).toBe('1');
+      for (let sec = 100; sec < 220; sec += 7) {
+        const seen = await page.evaluate((ms) => {
+          const p = document.querySelector('[data-cta-panel]')!, r = p.getBoundingClientRect();
+          p.getAnimations({ subtree: true }).filter((a) => a.effect?.getTiming().iterations === Infinity).forEach((a) => { a.pause(); a.currentTime = ms; });
+          return ['.dot', '.teal'].map((q) => Array.from(p.querySelectorAll(`.decor > ${q}`)).filter((e) => { const b = e.getBoundingClientRect(); return b.right > r.left && b.bottom > r.top; }).length);
+        }, sec * 1000);
+        for (const n of seen) expect(n).toBeGreaterThanOrEqual(1);
+      }
+      await ctx.close();
+    });
+  }
   test('the map wipes in from its start edge in 500ms', async ({ browser }) => {
     const { ctx, page } = await open(browser, '/');
     await page_waitFor(page);

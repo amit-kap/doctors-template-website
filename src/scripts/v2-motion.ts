@@ -86,9 +86,14 @@ if (root.classList.contains('v2-motion') && allowed.matches) {
 
   /* Figure loops (T65): they pause while their figure is off screen. */
   const loops = new IntersectionObserver((es) => es.forEach((e) => e.target.toggleAttribute('data-off', !e.isIntersecting)));
-  $$('[data-orbit-motion]').forEach((f) => loops.observe(f));
+  $$('[data-orbit-motion], [data-cta-panel]').forEach((f) => loops.observe(f));
 
-  /* Closing panel. */
+  /* Closing panel: its copy comes in once a quarter of the panel shows; it grows with the scroll. */
+  const panels = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+    e.target.classList.add('in'); panels.unobserve(e.target);
+  }), { threshold: 0.25 });
+  $$('[data-cta-panel]').forEach((panel) => panels.observe(panel));
   $$('[data-cta-panel]').forEach((panel) => scrub(panel, 1, 0.5, (v) => panel.style.setProperty('--p', String(v))));
 
   /* ---- Enter the screen: reveal (section blocks, cards, bubbles, page tops, footer) and the map wipe. ---- */

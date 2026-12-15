@@ -20,15 +20,13 @@ interface Props {
   extra?: string;
   /** primary/outline: replaces the arrow and sits before the label (hero "first visit", About, Waze, Maps; Amit 2026-12-14/15). */
   icon?: 'waze' | 'pin' | 'calendar' | 'stethoscope';
-  /** call: no hairline border (closing panel). */
-  flat?: boolean;
   ariaLabel?: string;
 }
-const { variant, href, duet, external, extra, icon, flat, ariaLabel } = Astro.props;
+const { variant, href, duet, external, extra, icon, ariaLabel } = Astro.props;
 const ICONS = { waze: WazeIcon, pin: MapPin, calendar: CalendarDays, stethoscope: Stethoscope };
 const Icon = icon && ICONS[icon];
 ---
-<a class:list={['btn', variant, { flat }]} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined} aria-label={ariaLabel} data-duet={duet}>
+<a class:list={['btn', variant]} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined} aria-label={ariaLabel} data-duet={duet}>
   {(variant === 'primary' || variant === 'outline') && (Icon
     ? <><Icon className="ico" aria-hidden="true" {...{ 'data-duet': `${duet}.icon` }} /><span class="blabel" data-duet={`${duet}.label`}><slot /></span></>
     : <><span class="blabel" data-duet={`${duet}.label`}><slot /></span><ArrowIcon class="ico" duet={`${duet}.icon`} /></>)}
@@ -49,9 +47,8 @@ const Icon = icon && ICONS[icon];
   .outline :global(.ico) { inline-size: 1.125rem; block-size: 1.125rem; }
   .call, .wa { gap: 0.5rem; flex: 1; block-size: 3.25rem; font-size: 1rem; inline-size: auto; }
   .call :global(.ico), .wa :global(.ico) { inline-size: 1.125rem; block-size: 1.125rem; }
-  /* The hero's call button takes the outline variant's 2px navy border (Amit, 2026-12-14); the closing panel's flat one keeps its hairline. */
+  /* The call button takes the outline variant's 2px navy border (Amit, 2026-12-14; the closing panel too, 2026-12-15). */
   .call { background: var(--v2-white); border: 2px solid var(--v2-navy); color: var(--v2-navy); }
-  .call.flat { border: 1px solid var(--v2-hairline); }
   .wa { background: var(--v2-whatsapp); color: var(--v2-white); }
   .btn:focus-visible { outline: 3px solid var(--v2-navy); outline-offset: 3px; }
   .primary:focus-visible { outline-color: var(--v2-sky); }
@@ -62,6 +59,5 @@ const Icon = icon && ICONS[icon];
     .outline { font-size: 1.125rem; }
     .outline :global(.ico) { inline-size: 1.25rem; block-size: 1.25rem; }
     .call, .wa { flex: none; block-size: 3.5rem; padding-inline: 1.5rem; font-size: 1.125rem; }
-    .call.flat { border: 0; }
   }
 </style>

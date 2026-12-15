@@ -120,7 +120,7 @@ for (const vp of VIEWPORTS) {
     });
 
     for (const route of ROUTES) {
-      test(`(b) ${route} at the end of the page each button rests in the footer's last row, over no link or text`, async ({ page }) => {
+      test(`(b) ${route} at the end of the page the footer keeps 80px free and the buttons cover no link or text`, async ({ page }) => {
         await page.setViewportSize({ width: vp.w, height: vp.h });
         await page.emulateMedia({ reducedMotion: 'reduce' });
         await page.goto(route);
@@ -130,8 +130,6 @@ for (const vp of VIEWPORTS) {
           const rect = (e: Element) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; };
           const fabs = Object.fromEntries(['fab.a11y', 'fab.whatsapp', 'fab.call'].map((k) => [k, rect(document.querySelector(`[data-duet="${k}"]`)!)]));
           const row = rect(document.querySelector('[data-duet="footer.dock-row"]')!);
-          const spotA11y = rect(document.querySelector('[data-fab-spot="a11y"]')!);
-          const spotContact = rect(document.querySelector('[data-fab-spot="contact"]')!);
           // Every line of text and every link in the footer.
           const footer = document.querySelector('[data-duet="footer"]')!;
           const boxes: { what: string; l: number; r: number; t: number; b: number }[] = [];
@@ -141,25 +139,17 @@ for (const vp of VIEWPORTS) {
             const range = document.createRange(); range.selectNodeContents(n);
             for (const r of range.getClientRects()) if (r.width > 2 && r.height > 2) boxes.push({ what: `text "${n.textContent.trim().slice(0, 24)}"`, l: r.left, r: r.right, t: r.top, b: r.bottom });
           }
-          return { fabs, row, spotA11y, spotContact, boxes, scrollEnd: Math.abs(scrollY + innerHeight - document.documentElement.scrollHeight) < 1 };
+          return { fabs, below: innerHeight - row.b, boxes, scrollEnd: Math.abs(scrollY + innerHeight - document.documentElement.scrollHeight) < 1 };
         });
         expect(info.scrollEnd, 'scrolled to the very end').toBe(true);
+        expect(Math.round(info.below), '80px free under the last row').toBe(80);
         const problems: string[] = [];
         for (const [k, f] of Object.entries(info.fabs)) {
-          if (f.l < info.row.l - 1 || f.r > info.row.r + 1 || f.t < info.row.t - 1 || f.b > info.row.b + 1) problems.push(`${k} is outside the footer's last row`);
           for (const b of info.boxes) {
             const w = Math.min(f.r, b.r) - Math.max(f.l, b.l), h = Math.min(f.b, b.b) - Math.max(f.t, b.t);
             if (w > 1 && h > 1) problems.push(`${k} covers ${b.what} by ${w.toFixed(0)}×${h.toFixed(0)}px`);
           }
         }
-        // The contact buttons sit exactly on their spot; the accessibility button in the spot's column.
-        const stack = { l: info.fabs['fab.call'].l, r: info.fabs['fab.call'].r, t: info.fabs['fab.whatsapp'].t, b: info.fabs['fab.call'].b };
-        for (const [side, a, b] of [['left', stack.l, info.spotContact.l], ['right', stack.r, info.spotContact.r], ['top', stack.t, info.spotContact.t], ['bottom', stack.b, info.spotContact.b]] as const)
-          if (Math.abs(a - b) > 3) problems.push(`contact buttons ${side} ${a.toFixed(1)}, their spot ${b.toFixed(1)}`);
-        // Each button sits exactly in its spot (within 3px).
-        const a11y = info.fabs['fab.a11y'];
-        for (const [side, a, b] of [['left', a11y.l, info.spotA11y.l], ['right', a11y.r, info.spotA11y.r], ['top', a11y.t, info.spotA11y.t], ['bottom', a11y.b, info.spotA11y.b]] as const)
-          if (Math.abs(a - b) > 3) problems.push(`accessibility button ${side} ${a.toFixed(1)}, its spot ${b.toFixed(1)}`);
         expect(problems, problems.join('\n')).toEqual([]);
       });
 
