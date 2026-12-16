@@ -1,9 +1,13 @@
 {
   // Cloudflare hosting, free plan: static files, plus worker/index.ts for the appointment form.
-  // The clinic's domain is connected at launch.
   "name": "orymadgar",
   "account_id": "160130bc7787ee204b1fc440e76727bc",
   "compatibility_date": "2026-12-15",
+  // The clinic's domain: Cloudflare makes the DNS records and the certificates.
+  "routes": [
+    { "pattern": "orymadgar.co.il", "custom_domain": true },
+    { "pattern": "www.orymadgar.co.il", "custom_domain": true }
+  ],
   "workers_dev": true,
   "preview_urls": false,
   "main": "./worker/index.ts",
