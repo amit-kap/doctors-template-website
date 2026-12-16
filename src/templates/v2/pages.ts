@@ -31,7 +31,7 @@ export function aboutPage(ctx: Ctx): InnerPage {
       heading: s.title,
       blocks: [
         ...s.paragraphs.map((text) => ({ type: 'p' as const, text })),
-        ...(s.images?.length ? [{ type: 'photos' as const, items: s.images.map((image) => ({ image, caption: t.images[image] ?? '' })) }] : []),
+        ...(s.images?.length ? [{ type: 'photos' as const, items: s.images.map((image) => ({ image })) }] : []),
       ],
     })),
     { heading: t.serviceGroups[0]?.title ?? t.ui.nav.services, blocks: [{ type: 'list', items: t.services.map((s) => s.title), columns: 2 }] },
@@ -88,7 +88,7 @@ export function topicPage(ctx: Ctx, topic: Topic): InnerPage {
       intro: topic.intro.map((b) => b.text),
       back: { href: href(ctx, 'services'), label: L.backToServices },
       article: true,
-      visual: { kind: 'doctor', image: site.doctor.aboutPortrait, focus: '50% 30%', short: true },
+      visual: { kind: 'doctor', image: topic.image ?? site.doctor.aboutPortrait, focus: '50% 30%', short: true },
     },
     rows,
     // Guides end with their own question; surgeries use the clinic's standard closing.

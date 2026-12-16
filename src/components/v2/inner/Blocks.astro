@@ -89,12 +89,9 @@ const html = (text: string, lead?: string) => (lead ? `<strong>${latin(lead, lan
         <ul class="photos" role="list" data-duet="photos" data-reveal-kids>
           {b.items.map((it, i) => (
             <li class="photo" data-duet="photos.item">
-              <figure>
-                <div class="photo-frame" style={`--focus:${FOCUS[it.image] ?? '50% 50%'}`} data-duet="photos.frame">
-                  <Img ctx={ctx} name={it.image} sizes={`(max-width: 63.99rem) ${i === b.items.length - 1 && i % 2 === 0 ? '100vw' : '50vw'}, 26rem`} duet="photos.image" />
-                </div>
-                <figcaption data-duet="photos.caption">{it.caption}</figcaption>
-              </figure>
+              <div class="photo-frame" style={`--focus:${FOCUS[it.image] ?? '50% 50%'}`} data-duet="photos.frame">
+                <Img ctx={ctx} name={it.image} sizes={`(max-width: 63.99rem) ${i === b.items.length - 1 && i % 2 === 0 ? '100vw' : '50vw'}, 26rem`} duet="photos.image" />
+              </div>
             </li>
           ))}
         </ul>
@@ -227,14 +224,12 @@ const html = (text: string, lead?: string) => (lead ? `<strong>${latin(lead, lan
   .chip span { display: block; }
   .chip { padding: 0.5rem 1rem; border: 1px solid var(--v2-hairline); border-radius: var(--v2-r-pill); background: var(--v2-white); color: var(--v2-navy); font-size: 0.9375rem; line-height: 1.5rem; }
 
-  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 0.75rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
   .photo { min-inline-size: 0; }
   .photo:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .photo figure { display: flex; flex-direction: column; gap: 0.5rem; margin: 0; min-inline-size: 0; }
   .photo-frame { overflow: hidden; block-size: 13.25rem; border-radius: var(--v2-r-s); background: var(--v2-sky-tint); }
   .photo:last-child:nth-child(odd) .photo-frame { block-size: 16.5rem; }
   .photo-frame :global(img) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: var(--focus); }
-  .photo figcaption { color: var(--v2-muted); font-size: 0.875rem; line-height: 1.25rem; }
 
   .links { display: flex; flex-direction: column; box-sizing: border-box; inline-size: 100%; margin: 0; padding: 0.25rem 1.25rem; list-style: none; border-radius: var(--v2-r-s); background: var(--v2-white); }
   .link-row { display: flex; align-items: center; gap: 0.75rem; box-sizing: border-box; min-block-size: 3.5rem; padding-block: 0.5rem; border-block-end: 1px solid var(--v2-hairline); color: var(--v2-navy); text-decoration: none; }

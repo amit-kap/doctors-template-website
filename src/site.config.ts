@@ -53,7 +53,7 @@ export const site = {
     statementUpdated: '2026-12-16',
     /** Physical clinic accessibility – shown in the statement and contact page. */
     physical: {
-      stepFreeEntrance: true, // not confirmed by Ory yet
+      stepFreeEntrance: true, // confirmed by Ory, 2026-12-16
       elevator: true,
       accessibleParking: true,
       accessibleRestroom: true,
@@ -67,13 +67,17 @@ export const site = {
    * Alt texts live in src/content/he.ts → images.
    */
   images: {
-    /** Swapped 2026-12-10 for the light-shirt photo Amit sent (420px only; ask Ory for the full-size file). */
+    /** Swapped 2026-12-10 for the light-shirt photo Amit sent (420px; Ory sent the same size again on 2026-12-16). */
     'portrait-home': 'portrait-home.png',
     'conference-2021': 'conference-2021.jpg',
     'conference-lecture': 'conference-lecture.jpg',
     'microtia-lecture': 'microtia-lecture.jpg',
-    /** AI-made operating-room image from Ory (a "ChatGPT Image" file). */
+    /** Operating-room photos of Ory, edited with AI (Ory, 2026-12-16). Surgery pages pick theirs with `image` in he-topics.ts. */
+    'ai-or-portrait-1': 'operating-room-closeup.png',
     'ai-or-portrait-2': 'operating-room.png',
+    'ai-or-microscope-3': 'operating-room-microscope.png',
+    'ai-or-microscope-4': 'operating-room-microscope-tools.png',
+    'ai-or-headlight-5': 'operating-room-headlight.png',
     /** v2 AI images (Nano Banana 3), approved by Amit on 2026-12-16. */
     'v2-home-hero': 'home-hero.png',
     'v2-visit-1': 'visit-step-1-call.jpg',

@@ -296,7 +296,7 @@ export const surgeries: Topic[] = [
   },
   {
     "slug": "ear-tubes",
-    "image": "microscope-surgery",
+    "image": "ai-or-microscope-3",
     "title": "ניתוח כפתורים באוזניים בילדים",
     "intro": [
       {
@@ -433,7 +433,7 @@ export const surgeries: Topic[] = [
   },
   {
     "slug": "tympanoplasty",
-    "image": "microscope-surgery",
+    "image": "ai-or-microscope-4",
     "title": "טימפנופלסטיקה – ניתוח לסגירת נקב בעור התוף בילדים",
     "intro": [
       {
@@ -740,7 +740,7 @@ export const surgeries: Topic[] = [
   },
   {
     "slug": "thyroglossal-cyst",
-    "image": "ai-or-microscope-4",
+    "image": "ai-or-headlight-5",
     "title": "ציסטה תירוגלוסלית בילדים – אבחון וטיפול ניתוחי",
     "intro": [
       {

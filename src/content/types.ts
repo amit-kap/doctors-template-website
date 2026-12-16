@@ -6,7 +6,7 @@ export type Block = { type: 'p' | 'li' | 'note'; text: string; lead?: string };
 export interface Topic {
   slug: string;
   title: string;
-  /** Optional photo key from site.config.ts images, shown under the intro. */
+  /** Photo in the page head: a key of site.config.ts images. Empty = site.doctor.aboutPortrait. */
   image?: string;
   intro: Block[];
   sections: { h: string; blocks: Block[] }[];

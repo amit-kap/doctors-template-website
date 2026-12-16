@@ -20,8 +20,8 @@ export type InnerBlock =
   /** White card, dated entries on a line. An empty `year` is "today" (the current dot). */
   | { type: 'timeline'; items: { year: string; title: string; place: string }[] }
   | { type: 'chips'; items: string[] }
-  /** Photos with captions: a strip on desktop, a mosaic on phones. Keys of site.config images. */
-  | { type: 'photos'; items: { image: string; caption: string }[] }
+  /** Photos, described by their alt text only: a strip on desktop, a mosaic on phones. Keys of site.config images. */
+  | { type: 'photos'; items: { image: string }[] }
   /** White card of links with an arrow. */
   | { type: 'links'; items: { title: string; href: string }[] }
   /** Treatment-area cards (animal icon, tint, orbit); `page` links to the area's page. */
