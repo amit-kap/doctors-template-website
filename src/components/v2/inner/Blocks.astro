@@ -310,7 +310,7 @@ const html = (text: string, lead?: string) => (lead ? `<strong>${latin(lead, lan
   .tl-item { position: relative; display: flex; flex-direction: column; align-items: flex-start; box-sizing: border-box; inline-size: 100%; padding-inline-start: 2.25rem; }
   .tl-line { position: absolute; inset-inline-start: 0.4375rem; inset-block: 1.375rem -1.875rem; inline-size: 2px; background: var(--v2-navy); }
   .tl-dot { position: absolute; inset-inline-start: 0; inset-block-start: 0.25rem; inline-size: 1rem; block-size: 1rem; border-radius: var(--v2-r-pill); background: var(--v2-navy); }
-  .now .tl-dot { background: var(--v2-sky); box-shadow: var(--v2-focus-ring); }
+  .now .tl-dot { --in: 0px; --out: 6px; background: var(--v2-sky); box-shadow: 0 0 0 var(--in) var(--v2-white), 0 0 0 var(--out) rgba(43, 166, 222, 0.22), 0 0 0 calc(var(--out) + var(--gap, 2px)) var(--v2-white); }
   .tl-year { color: var(--v2-link); font-size: 1rem; font-weight: 700; line-height: 1.5rem; }
   .tl-text { display: contents; }
   .tl-title { margin-block-start: 0.25rem; color: var(--v2-navy); font-size: 1.0625rem; font-weight: 700; line-height: 1.625rem; }

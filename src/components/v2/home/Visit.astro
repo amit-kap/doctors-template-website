@@ -38,7 +38,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       {t.visit.map((s, i) => (
         <li class="step" data-step={i} data-state={i < DONE ? 'done' : 'upcoming'} data-duet="visit.step">
           <span class="badge" aria-hidden="true" data-duet="visit.badge" data-reveal><span class="num" data-duet="visit.badge-num">{pad(i + 1)}</span></span>
-          <div class="photo" style={`--tint:var(--v2-${TINTS[i]});--pos:${FOCUS[i]}`} data-duet="visit.photo" data-reveal>
+          <div class="photo" style={`--tint:var(--v2-${TINTS[i]});--pos:${FOCUS[i]}`} data-duet="visit.photo">
             <Img ctx={ctx} name={`v2-visit-${i + 1}`} decorative sizes="(max-width: 63.99rem) 90vw, 22.5rem" duet="visit.photo-img" />
           </div>
           <div class="text" data-duet="visit.text" data-reveal-kids>

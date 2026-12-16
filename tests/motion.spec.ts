@@ -198,6 +198,20 @@ test.describe('hero figure (T65)', () => {
     });
   }
 
+  for (const route of ['/about/', '/services/', '/surgery/tonsils/', '/appointment/', '/accessibility/', '/privacy/']) {
+    test(`${route}: the page head's circles turn at the hero's speeds`, async ({ browser }) => {
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
+      const page = await ctx.newPage();
+      await page.goto(route);
+      const loops = await page.evaluate(() => Array.from(document.querySelectorAll('.head [data-orbit-motion] > *')).flatMap((e) =>
+        e.getAnimations().filter((a) => a.effect?.getTiming().iterations === Infinity).map((a) => `${e.classList[0]} ${a.effect!.getTiming().duration}`)));
+      expect(loops).toEqual(expect.arrayContaining(['disc 24000', 'teal 80000']));
+      expect(loops.filter((l) => l === 'teal 80000')).toHaveLength(2);
+      if (!['/about/', '/surgery/tonsils/'].includes(route)) expect(loops).toContain('dot 60000');
+      await ctx.close();
+    });
+  }
+
   test('the loops pause while the hero is off screen', async ({ browser }) => {
     const { ctx, page } = await open(browser, '/');
     await page_waitFor(page);
@@ -478,20 +492,43 @@ test.describe('visit path', () => {
     await m.ctx.close(); await r.ctx.close();
   });
 
-  test('photos are closed until the marker reaches their badge, then open in a circle; all show with motion off', async ({ browser }) => {
-    const radius = (page: Page, n: number) => css(page, '[data-step] .photo img', 'clip-path', n).then((c) => Number(/circle\(([\d.]+)px/.exec(c)?.[1] ?? NaN));
-    const { ctx, page } = await open(browser, '/');
-    await page_waitFor(page);
-    await placeV(page, '[data-visit] .stage', 1);
-    for (let i = 0; i < 4; i++) expect(await radius(page, i)).toBe(0);
-    await placeV(page, '[data-visit] .stage', 0.2);
-    await expect.poll(() => radius(page, 0)).toBeGreaterThan(400);
-    expect(await radius(page, 3)).toBe(0);
-    await ctx.close();
-    const r = await open(browser, '/', { reduced: true });
-    for (let i = 0; i < 4; i++) expect(await css(r.page, '[data-step] .photo img', 'clip-path', i)).toBe('none');
-    await r.ctx.close();
-  });
+  for (const [name, vp] of [['desktop', DESKTOP], ['phone', PHONE]] as const) {
+    test(`${name}: the marker uncovers each photo from top to bottom, level with it on every frame; all show with motion off`, async ({ browser }) => {
+      const opened = (page: Page) => page.evaluate(() => Array.from(document.querySelectorAll<HTMLElement>('[data-step] .photo')).map((e) => Number(e.style.getPropertyValue('--open'))));
+      const { ctx, page } = await open(browser, '/', { viewport: vp });
+      await page_waitFor(page);
+      await placeV(page, '[data-visit] .stage', 1);
+      expect(await opened(page)).toEqual([0, 0, 0, 0]);
+      expect(await css(page, '[data-step] .photo', 'clip-path', 0)).toContain('100%');
+      // Scroll through the whole path and compare the photo's open edge with the marker on every frame.
+      const seen = await page.evaluate(async () => {
+        const stage = document.querySelector('[data-visit] .stage')!, marker = document.querySelector('[data-marker]')!;
+        const from = scrollY, to = from + stage.getBoundingClientRect().height + innerHeight * 0.4;
+        const out: { step: number; gap: number; opacity: string; time: string }[] = [];
+        // The last 120 frames stay in place, for the marker to glide to the end.
+        for (let y = from; y < to + 120 * 20; y += 20) {
+          scrollTo({ top: Math.min(y, to), behavior: 'instant' });
+          await new Promise((r) => requestAnimationFrame(() => setTimeout(r)));
+          const m = marker.getBoundingClientRect();
+          document.querySelectorAll<HTMLElement>('[data-step] .photo').forEach((e, step) => {
+            const r = e.getBoundingClientRect(), o = Number(e.style.getPropertyValue('--open')), c = getComputedStyle(e);
+            if (o > 0 && o < 1) out.push({ step, gap: Math.abs(r.top + r.height * o - (m.top + m.height / 2)), opacity: c.opacity, time: c.transitionDuration });
+          });
+        }
+        return out;
+      });
+      expect(new Set(seen.map((x) => x.step)).size, 'every photo was seen opening').toBe(4);
+      // The phone's path ends 8px above the last photo's foot, which the opening makes up for.
+      expect(Math.max(...seen.map((x) => x.gap))).toBeLessThan(name === 'phone' ? 10 : 2);
+      expect(seen.every((x) => x.opacity === '1' && x.time === '0s'), 'nothing else delays the photo').toBe(true);
+      await placeV(page, '[data-visit] .end', 0.5);
+      expect(await opened(page)).toEqual([1, 1, 1, 1]);
+      await ctx.close();
+      const r = await open(browser, '/', { reduced: true, viewport: vp });
+      for (let i = 0; i < 4; i++) expect(await css(r.page, '[data-step] .photo', 'clip-path', i)).toBe('none');
+      await r.ctx.close();
+    });
+  }
 });
 /** Every part of a visit step that enters on its own. */
 const STEP_PARTS = '[data-step] :is([data-reveal], [data-reveal-kids] > *)';
@@ -507,14 +544,14 @@ test.describe('credentials timeline (#71)', () => {
     const texts = Array.from(tl.querySelectorAll('.item-title, .item-place, .year'));
     return {
       line: getComputedStyle(line).transform, lineAnims: line.getAnimations().length,
-      dots: dots.map((d) => getComputedStyle(d).transform), dotAnims: dots.flatMap((d) => d.getAnimations()).length,
+      dots: dots.map((d) => getComputedStyle(d).transform), dotAnims: dots.map((d) => d.getAnimations().map((x) => `${(x as CSSAnimation).animationName} ${x.effect!.getTiming().duration}`).join()),
       texts: texts.map((x) => getComputedStyle(x).opacity), textTransforms: texts.map((x) => getComputedStyle(x).transform),
       loops: tl.getAnimations({ subtree: true }).filter((a) => a.effect?.getTiming().iterations !== 1).length,
       position: getComputedStyle(tl.closest('[data-duet="cred.panel"]')!).position,
     };
   }, T);
   for (const [name, vp] of [['desktop', DESKTOP], ['phone', PHONE]] as const) {
-    test(`${name}: line, dots and station text are complete before any scrolling within it, and there is no pulse`, async ({ browser }) => {
+    test(`${name}: line, dots and station text are complete before any scrolling within it, and only today's dot blinks and its ring pulses`, async ({ browser }) => {
       const { ctx, page } = await open(browser, '/', { viewport: vp });
       await page_waitFor(page);
       // Scrolled just to its edge (so it can be measured), the timeline is already whole: only the section entrance may run on it.
@@ -523,10 +560,11 @@ test.describe('credentials timeline (#71)', () => {
       expect(a.line, 'line is not scaled').toBe('none');
       expect(a.lineAnims, 'no line animation').toBe(0);
       expect(a.dots.every((d) => d === 'none'), 'dots are not scaled').toBe(true);
-      expect(a.dotAnims, 'no dot pop or pulse').toBe(0);
+      expect(a.dotAnims.slice(0, -1).every((x) => x === ''), 'the past dots are still').toBe(true);
+      expect(a.dotAnims.at(-1), 'today blinks').toBe('v2-blink 2000,v2-ring 2000');
       expect(a.texts.length > 0 && a.texts.every((o) => o === '1'), 'station text is not waiting for the line').toBe(true);
       expect(a.textTransforms.every((t) => t === 'none'), 'station text does not rise on its own').toBe(true);
-      expect(a.loops, 'nothing repeats in the timeline').toBe(0);
+      expect(a.loops, 'only its blink and ring repeat in the timeline').toBe(2);
       // It takes the same entrance as the other elements of its section (opacity and `translate` of the whole list, once).
       await place(page, T, 0.5);
       await page.waitForFunction((t) => document.querySelector(t)!.classList.contains('in'), T);
@@ -547,6 +585,23 @@ test.describe('credentials timeline (#71)', () => {
       await ctx.close();
     });
   }
+  test("today's ring keeps its thickness as it grows, and the white that ends the line stays put", async ({ browser }) => {
+    for (const [url, sel] of [['/', '.current .tdot'], ['/about/', '.now .tl-dot']]) {
+      const { ctx, page } = await open(browser, url);
+      const at = (t: number) => page.evaluate(([q, ms]) => {
+        const e = document.querySelector(q as string)!;
+        e.getAnimations().forEach((a) => { a.pause(); a.currentTime = ms as number; });
+        return Array.from(getComputedStyle(e).boxShadow.matchAll(/0px 0px 0px ([\d.]+)px/g), (m) => Number(m[1])); // inner white, ring, outer white
+      }, [sel, t] as const);
+      const rest = await at(0), wide = await at(1000);
+      expect(rest).toHaveLength(3);
+      near(wide[1] - rest[1], 2, 0.1);
+      near(wide[1] - wide[0], rest[1] - rest[0], 0.1);
+      near(wide[2], rest[2], 0.1);
+      near(wide[2] - wide[1], 2, 0.1);
+      await ctx.close();
+    }
+  });
   test('reduced motion and "stop animations": the same, nothing runs', async ({ browser }) => {
     for (const o of [{ reduced: true }, { stopped: true }]) {
       const { ctx, page } = await open(browser, '/', o);

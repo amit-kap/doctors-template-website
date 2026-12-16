@@ -34,10 +34,10 @@ const v = head.visual;
   </div>
   {v?.kind === 'doctor' && (
     <Figure ctx={ctx} preset="doctor" presetSm={v.short ? 'doctorSmShort' : 'doctorSm'} image={v.image} tint="mint"
-      focus={v.focus} focusSm={v.focusSm ?? v.focus} duet="head.visual" eager class="visual" reveal />
+      focus={v.focus} focusSm={v.focusSm ?? v.focus} duet="head.visual" eager class="visual" reveal orbit tealTwin />
   )}
   {v?.kind === 'scene' && (
-    <Figure ctx={ctx} preset="head" image={v.image} tint={v.tint} crop={v.crop} duet="head.visual" class="visual scene-visual" reveal />
+    <Figure ctx={ctx} preset="head" image={v.image} tint={v.tint} crop={v.crop} duet="head.visual" class="visual scene-visual" reveal orbit tealTwin />
   )}
 </header>
 

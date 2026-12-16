@@ -157,14 +157,11 @@ if (root.classList.contains('v2-motion') && allowed.matches) {
         const b = s.querySelector('.badge')!.getBoundingClientRect();
         const done = target > b.top + b.height / 2 + 0.5;
         s.dataset.state = done ? 'done' : 'upcoming';
-        // The photo opens in a circle from its badge, once the marker is there and the photo is well on screen.
+        // The marker uncovers the photo from top to bottom: the photo's open edge is always level with it (Amit, 2026-12-16).
+        // On phones the path ends just above the last photo's foot, so that photo is whole when the path is complete.
         const photo = s.querySelector<HTMLElement>('.photo')!;
         const p = photo.getBoundingClientRect();
-        const bx = b.left + b.width / 2 - p.left, by = b.top + b.height / 2 - p.top;
-        photo.style.setProperty('--bx', `${bx}px`);
-        photo.style.setProperty('--by', `${by}px`);
-        photo.style.setProperty('--br', `${Math.ceil(Math.hypot(Math.max(bx, p.width - bx), Math.max(by, p.height - by)))}px`);
-        s.toggleAttribute('data-shown', done && p.top + p.height / 2 < innerHeight * 0.85);
+        photo.style.setProperty('--open', String(clamp((target - p.top) / (Math.min(p.bottom, bottom) - p.top))));
       });
     };
     visits.push(update);

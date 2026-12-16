@@ -25,6 +25,8 @@ interface Props {
   focusSm?: string;
   /** Explicit photo crop inside the arch, px (Duet places some photos this way). */
   crop?: { w: number; h: number; x: number; y: number };
+  /** Closer crop: `scale` times the size that just covers the arch, with the photo's point x, y (0 to 1) in the arch's middle. */
+  zoom?: { scale: number; x: number; y: number };
   duet: string;
   eager?: boolean;
   decorative?: boolean;
@@ -36,14 +38,24 @@ interface Props {
   /** With orbit: a second teal circle on the inner ring, across the ring from the drawn one, turning the same way (hero, Amit 2026-12-14). */
   tealTwin?: boolean;
 }
-const { ctx, preset, presetSm, image, tint, surface = 'cream', focus = '50% 50%', focusSm, crop, duet, eager, decorative, class: cls , reveal, orbit, tealTwin } = Astro.props;
+const { ctx, preset, presetSm, image, tint, surface = 'cream', focus = '50% 50%', focusSm, crop, zoom, duet, eager, decorative, class: cls , reveal, orbit, tealTwin } = Astro.props;
 const d = FIGURES[preset];
 const m = FIGURES[presetSm ?? preset];
 if (('dot' in d) !== ('dot' in m)) throw new Error(`Figure ${preset}/${presetSm}: the presets must have the same parts`);
 
 /** Width the photo is drawn at: it covers the arch, so a tall arch draws it wider than itself. */
 const original = photo(image);
-const drawn = (a: { w: number; h: number }) => rem(Math.ceil(crop?.w ?? Math.max(a.w, original ? (a.h * original.width) / original.height : 0)));
+type Arch = { w: number; h: number };
+/** The photo's box inside an arch: as given by `crop`, or worked out from `zoom` (never leaving a gap at an edge). */
+const cropIn = (a: Arch) => {
+  if (!zoom || !original) return crop;
+  const k = zoom.scale * Math.max(a.w / original.width, a.h / original.height);
+  const w = original.width * k, h = original.height * k;
+  const at = (box: number, size: number, p: number) => Math.round(Math.min(0, Math.max(box - size, box / 2 - size * p)));
+  return { w: Math.ceil(w), h: Math.ceil(h), x: at(a.w, w, zoom.x), y: at(a.h, h, zoom.y) };
+};
+const cropD = cropIn(d.arch), cropM = cropIn(m.arch);
+const drawn = (a: Arch) => rem(Math.ceil(cropIn(a)?.w ?? Math.max(a.w, original ? (a.h * original.width) / original.height : 0)));
 const sizes = `(max-width: 63.99rem) ${drawn(m.arch)}, ${drawn(d.arch)}`;
 
 /** Position and size as custom properties: desktop --a-*, phone --a-*-sm. */
@@ -61,7 +73,8 @@ const style = [
   `--teal-line:${rem(d.teal.line)};--teal-line-sm:${rem(m.teal.line)};`,
   `--disc:var(--v2-${tint === 'sky' ? 'sky-tint' : tint});--surface:var(--v2-${surface});`,
   `--focus:${focus};--focus-sm:${focusSm ?? focus};`,
-  crop ? `--crop-w:${rem(crop.w)};--crop-h:${rem(crop.h)};--crop-x:${rem(crop.x)};--crop-y:${rem(crop.y)};` : '',
+  cropD ? `--crop-w:${rem(cropD.w)};--crop-h:${rem(cropD.h)};--crop-x:${rem(cropD.x)};--crop-y:${rem(cropD.y)};` : '',
+  zoom && cropM ? `--crop-w-sm:${rem(cropM.w)};--crop-h-sm:${rem(cropM.h)};--crop-x-sm:${rem(cropM.x)};--crop-y-sm:${rem(cropM.y)};` : '',
 ].join('');
 ---
 <div class:list={['fig', cls]} style={style} data-duet={duet} data-reveal={reveal ? '' : undefined} data-orbit-motion={orbit ? '' : undefined}>
@@ -69,7 +82,7 @@ const style = [
   {/* The orbit size and radii can differ per breakpoint: draw both, show one. */}
   <Orbit class="orbit-d" size={d.orbit.size} radii={d.orbit.radii} tone="sky" duet={`${duet}.orbit`} />
   {presetSm && <Orbit class="orbit-m" size={m.orbit.size} radii={m.orbit.radii} tone="sky" duet={`${duet}.orbit`} />}
-  <div class:list={['arch', { crop: !!crop }]} data-duet={`${duet}.arch`}>
+  <div class:list={['arch', { crop: !!cropD, zoom: !!zoom }]} data-duet={`${duet}.arch`}>
     <Img ctx={ctx} name={image} class="photo" duet={`${duet}.photo`} eager={eager} decorative={decorative} sizes={sizes} />
   </div>
   {'dot' in d && <span class="dot" aria-hidden="true" data-duet={`${duet}.dot`}></span>}
@@ -107,6 +120,7 @@ const style = [
     .fig :global(.orbit-m) { display: block; }
     .arch { --x: var(--arch-x-sm); --y: var(--arch-y-sm); --w: var(--arch-w-sm); --h: var(--arch-h-sm); border-radius: var(--arch-top-sm) var(--arch-top-sm) var(--arch-bottom-sm) var(--arch-bottom-sm); }
     .arch :global(.photo) { object-position: var(--focus-sm); }
+    .arch.zoom :global(.photo) { inline-size: var(--crop-w-sm); block-size: var(--crop-h-sm); inset-inline-end: var(--crop-x-sm); inset-block-start: var(--crop-y-sm); }
     .dot { --x: var(--dot-x-sm); --y: var(--dot-y-sm); --w: var(--dot-w-sm); --h: var(--dot-h-sm); }
     .teal { --x: var(--teal-x-sm); --y: var(--teal-y-sm); --w: var(--teal-w-sm); --h: var(--teal-h-sm); border-width: var(--teal-line-sm); }
   }
