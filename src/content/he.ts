@@ -273,9 +273,9 @@ const he: Content = {
       'סימון שפה וכיוון לכל עמוד',
     ],
     testedTitle: 'בדיקות שבוצעו',
-    // UPDATE after testing: list only what was really tested, with the date.
+    // List only what was really tested, with the date. Drop the last sentence once a screen-reader pass is done.
     tested:
-      'האתר נבדק בכלי הבדיקה האוטומטי axe-core, בניווט מקלדת בלבד, בהגדלת טקסט ל-200% ובמסך ברוחב 320 פיקסלים, בדפדפנים Chrome ו-Safari.',
+      'ב-16 בדצמבר 2026 נבדקו כל עמודי האתר בבדיקות אוטומטיות: כלי הבדיקה axe-core, ניווט במקלדת בלבד, הגדלת טקסט ל-200% ותצוגה במסך ברוחב 320 פיקסלים. הבדיקות נעשו במנועי הדפדפן Chromium (הבסיס של Chrome) ו-WebKit (הבסיס של Safari). האתר עדיין לא נבדק עם קורא מסך.',
     toolbarTitle: 'תפריט הנגישות',
     toolbar:
       'מהעמוד הזה אפשר לפתוח הגדרות תצוגה נוספות: גודל טקסט, ניגודיות גבוהה, גווני אפור, הדגשת קישורים, גופן קריא, ריווח טקסט ועצירת אנימציות. ההגדרות נשמרות לכל עמודי האתר. הן תוספת לנוחות, והאתר נגיש גם בלעדיהן.',

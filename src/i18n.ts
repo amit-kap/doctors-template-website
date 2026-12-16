@@ -46,8 +46,6 @@ export function bookLink(ctx: Pick<Ctx, 'lang'>): { href: string; external: bool
   return url ? { href: url, external: true } : { href: href(ctx, 'appointment'), external: false };
 }
 
-export const img = (key: string) => site.images[key];
-
 export const whatsappHref = (text = '') =>
   site.contact.whatsapp ? `https://wa.me/${site.contact.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}` : '';
 

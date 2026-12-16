@@ -28,6 +28,8 @@ const { ctx, page } = Astro.props;
   .inner { --inner-gutter: 1.25rem; box-sizing: border-box; max-inline-size: var(--v2-page-max); margin-inline: auto; font-family: var(--v2-font); }
   .inner .rows { box-sizing: border-box; padding-inline: var(--inner-gutter); }
   .inner .lt { white-space: nowrap; }
+  /* On the narrowest phones a long Latin name is wider than the screen, so it may wrap. */
+  @media (max-width: 22.49rem) { .inner .lt { white-space: normal; } }
   /* The form page: phone rows have a 12px gutter and headings keep 8px inside it. */
   .inner.form .rows { padding-inline: 0.75rem; }
   .inner.form .rows .heading { padding-inline: 0.5rem; }

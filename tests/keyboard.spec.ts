@@ -5,6 +5,7 @@
  *    pinned header or a corner button (WCAG 2.4.7, 2.4.11).
  *  - axe stays at 0 A/AA violations with high contrast, and with every panel setting on (docs/prd.md criterion 2).
  *  - With text at 200% there is no sideways scroll at 320px (criterion 3).
+ *  - At 320px, and with text at 200% on phone and desktop, no text is cut off by its box or the screen.
  */
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
@@ -37,13 +38,15 @@ const LOOK = `(el) => [el, el.parentElement, el.closest('label')].filter(Boolean
 
 for (const route of ROUTES) {
   for (const width of [1440, 390]) {
-    test(`keyboard ${route} at ${width}: skip link, visible and unobscured focus`, async ({ page }) => {
+    test(`keyboard ${route} at ${width}: skip link, visible and unobscured focus`, async ({ page, browserName }) => {
+      // Safari's Tab skips links unless the user turns that on in its settings; Option+Tab always visits them.
+      const TAB = browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
       test.setTimeout(120_000);
       await page.setViewportSize({ width, height: width >= 1000 ? 900 : 844 });
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto(route);
 
-      await page.keyboard.press('Tab');
+      await page.keyboard.press(TAB);
       expect(await page.evaluate(() => document.activeElement?.classList.contains('skip-link')), 'first Tab stop is the skip link').toBe(true);
       await page.keyboard.press('Enter');
       expect(await page.evaluate(() => location.hash), 'skip link goes to #main').toBe('#main');
@@ -52,7 +55,7 @@ for (const route of ROUTES) {
       const problems: string[] = [];
       const seen = new Set<unknown>();
       for (let i = 0; i < 250; i++) {
-        await page.keyboard.press('Tab');
+        await page.keyboard.press(TAB);
         const info = await page.evaluate(`(() => {
           const el = document.activeElement;
           if (!el || el === document.body) return null;
@@ -77,6 +80,7 @@ for (const route of ROUTES) {
         if (!inView) problems.push(`focused but off screen: ${id}`);
         if (covered) problems.push(`focused but covered by ${by}: ${id}`);
       }
+      expect(seen.size, 'Tab reaches the page, not only the skip link').toBeGreaterThan(5);
       expect(problems, problems.join('\n')).toEqual([]);
     });
   }
@@ -102,5 +106,41 @@ for (const route of ROUTES) {
     await page.goto(route);
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(over).toBeLessThanOrEqual(0);
+  });
+
+  if (route !== '/kit/') test(`no text is cut off on ${route} at 320 and with text at 200%`, async ({ browser }) => {
+    const problems: string[] = [];
+    for (const [width, scale] of [[320, 1], [640, 1], [320, 2], [640, 2], [1280, 2], [1440, 2]]) {
+      const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+      await withPanel(page, { scale });
+      await page.goto(route);
+      await page.evaluate(() => document.fonts.ready);
+      const cut = await page.evaluate(() => {
+        const bad = new Set<string>();
+        const vw = document.documentElement.clientWidth;
+        const over = document.documentElement.scrollWidth - vw;
+        if (over > 0) bad.add(`page scrolls sideways by ${over}px`);
+        for (const el of document.querySelectorAll<HTMLElement>('header *, main *, footer *')) {
+          if (!el.offsetWidth || el.closest('.sr-only, .skip-link, [aria-hidden="true"], svg, details:not([open])')) continue;
+          if (![...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent!.trim()) || getComputedStyle(el).visibility === 'hidden') continue;
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const t = range.getBoundingClientRect();
+          if (!t.width) continue;
+          const name = el.textContent!.trim().slice(0, 30);
+          if (t.left < -1 || t.right > vw + 1) bad.add(`off screen: ${name}`);
+          for (let p: HTMLElement | null = el; p && p !== document.body; p = p.parentElement) {
+            const s = getComputedStyle(p);
+            if (s.overflowX === 'visible' && s.overflowY === 'visible') continue;
+            const b = p.getBoundingClientRect();
+            if (t.bottom > b.bottom + 3 || t.top < b.top - 3 || t.right > b.right + 3 || t.left < b.left - 3) { bad.add(`cut off by .${p.className}: ${name}`); break; }
+          }
+        }
+        return [...bad];
+      });
+      problems.push(...cut.map((c) => `${width}px, text ${scale * 100}%: ${c}`));
+      await page.close();
+    }
+    expect(problems, problems.join('\n')).toEqual([]);
   });
 }

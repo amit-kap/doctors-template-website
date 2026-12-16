@@ -25,7 +25,7 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
   <div class="scrim" data-menu-scrim data-duet="menu.scrim" hidden></div>
   <div class="bar" data-duet="header.bar">
     <a class="brand" href={href(ctx, 'home')} aria-current={current('home')} data-duet="header.brand">
-      {site.doctor.portrait && <span class="avatar" data-duet="header.logo"><Img ctx={ctx} name={site.doctor.portrait} decorative eager /></span>}
+      {site.doctor.portrait && <span class="avatar" data-duet="header.logo"><Img ctx={ctx} name={site.doctor.portrait} decorative eager sizes="(max-width: 63.99rem) 3.5rem, 5.75rem" /></span>}
       <span class="brand-text" data-duet="header.brand-text">
         <span class="name" data-duet="header.name">{t.doctor.fullName}</span>
         <span class="line" data-duet="header.line">{t.doctor.brandLine}</span>

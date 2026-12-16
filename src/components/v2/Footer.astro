@@ -30,7 +30,7 @@ const current = (p: PageId) => (ctx.page === p ? (ctx.topic ? 'true' : 'page') :
   <div class="columns" data-duet="footer.columns" data-reveal-kids>
     <div class="brand-col" data-duet="footer.brand-col">
       <div class="brand" data-duet="footer.brand">
-        {site.doctor.portrait && <span class="avatar" data-duet="footer.logo"><Img ctx={ctx} name={site.doctor.portrait} decorative /></span>}
+        {site.doctor.portrait && <span class="avatar" data-duet="footer.logo"><Img ctx={ctx} name={site.doctor.portrait} decorative sizes="(max-width: 63.99rem) 3.5rem, 5.75rem" /></span>}
         <span class="brand-text" data-duet="footer.brand-text">
           <span class="name" data-duet="footer.name">{t.doctor.fullName}</span>
           <span class="line" data-duet="footer.line">{t.doctor.brandLine}</span>

@@ -87,11 +87,11 @@ const html = (text: string, lead?: string) => (lead ? `<strong>${latin(lead, lan
     case 'photos':
       return (
         <ul class="photos" role="list" data-duet="photos" data-reveal-kids>
-          {b.items.map((it) => (
+          {b.items.map((it, i) => (
             <li class="photo" data-duet="photos.item">
               <figure>
                 <div class="photo-frame" style={`--focus:${FOCUS[it.image] ?? '50% 50%'}`} data-duet="photos.frame">
-                  <Img ctx={ctx} name={it.image} sizes="(max-width: 64rem) 50vw, 24rem" duet="photos.image" />
+                  <Img ctx={ctx} name={it.image} sizes={`(max-width: 63.99rem) ${i === b.items.length - 1 && i % 2 === 0 ? '100vw' : '50vw'}, 26rem`} duet="photos.image" />
                 </div>
                 <figcaption data-duet="photos.caption">{it.caption}</figcaption>
               </figure>

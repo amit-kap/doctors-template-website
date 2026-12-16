@@ -4,23 +4,26 @@
  * Minimal data by design (Privacy Protection Law, Amendment 13): name, phone, a preferred time of day and
  * the subject from the clinic's list. No medical details, consent and notice at the point of collection,
  * no CAPTCHA (a honeypot instead).
- * site.contact.formEndpoint set → POST (Formspree / Web3Forms / own API). Empty → opens an e-mail draft.
+ * site.contact.formEndpoint set → POST (our worker/index.ts, Formspree / Web3Forms / own API). Empty → opens an e-mail draft.
  * States: empty, focus, filled, errors (a summary on top and a message under each bad field),
  * sending (button greyed), sent (a message replaces the button), failed (a message, the button stays).
  */
 import { ArrowLeft, Check, ChevronDown, CircleAlert, CircleCheck, Lock } from '@lucide/astro';
 import { site } from '../../../site.config';
-import { href, type Ctx } from '../../../i18n';
+import { BASE, href, type Ctx } from '../../../i18n';
 
 interface Props { ctx: Ctx }
 const { ctx } = Astro.props;
 const { t } = ctx;
 const a = t.appointment;
+// Our own endpoint exists on Cloudflare only: the GitHub Pages demo (served under a base path) opens an e-mail draft.
+const endpoint = BASE && site.contact.formEndpoint.startsWith('/') ? '' : site.contact.formEndpoint;
 const subjects = [...t.services.map((s) => s.title), a.serviceOther];
 ---
 <form
   class="form" novalidate aria-label={a.formTitle}
-  data-endpoint={site.contact.formEndpoint}
+  method="post" action={endpoint || undefined}
+  data-endpoint={endpoint}
   data-email={site.contact.email}
   data-msg-sending={a.sending}
   data-msg-success={a.success}

@@ -47,7 +47,7 @@ test('the tab icon and the phone home-screen icon exist', async ({ page, request
 
 test('every image that ships is used by a page', () => {
   const html = (readdirSync('dist', { recursive: true }) as string[]).filter((f) => f.endsWith('.html')).map((f) => readFileSync(`dist/${f}`, 'utf8')).join('');
-  expect(readdirSync('dist/images').filter((f) => !f.startsWith('.') && !html.includes(f))).toEqual([]);
+  expect(readdirSync('dist/_astro').filter((f) => /\.(webp|jpe?g|png|avif)$/.test(f) && !html.includes(f))).toEqual([]);
 });
 
 test('phones do not download the desktop-only head image', async ({ page }) => {

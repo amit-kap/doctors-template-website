@@ -14,7 +14,7 @@ export default defineConfig({
   use: { baseURL: `http://localhost:${PORT}`, ...devices['Desktop Chrome'], deviceScaleFactor: 1 },
   projects: [
     { name: 'chromium', testIgnore: /motion-webkit/ },
-    { name: 'webkit', use: { ...devices['Desktop Safari'], deviceScaleFactor: 1 }, testMatch: /motion.*\.spec\.ts$/ },
+    { name: 'webkit', use: { ...devices['Desktop Safari'], deviceScaleFactor: 1 }, testMatch: /(motion.*|a11y|keyboard|layout|form)\.spec\.ts$/ },
   ],
   webServer: { command: `node tests/serve.mjs ${PORT}`, url: `http://localhost:${PORT}/`, reuseExistingServer: !process.env.CI, timeout: 60_000 },
 });

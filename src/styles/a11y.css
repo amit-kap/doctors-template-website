@@ -92,6 +92,21 @@ html[style*='--a11y-scale'] body :is(.v2-header, main, .v2-footer) * { min-inlin
 html[style*='--a11y-scale'] body :is(.v2-header, main, .v2-footer) *:not(input, select, textarea, svg, svg *) { white-space: normal !important; }
 html[style*='--a11y-scale'] .v2-header :is(.bar, .actions) { flex-wrap: wrap; block-size: auto; min-block-size: 0; }
 html[style*='--a11y-scale'] .v2-header .bar { border-radius: 1.5rem; }
+/* Buttons and tall cards grow with their text, and buttons that no longer fit side by side go one under another. */
+html[style*='--a11y-scale'] body main :is(.actions, .pills, :is(.actions, .pills) :is(.pair, .row)) { flex-wrap: wrap; }
+html[style*='--a11y-scale'] body main :is(.actions, .pills) :is(.btn, .primary, .call, .wa, .pill) { flex: 0 1 auto; max-inline-size: 100%; block-size: auto; min-block-size: 3.25rem; padding-block: 0.5rem; }
+html[style*='--a11y-scale'] body main .card.tall { block-size: auto; gap: 1.25rem; }
+@media (min-width: 64rem) {
+  html[style*='--a11y-scale'] body main .card.tall { min-block-size: 23.5rem; }
+  /* Fewer, wider cards per row as the text grows, so words stay whole. */
+  html[style*='--a11y-scale'] body main .treat .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+}
+/* Phones: the closing panel gives its side space to the text, so a phone number stays on one line. */
+@media (max-width: 30rem) {
+  html[style*='--a11y-scale'] body main :is(.cta, .closing) { padding-inline: 0.25rem; }
+  html[style*='--a11y-scale'] body main :is(.cta, .closing) .panel { padding-inline: 0.5rem; }
+  html[style*='--a11y-scale'] body main :is(.actions, .pills) :is(.btn, .primary, .call, .wa, .pill) { gap: 0.25rem; padding-inline: 0.25rem; flex-grow: 1; }
+}
 
 /* High contrast: the v2 palette maps to black, white and yellow. Dark text colours turn white, light
    surfaces and tints turn black or dark grey, accents turn yellow, so a navy button with white text

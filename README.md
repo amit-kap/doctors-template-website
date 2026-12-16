@@ -22,6 +22,17 @@ npm install
 
 Push to `main`. Cloudflare builds the site and publishes it, so only approved changes go to `main`; unfinished work stays on a branch. Run `npm run check:launch` first. Settings are in `wrangler.jsonc`.
 
+### Appointment form
+
+`worker/index.ts` emails each request to the clinic through Cloudflare Email Service (free to a verified address). Set it up once in the Cloudflare dashboard, **before** pushing to `main`:
+
+1. The domain is active on the account.
+2. Compute > Email Service > Email Sending > Onboard Domain: choose the clinic's domain.
+3. Compute > Email Service > Email Routing > Destination Addresses: add the clinic's address. The clinic opens the email it gets and clicks "Verify email address".
+4. After publishing, send one request from the live site and check that it arrives, also in spam.
+
+The address is in two places that must match: `contact.email` in `src/site.config.ts` and `destination_address` in `wrangler.jsonc` (`npm run check:launch` compares them). To try it locally without sending email: `npm run build && npx wrangler dev`.
+
 The demo on GitHub Pages is separate:
 
 ```bash

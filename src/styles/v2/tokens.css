@@ -50,7 +50,7 @@
 
   /* Function */
   --v2-success: #1E7B5E; /* check and lock icons on mint; the WhatsApp green is for WhatsApp only */
-  --v2-whatsapp: #25D467;
+  --v2-whatsapp: #1E7B5E;
   --v2-field-border: #7A84A6;
   --v2-error: #B42318;
   --v2-error-tint: #FDECEA;  /* error and failure message boxes */

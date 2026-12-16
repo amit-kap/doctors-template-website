@@ -42,14 +42,18 @@ for (const f of files) {
   });
 }
 
-for (const f of ['src/content/he.ts']) {
-  if (readFileSync(join(root, f), 'utf8').includes('UPDATE after testing'))
-    warnings.push(`${f}  statement.tested: list only the browsers and screen readers really tested, then delete the UPDATE comment`);
-}
+if (readFileSync(join(root, 'src/content/he.ts'), 'utf8').includes('עדיין לא נבדק עם קורא מסך'))
+  warnings.push('src/content/he.ts  statement.tested says no screen-reader test was done: do the pass in docs/guide.md, then update the text and date');
 
 const cfg = readFileSync(join(root, 'src/site.config.ts'), 'utf8');
-if (/images\.unsplash\.com|images\.pexels\.com/.test(cfg)) warnings.push('site.config.ts  stock photos are still hotlinked – use the clinic\'s own photos in /public/images');
+if (/images\.unsplash\.com|images\.pexels\.com/.test(cfg)) warnings.push('site.config.ts  stock photos are still hotlinked – use the clinic\'s own photos in src/assets/photos');
 if (/formEndpoint:\s*''/.test(cfg) && /bookingUrl:\s*''/.test(cfg)) warnings.push('site.config.ts  no formEndpoint or bookingUrl – the form will open an email draft');
+if (/formEndpoint:\s*'\/api\//.test(cfg)) {
+  const email = cfg.match(/^\s*email:\s*'([^']+)'/m)?.[1];
+  const to = readFileSync(join(root, 'wrangler.jsonc'), 'utf8').match(/"destination_address":\s*"([^"]+)"/)?.[1];
+  if (email !== to) errors.push(`wrangler.jsonc  destination_address (${to}) is not contact.email (${email}): appointment requests would fail`);
+  warnings.push('wrangler.jsonc  appointment requests need Cloudflare Email Service set up (README, Appointment form): send one from the live site and see it arrive');
+}
 const date = cfg.match(/statementUpdated:\s*'(\d{4}-\d{2}-\d{2})'/)?.[1];
 if (!date) errors.push('site.config.ts  accessibility.statementUpdated is missing');
 else if ((Date.now() - new Date(date).getTime()) / 864e5 > 365) warnings.push(`site.config.ts  accessibility statement last reviewed ${date} – review it again`);

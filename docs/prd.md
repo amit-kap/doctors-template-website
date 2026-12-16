@@ -52,7 +52,7 @@ Sections in order: hero (label, headline, intro, booking, call and WhatsApp, add
 4. The accessibility statement includes level, adjustments, tested assistive tech, gaps, physical access, contact and update date.
 5. The form shows text errors tied to each field and a summary, and collects no health data.
 6. `npm run check:launch` fails while demo values remain.
-7. Empty states: no WhatsApp number hides WhatsApp; no booking URL shows the form; no form endpoint opens an email draft.
+7. Empty states: no WhatsApp number hides WhatsApp; no booking URL shows the form; no form endpoint opens an email draft. The clinic's site has one: the request is emailed to the clinic (`worker/index.ts`), nothing is stored on the site, and a failure says to call or try again.
 
 ## Budget and success test
 Budget: default 4 weeks (none stated). Success: one real clinic site launched from the template and a screen-reader review passed.

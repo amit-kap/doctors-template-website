@@ -35,8 +35,9 @@ export const site = {
     bookingUrl: '',
     /** Name of that booking system, for documentation only (not shown yet): 'Medform', 'Klinix', 'Tipulog'. */
     bookingProvider: '',
-    /** Where the request form posts. Formspree / Web3Forms / own endpoint. '' = opens an email draft. */
-    formEndpoint: '',
+    /** Where the request form posts. '/api/appointment' = worker/index.ts, which emails `email` above (the same address is
+     *  in wrangler.jsonc). Or a Formspree / Web3Forms address. '' = opens an email draft. */
+    formEndpoint: '/api/appointment',
     mapsQuery: 'מרכז רפואי רמת אביב, איינשטיין 40, תל אביב', // used for Google Maps / Waze links and the map
     /** Google Static Maps API key (public by design: restrict it to the site's domain in Google Cloud).
      *  Set: the home page shows a static map with no controls. '' = the live Google Maps embed instead. */
@@ -49,7 +50,7 @@ export const site = {
     coordinatorPhone: '055-2636320', // Ory is the coordinator (his email, 2026-12-11)
     coordinatorEmail: 'drorymadgar@gmail.com',
     /** Date the accessibility statement was last reviewed (YYYY-MM-DD). */
-    statementUpdated: '2026-12-12',
+    statementUpdated: '2026-12-16',
     /** Physical clinic accessibility – shown in the statement and contact page. */
     physical: {
       stepFreeEntrance: true, // not confirmed by Ory yet
@@ -62,28 +63,28 @@ export const site = {
   },
 
   /**
-   * Ory's photos, placed as in ref/assets/preview.jpg and readme-he.txt; originals are in ref/assets/.
+   * Photos: file names in src/assets/photos/ (full-size originals; src/photos.ts makes the web sizes).
    * Alt texts live in src/content/he.ts → images.
    */
   images: {
     /** Swapped 2026-12-10 for the light-shirt photo Amit sent (420px only; ask Ory for the full-size file). */
-    'portrait-home': { src: '/images/01b-home-portrait-light.webp', width: 420, height: 482 },
-    'conference-2021': { src: '/images/06-international-conference-2021.webp', width: 750, height: 960 },
-    'conference-lecture': { src: '/images/07-conference-lecture.webp', width: 830, height: 1137 },
-    'microtia-lecture': { src: '/images/08-microtia-lecture-2019.webp', width: 1250, height: 980 },
+    'portrait-home': 'portrait-home.png',
+    'conference-2021': 'conference-2021.jpg',
+    'conference-lecture': 'conference-lecture.jpg',
+    'microtia-lecture': 'microtia-lecture.jpg',
     /** AI-made operating-room image from Ory (a "ChatGPT Image" file). */
-    'ai-or-portrait-2': { src: '/images/ai-or-portrait-2.webp', width: 1000, height: 1249 },
-    /** v2 AI placeholders (Nano Banana 3, prompts in the Duet file's exports/ai-placeholders/prompts.md). Replace or approve before launch. */
-    'v2-home-hero': { src: '/images/v2-home-hero-2.webp', width: 895, height: 1120 },
-    'v2-visit-1': { src: '/images/v2-visit-step-1-call.webp', width: 895, height: 1120 },
-    'v2-visit-2': { src: '/images/v2-visit-step-2-arrive.webp', width: 895, height: 1120 },
-    'v2-visit-3': { src: '/images/v2-visit-step-3-exam.webp', width: 895, height: 1120 },
-    'v2-visit-4': { src: '/images/v2-visit-step-4-followup.webp', width: 895, height: 1120 },
-    'v2-head-services': { src: '/images/v2-head-treatment-areas.webp', width: 895, height: 1120 },
-    'v2-head-appointment': { src: '/images/v2-head-appointment.webp', width: 895, height: 1120 },
-    'v2-head-accessibility': { src: '/images/v2-head-accessibility.webp', width: 895, height: 1120 },
-    'v2-head-privacy': { src: '/images/v2-head-privacy.webp', width: 895, height: 1120 },
-  } as Record<string, { src: string; width?: number; height?: number }>,
+    'ai-or-portrait-2': 'operating-room.png',
+    /** v2 AI images (Nano Banana 3), approved by Amit on 2026-12-16. */
+    'v2-home-hero': 'home-hero.png',
+    'v2-visit-1': 'visit-step-1-call.jpg',
+    'v2-visit-2': 'visit-step-2-arrive.jpg',
+    'v2-visit-3': 'visit-step-3-exam.jpg',
+    'v2-visit-4': 'visit-step-4-followup.jpg',
+    'v2-head-services': 'head-treatment-areas.jpg',
+    'v2-head-appointment': 'head-appointment.jpg',
+    'v2-head-accessibility': 'head-accessibility.jpg',
+    'v2-head-privacy': 'head-privacy.jpg',
+  } as Record<string, string>,
 };
 
 export type Site = typeof site;

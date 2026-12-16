@@ -1,26 +1,30 @@
 ---
-/** Image from site.config.ts → images, with alt text from the current language file. */
-import { img, BASE, type Ctx } from '../i18n';
+/** Photo from site.config.ts → images, in the sizes screens need, with alt text from the current language file. */
+import { photo, webp } from '../photos';
+import type { Ctx } from '../i18n';
 interface Props {
-  ctx: Ctx; name: string; class?: string; width?: number; height?: number;
-  eager?: boolean; decorative?: boolean; sizes?: string;
+  ctx: Ctx; name: string; class?: string;
+  eager?: boolean; decorative?: boolean;
+  /** How wide the photo is drawn, cropped parts included: the browser picks the file by it. */
+  sizes: string;
   /** data-duet key (v2 design tests). */
   duet?: string;
 }
-const { ctx, name, class: cls, width = 1600, height = 1067, eager, decorative, sizes, duet } = Astro.props;
-const image = img(name);
-const src = image?.src.startsWith('/') ? `${BASE}${image.src}` : image?.src;
+const { ctx, name, class: cls, eager, decorative, sizes, duet } = Astro.props;
+const original = photo(name);
+const image = original && await webp(original);
 const alt = decorative ? '' : ctx.t.images[name] ?? '';
 ---
-{image && (
+{original && image && (
   <img
     class={cls}
     data-duet={duet}
-    src={src}
-    alt={alt}
-    width={image.width ?? width}
-    height={image.height ?? height}
+    src={image.src}
+    srcset={image.srcSet.attribute}
     sizes={sizes}
+    alt={alt}
+    width={original.width}
+    height={original.height}
     loading={eager ? 'eager' : 'lazy'}
     fetchpriority={eager ? 'high' : undefined}
     decoding="async"

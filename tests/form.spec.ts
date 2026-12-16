@@ -162,6 +162,7 @@ test.describe('form states (Duet n3w4)', () => {
 
   test('without a form endpoint the request opens an e-mail draft and says so', async ({ page }) => {
     await open(page);
+    await page.evaluate(() => { document.querySelector<HTMLFormElement>('form.form')!.dataset.endpoint = ''; });
     await fillValid(page);
     await page.click('button[type=submit]');
     await expect(page.locator('[data-result] [data-msg-text]')).toHaveText(A.openingMail);

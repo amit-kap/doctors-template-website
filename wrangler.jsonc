@@ -1,13 +1,21 @@
 {
-  // Cloudflare hosting: static files only, free plan. The clinic's domain is connected at launch.
+  // Cloudflare hosting, free plan: static files, plus worker/index.ts for the appointment form.
+  // The clinic's domain is connected at launch.
   "name": "orymadgar",
   "account_id": "160130bc7787ee204b1fc440e76727bc",
   "compatibility_date": "2026-12-15",
   "workers_dev": true,
   "preview_urls": false,
+  "main": "./worker/index.ts",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "html_handling": "force-trailing-slash",
-    "not_found_handling": "404-page"
-  }
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Sends only to the clinic: the same address as contact.email in src/site.config.ts, verified in Cloudflare (README).
+  "send_email": [{ "name": "EMAIL", "destination_address": "drorymadgar@gmail.com" }],
+  // At most 5 requests a minute from one connection.
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }]
 }

@@ -19,8 +19,8 @@ One design (v2), drawn in Duet: `docs/v2-build.md`. The home page is `src/templa
 
 1. **`src/site.config.ts`**: fill the site address, phones, accessibility contact and physical access.
 2. **`src/content/he.ts`** and **`src/content/he-topics.ts`**: every text on the site. TypeScript flags anything missing.
-3. **Photos**: put the clinic's own photos in `public/images/` and point `images` in the config at them (`src: '/images/portrait.webp'`, with `width` and `height`). Alt texts go in `he.ts` → `images`. The header and share image is `doctor.portrait`.
-4. **Form**: set `contact.formEndpoint` (Formspree, Web3Forms or your own API), or `contact.bookingUrl` to link to the clinic's own booking system (Israeli options: Medform, Klinix, Tipulog; name it in `contact.bookingProvider`). Every book button then opens it in a new window; embeds are not recommended because their accessibility is unverified. With neither, book buttons go to our request form, which opens an email draft.
+3. **Photos**: put the clinic's own photos, full size (JPEG, PNG or WebP, 1280px wide or more), in `src/assets/photos/` and name the files in the config's `images`. The build makes the WebP sizes each screen needs. Alt texts go in `he.ts` → `images`. The header and share image is `doctor.portrait`.
+4. **Form**: set `contact.formEndpoint` (`/api/appointment` emails the clinic from our own Cloudflare function, see README; or Formspree, Web3Forms or your own API), or `contact.bookingUrl` to link to the clinic's own booking system (Israeli options: Medform, Klinix, Tipulog; name it in `contact.bookingProvider`). Every book button then opens it in a new window; embeds are not recommended because their accessibility is unverified. With neither, book buttons go to our request form, which opens an email draft.
 5. **Check**: `npm run check:launch`. It fails on leftover demo values and warns on wording the advertising rules forbid.
 6. **Build**: `npm run build` → static files in `dist/`, ready for any static host. `public/_headers` sets caching and security headers on Cloudflare Pages.
 
@@ -34,18 +34,18 @@ Built in:
 
 - `lang` and `dir` on every page; logical CSS so one stylesheet serves RTL and LTR.
 - Skip link, landmarks, one `h1` per page, visible focus, 44px targets.
-- Text contrast 4.5:1 or more, except on the WhatsApp green buttons (`docs/decisions.md` 38).
+- Text contrast 4.5:1 or more.
 - Reflows at 320px and at 200% text with no horizontal scroll; respects reduced motion.
 - Accessible form: labels, text errors tied to fields, error summary, no CAPTCHA.
 - Accessibility statement page with the reg. 35ה contents, linked from the header, footer and panel.
 - Clear "accessible site" indication: a footer badge and a header link to the accessibility statement, which also opens the display-settings panel.
 - A native accessibility panel (text size, contrast, greyscale, links, readable font, spacing, stop motion, focus). No third-party overlay: the Commission says toolbars are optional and never replace real compliance.
 
-Verified on every build: `npm test` runs axe-core (WCAG A/AA) on every page at three widths, with the WhatsApp green as the one listed exception.
+Verified by `npm test`, in Chromium and WebKit (Safari's engine), on every page: axe-core (WCAG A/AA) at three widths, keyboard-only use, text at 200%, and a 320px screen with no text cut off.
 
 Still needed before launch (manual):
 
-- Screen reader pass: NVDA or JAWS on Windows, VoiceOver on iOS, TalkBack on Android. The statement says these were used, so do them.
+- Screen reader pass: NVDA or JAWS on Windows, VoiceOver on iOS, TalkBack on Android. The statement says this is not done yet; update `statement.tested` after it.
 - Fill the real accessibility contact and the clinic's physical access details.
 - Have an accessibility professional review the live site, and a lawyer confirm exemptions, privacy duties and the specialist title.
 

@@ -8,6 +8,7 @@ import { FIGURES, rem, type FigureName } from './geometry';
 import Orbit from './Orbit.astro';
 import Img from '../../Img.astro';
 import type { Ctx } from '../../../i18n';
+import { photo } from '../../../photos';
 
 interface Props {
   ctx: Ctx;
@@ -40,6 +41,11 @@ const d = FIGURES[preset];
 const m = FIGURES[presetSm ?? preset];
 if (('dot' in d) !== ('dot' in m)) throw new Error(`Figure ${preset}/${presetSm}: the presets must have the same parts`);
 
+/** Width the photo is drawn at: it covers the arch, so a tall arch draws it wider than itself. */
+const original = photo(image);
+const drawn = (a: { w: number; h: number }) => rem(Math.ceil(crop?.w ?? Math.max(a.w, original ? (a.h * original.width) / original.height : 0)));
+const sizes = `(max-width: 63.99rem) ${drawn(m.arch)}, ${drawn(d.arch)}`;
+
 /** Position and size as custom properties: desktop --a-*, phone --a-*-sm. */
 const v = (name: string, a: { x: number; y: number }, b: { x: number; y: number }, wa: number, ha: number, wb: number, hb: number) =>
   `--${name}-x:${rem(a.x)};--${name}-y:${rem(a.y)};--${name}-w:${rem(wa)};--${name}-h:${rem(ha)};` +
@@ -64,7 +70,7 @@ const style = [
   <Orbit class="orbit-d" size={d.orbit.size} radii={d.orbit.radii} tone="sky" duet={`${duet}.orbit`} />
   {presetSm && <Orbit class="orbit-m" size={m.orbit.size} radii={m.orbit.radii} tone="sky" duet={`${duet}.orbit`} />}
   <div class:list={['arch', { crop: !!crop }]} data-duet={`${duet}.arch`}>
-    <Img ctx={ctx} name={image} class="photo" duet={`${duet}.photo`} eager={eager} decorative={decorative} sizes="(max-width: 64rem) 16rem, 26.5rem" />
+    <Img ctx={ctx} name={image} class="photo" duet={`${duet}.photo`} eager={eager} decorative={decorative} sizes={sizes} />
   </div>
   {'dot' in d && <span class="dot" aria-hidden="true" data-duet={`${duet}.dot`}></span>}
   <span class="teal" aria-hidden="true" data-duet={`${duet}.teal`}></span>

@@ -7,12 +7,13 @@ import '../styles/base.css';
 import '../styles/a11y.css';
 import '../styles/v2/motion.css';
 import { site } from '../site.config';
-import { BASE, canonicalHref, dirOf, img, type Ctx } from '../i18n';
+import { BASE, canonicalHref, dirOf, type Ctx } from '../i18n';
 import Header from '../components/v2/Header.astro';
 import Footer from '../components/v2/Footer.astro';
 import CornerButtons from '../components/v2/CornerButtons.astro';
 import A11yPanel from '../components/A11yPanel.astro';
 import { generator } from '../build-info';
+import { jpeg, photo } from '../photos';
 
 interface Props { ctx: Ctx; title?: string; description?: string; noindex?: boolean }
 /** `description`: the page's own text for search results and shared links; the site's text without it. `noindex`: keep out of search. */
@@ -24,7 +25,8 @@ const brandStyle = site.brand.primary && `--primary:${site.brand.primary}`;
 const shorten = (text: string) => (text.length <= 160 ? text : `${text.slice(0, 159).replace(/[\s,.–-]+\S*$/, '')}…`);
 const canonical = canonicalHref(ctx);
 const desc = shorten(description ?? t.meta.description);
-const shareImage = img(site.doctor.portrait);
+const sharePhoto = photo(site.doctor.portrait);
+const shareImage = sharePhoto && await jpeg(sharePhoto);
 ---
 <!doctype html>
 <html lang={lang} dir={dirOf(lang)} style={brandStyle || undefined}>
