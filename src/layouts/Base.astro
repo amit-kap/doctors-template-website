@@ -14,12 +14,14 @@ import CornerButtons from '../components/v2/CornerButtons.astro';
 import A11yPanel from '../components/A11yPanel.astro';
 import { generator } from '../build-info';
 import { jpeg, photo } from '../photos';
+import { jsonLd, serialize } from '../seo';
 
 interface Props { ctx: Ctx; title?: string; description?: string; noindex?: boolean }
 /** `description`: the page's own text for search results and shared links; the site's text without it. `noindex`: keep out of search. */
 const { ctx, title, description, noindex } = Astro.props;
 const { t, lang } = ctx;
-const pageTitle = title ? `${title} | ${t.meta.siteName}` : t.meta.siteName;
+/** The home page has no `title`: it uses its own whole title. */
+const pageTitle = title ? `${title} | ${t.meta.siteName}` : t.meta.homeTitle;
 const brandStyle = site.brand.primary && `--primary:${site.brand.primary}`;
 /** Up to 160 characters, cut at the end of a word. */
 const shorten = (text: string) => (text.length <= 160 ? text : `${text.slice(0, 159).replace(/[\s,.–-]+\S*$/, '')}…`);
@@ -27,6 +29,9 @@ const canonical = canonicalHref(ctx);
 const desc = shorten(description ?? t.meta.description);
 const sharePhoto = photo(site.doctor.portrait);
 const shareImage = sharePhoto && await jpeg(sharePhoto);
+const shareUrl = shareImage && new URL(shareImage.src, site.url).href;
+const structured = noindex ? undefined : serialize(jsonLd(ctx, { name: pageTitle, description: desc, image: shareUrl }));
+const { verification } = site;
 ---
 <!doctype html>
 <html lang={lang} dir={dirOf(lang)} style={brandStyle || undefined}>
@@ -39,17 +44,21 @@ const shareImage = sharePhoto && await jpeg(sharePhoto);
     <title>{pageTitle}</title>
     <meta name="description" content={desc} />
     {generator && <meta name="generator" content={generator} />}
+    {verification.google && <meta name="google-site-verification" content={verification.google} />}
+    {verification.bing && <meta name="msvalidate.01" content={verification.bing} />}
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href={`${BASE}/favicon.png`} type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href={`${BASE}/apple-touch-icon.png`} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={desc} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ctx.topic ? 'article' : 'website'} />
+    <meta name="twitter:card" content="summary" />
     <meta property="og:site_name" content={t.meta.siteName} />
     {!noindex && <meta property="og:url" content={canonical} />}
-    {shareImage && <meta property="og:image" content={new URL(shareImage.src, site.url).href} />}
+    {shareUrl && <meta property="og:image" content={shareUrl} />}
     {shareImage && <meta property="og:image:alt" content={t.images[site.doctor.portrait]} />}
     <meta property="og:locale" content="he_IL" />
+    {structured && <script is:inline type="application/ld+json" set:html={structured} />}
     <!-- Apply saved accessibility settings before first paint (no flash). -->
     <script is:inline>
       try {

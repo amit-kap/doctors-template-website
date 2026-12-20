@@ -159,7 +159,7 @@ export function privacyPage(ctx: Ctx): InnerPage {
     closing: false,
     end: {
       email: { label: t.ui.email, address: site.contact.email },
-      updated: { label: p.updated, date: formatDate(site.accessibility.statementUpdated, ctx.lang), iso: site.accessibility.statementUpdated },
+      updated: { label: p.updated, date: formatDate(site.pageUpdated.privacy, ctx.lang), iso: site.pageUpdated.privacy },
     },
   };
 }

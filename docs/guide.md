@@ -62,7 +62,7 @@ License numbers are not shown: Ory asked to hide them.
 
 ## Privacy (Amendment 13)
 
-The form collects only name, phone, topic and preferred time, with a notice and consent at the point of collection. There is no health field. The site sets no cookies and loads no trackers; only the accessibility settings are stored in the browser.
+The form collects only name, phone, topic and preferred time, with a notice and consent at the point of collection. There is no health field. The site sets no cookies and loads no advertising trackers; only the accessibility settings are stored in the browser. The one optional measuring tool is Cloudflare Web Analytics (cookieless): Cloudflare adds it to the live site, and with `analytics.cloudflare` on the privacy page says so (`he.ts` reads the setting). Change `pageUpdated.privacy` with it.
 
 ## Files
 
@@ -76,7 +76,8 @@ src/styles/v2/          design tokens and fonts; motion
 src/styles/base.css     reset, element defaults, focus
 src/styles/a11y.css     accessibility modes (data-a11y-* on <html>)
 src/scripts/            motion script
-src/pages/              one router for every page, 404, robots.txt, sitemap.xml
+src/pages/              one router for every page, 404, robots.txt, sitemap.xml, llms.txt
+src/seo.ts              JSON-LD (schema.org) for every indexed page
 public/_headers         caching and security headers (Cloudflare Pages)
 scripts/                launch check, Duet sync
 ```

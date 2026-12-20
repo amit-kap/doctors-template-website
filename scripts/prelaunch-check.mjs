@@ -54,6 +54,8 @@ if (/formEndpoint:\s*'\/api\//.test(cfg)) {
   if (email !== to) errors.push(`wrangler.jsonc  destination_address (${to}) is not contact.email (${email}): appointment requests would fail`);
   warnings.push('wrangler.jsonc  appointment requests need Cloudflare Email Service set up (README, Appointment form): send one from the live site and see it arrive');
 }
+if (/verification:\s*\{\s*google:\s*''/.test(cfg)) warnings.push('site.config.ts  verification.google is empty: add the Search Console tag, or verify the domain by DNS TXT record (also fine) and submit sitemap.xml');
+warnings.push(`site.config.ts  analytics.cloudflare is ${/cloudflare: true/.test(cfg)}: check that Web Analytics is the same in the Cloudflare dashboard, the privacy page depends on it`);
 const date = cfg.match(/statementUpdated:\s*'(\d{4}-\d{2}-\d{2})'/)?.[1];
 if (!date) errors.push('site.config.ts  accessibility.statementUpdated is missing');
 else if ((Date.now() - new Date(date).getTime()) / 864e5 > 365) warnings.push(`site.config.ts  accessibility statement last reviewed ${date} – review it again`);

@@ -8,6 +8,7 @@ import type { Topic } from './types';
 export const surgeries: Topic[] = [
   {
     "slug": "tonsils",
+    "updated": "2026-12-10",
     "image": "ai-or-portrait-2",
     "title": "כריתת שקדים והקטנת שקדים בילדים",
     "intro": [
@@ -151,6 +152,7 @@ export const surgeries: Topic[] = [
   },
   {
     "slug": "adenoids",
+    "updated": "2026-12-10",
     "image": "ai-or-headlight-5",
     "title": "ניתוח שקד שלישי בילדים – אדנואידקטומיה",
     "intro": [
@@ -296,6 +298,7 @@ export const surgeries: Topic[] = [
   },
   {
     "slug": "ear-tubes",
+    "updated": "2026-12-10",
     "image": "ai-or-microscope-3",
     "title": "ניתוח כפתורים באוזניים בילדים",
     "intro": [
@@ -433,6 +436,7 @@ export const surgeries: Topic[] = [
   },
   {
     "slug": "tympanoplasty",
+    "updated": "2026-12-10",
     "image": "ai-or-microscope-4",
     "title": "טימפנופלסטיקה – ניתוח לסגירת נקב בעור התוף בילדים",
     "intro": [
@@ -583,6 +587,7 @@ export const surgeries: Topic[] = [
   },
   {
     "slug": "tongue-tie",
+    "updated": "2026-12-10",
     "image": "ai-or-portrait-1",
     "title": "לשון קשורה בילדים ובתינוקות – אבחון וטיפול",
     "intro": [
@@ -740,6 +745,7 @@ export const surgeries: Topic[] = [
   },
   {
     "slug": "thyroglossal-cyst",
+    "updated": "2026-12-10",
     "image": "ai-or-headlight-5",
     "title": "ציסטה תירוגלוסלית בילדים – אבחון וטיפול ניתוחי",
     "intro": [
@@ -899,6 +905,7 @@ export const surgeries: Topic[] = [
   },
   {
     "slug": "branchial-cyst",
+    "updated": "2026-12-10",
     "image": "ai-or-portrait-2",
     "title": "ציסטה ברנכיאלית בילדים – גוש מולד בצוואר",
     "intro": [
@@ -1069,6 +1076,7 @@ export const surgeries: Topic[] = [
 export const guides: Topic[] = [
   {
     "slug": "snoring",
+    "updated": "2026-12-10",
     "title": "הילד נוחר בלילה – מתי צריך לדאוג?",
     "intro": [
       {
@@ -1397,6 +1405,7 @@ export const guides: Topic[] = [
   },
   {
     "slug": "mouth-breathing",
+    "updated": "2026-12-10",
     "title": "הילד נושם דרך הפה? כל מה שחשוב לדעת על חסימה אפית בילדים",
     "intro": [
       {
@@ -1741,6 +1750,7 @@ export const guides: Topic[] = [
   },
   {
     "slug": "ear-fluid",
+    "updated": "2026-12-10",
     "title": "נוזלים באוזניים בילדים – האם הילד שלי שומע היטב?",
     "intro": [
       {
@@ -2070,6 +2080,7 @@ export const guides: Topic[] = [
   },
   {
     "slug": "ear-infections",
+    "updated": "2026-12-10",
     "title": "הילד סובל מדלקות אוזניים חוזרות – מה אפשר לעשות?",
     "intro": [
       {

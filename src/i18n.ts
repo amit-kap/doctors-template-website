@@ -1,6 +1,6 @@
 import { site, type Lang } from './site.config';
 import he from './content/he';
-import type { Content } from './content/types';
+import type { Content, Topic } from './content/types';
 
 export const content: Record<Lang, Content> = { he };
 
@@ -39,6 +39,25 @@ export function topicHref(ctx: Pick<Ctx, 'lang'>, kind: TopicKind, slug: string)
 /** The page's public address (canonical link, sitemap). It ignores the deploy base path, so a demo copy points to the real site. */
 export const canonicalHref = (ctx: Ctx) =>
   new URL((ctx.topic ? topicHref(ctx, ctx.topic.kind, ctx.topic.slug) : href(ctx, ctx.page)).slice(BASE.length), site.url).href;
+
+/** Every indexed page, in order: the main pages, then the surgery and guide pages. The sitemap and llms.txt both list these. */
+export const pageCtxs = (): Ctx[] =>
+  site.languages.flatMap((lang) => {
+    const t = content[lang];
+    return [
+      ...PAGES.map((page): Ctx => ({ lang, page, t })),
+      ...t.surgeries.map((x): Ctx => ({ lang, page: 'services', t, topic: { kind: 'surgery', slug: x.slug } })),
+      ...t.guides.map((x): Ctx => ({ lang, page: 'services', t, topic: { kind: 'guides', slug: x.slug } })),
+    ];
+  });
+
+/** The surgery or guide a topic page shows. */
+export const topicOf = (ctx: Ctx): Topic | undefined =>
+  ctx.topic && (ctx.topic.kind === 'surgery' ? ctx.t.surgeries : ctx.t.guides).find((x) => x.slug === ctx.topic!.slug);
+
+/** Date (YYYY-MM-DD) of the last real change to the page's text: sitemap <lastmod>, JSON-LD dateModified. */
+export const updatedOf = (ctx: Ctx): string =>
+  topicOf(ctx)?.updated ?? (ctx.page === 'accessibility' ? site.accessibility.statementUpdated : site.pageUpdated[ctx.page]);
 
 /** The "book" target: the clinic's own booking system (new window) if set, else our request form. */
 export function bookLink(ctx: Pick<Ctx, 'lang'>): { href: string; external: boolean } {

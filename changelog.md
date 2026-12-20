@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **T67** `feat` Search and AI answers: the sitemap has each page's last text change, `robots.txt` welcomes all crawlers (not `/api/`), a new `/llms.txt` lists the pages for AI assistants, every page carries JSON-LD (clinic, doctor, page, breadcrumbs, FAQ), the home page has its own title, the privacy page says that Cloudflare Web Analytics counts visits, Search Console codes are optional settings (empty now), and www redirects to the main address.
 - **T66** `chore` Remove Glaze from the v2 pages: Glaze, Tailwind and React are gone, every page lays out exactly as before, stylesheets are about a third of their size, and the "readable font" setting works on every page again.
 - **T64** `feat` v2 section reveal: every section on every page comes in once, its background first and then each element from top to bottom (800ms, 24px).
 - **T8** `ux` Finish the Journey design: dropped, v2 replaced the Journey design.

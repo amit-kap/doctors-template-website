@@ -1,4 +1,4 @@
-/** Launch checks on the built site: search and share tags, sitemap, robots, shipped files, and the readable-font setting. */
+/** Launch checks on the built site: search and share tags, sitemap, robots, llms.txt, structured data, analytics, shipped files, and the readable-font setting. */
 import { test, expect } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 
@@ -65,4 +65,86 @@ test('the "readable font" setting changes the font of the page and of the panel'
   await page.locator('[data-a11y-open]').first().click();
   await page.locator('[data-a11y-toggle="readable"]').click();
   expect(await fonts()).toEqual(['Arial', 'Arial', 'Arial', 'Arial']);
+});
+
+const lastmods = Object.fromEntries([...readFileSync('dist/sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]*)<\/lastmod>/g)].map((m) => [new URL(m[1]).pathname, m[2]]));
+const squash = (x: string) => x.replace(/\s+/g, ' ').trim();
+
+test('every sitemap line has a real last-change date that is not in the future', () => {
+  expect(Object.keys(lastmods).sort()).toEqual([...paths].sort());
+  const today = new Date().toISOString().slice(0, 10);
+  for (const [path, d] of Object.entries(lastmods)) {
+    expect(d, path).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(new Date(d).toISOString().slice(0, 10), path).toBe(d);
+    expect(d <= today, path).toBe(true);
+  }
+});
+
+test('robots.txt has one group for every crawler: open, except /api/, with the sitemap', async ({ request }) => {
+  const lines = (await (await request.get('/robots.txt')).text()).split('\n').filter((l) => l.trim() && !l.startsWith('#'));
+  expect(lines).toEqual(['User-agent: *', 'Allow: /', 'Disallow: /api/', `Sitemap: ${origin}/sitemap.xml`]);
+});
+
+test('llms.txt follows llmstxt.org, lists every sitemap page, and is served as UTF-8 text', async ({ request }) => {
+  const text = await (await request.get('/llms.txt')).text();
+  expect(text).toMatch(/^# \S/);
+  expect(text).toMatch(/\n> \S/);
+  expect(text.match(/^## /gm)?.length).toBeGreaterThanOrEqual(3);
+  for (const path of paths) expect(text, path).toContain(`](${origin}${path})`);
+  expect(readFileSync('public/_headers', 'utf8')).toMatch(/^\/llms\.txt\n\s+Content-Type: text\/plain; charset=utf-8$/m);
+});
+
+test('every page has structured data that parses, links only to nodes it defines, and matches the page', async ({ page }) => {
+  for (const path of paths) {
+    await page.goto(path, { waitUntil: 'domcontentloaded' });
+    const scripts = await page.locator('script[type="application/ld+json"]').evaluateAll((els) => els.map((e) => e.textContent ?? ''));
+    expect(scripts, path).toHaveLength(1);
+    const data = JSON.parse(scripts[0]);
+    expect(data['@context']).toBe('https://schema.org');
+    const nodes: Record<string, any>[] = data['@graph'];
+    const ids = new Set(nodes.map((n) => n['@id']));
+    expect(ids.size, path).toBe(nodes.length);
+    const refs: string[] = [];
+    (function walk(v: unknown) {
+      if (Array.isArray(v)) v.forEach(walk);
+      else if (v && typeof v === 'object') {
+        const o = v as Record<string, unknown>;
+        if (Object.keys(o).length === 1 && '@id' in o) refs.push(o['@id'] as string);
+        else Object.values(o).forEach(walk);
+      }
+    })(nodes);
+    expect(refs.filter((r) => !ids.has(r)), path).toEqual([]);
+    for (const id of ['#website', '#clinic', '#doctor']) expect(ids.has(origin + '/' + id), path).toBe(true);
+    const web = nodes.find((n) => String(n['@id']).endsWith('#webpage'))!;
+    expect(web.url, path).toBe(origin + path);
+    expect(web.dateModified, path).toBe(lastmods[path]);
+    expect(web.name, path).toBe(await page.title());
+    expect(nodes.some((n) => n['@type'] === 'BreadcrumbList'), path).toBe(path !== '/');
+    if (path.startsWith('/surgery/') || path.startsWith('/guides/')) expect(web.author, path).toEqual({ '@id': `${origin}/#doctor` });
+
+    // The FAQ in the data is the FAQ on the page, word for word.
+    const shown = await page.locator('[data-duet="faq.item"]').evaluateAll((items) =>
+      items.map((d) => ({
+        q: d.querySelector('summary')!.textContent ?? '',
+        a: [...d.querySelectorAll('.answer, .faq-a p')].map((c) => c.textContent ?? '').join(' '),
+      })));
+    const faq = nodes.find((n) => n['@type'] === 'FAQPage');
+    expect(faq?.mainEntity?.map((x: any) => ({ q: squash(x.name), a: squash(x.acceptedAnswer.text) })) ?? [], path)
+      .toEqual(shown.map((x) => ({ q: squash(x.q), a: squash(x.a) })));
+  }
+});
+
+test('the 404 page and the kit sheet have no structured data', async ({ page }) => {
+  for (const path of ['/kit/', '/404.html']) {
+    await page.goto(path);
+    await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
+  }
+});
+
+test('the privacy page tells about visit counting when it is on, and no page loads the script itself (Cloudflare adds it)', () => {
+  const on = /analytics: \{ cloudflare: true \}/.test(readFileSync('src/site.config.ts', 'utf8'));
+  expect(readFileSync('dist/privacy/index.html', 'utf8').includes('Cloudflare Web Analytics')).toBe(on);
+  const html = (readdirSync('dist', { recursive: true }) as string[]).filter((f) => f.endsWith('.html')).map((f) => readFileSync(`dist/${f}`, 'utf8'));
+  expect(html.length).toBeGreaterThan(0);
+  for (const h of html) expect(h).not.toContain('cloudflareinsights');
 });

@@ -11,3 +11,6 @@
 
 /kit/*
   X-Robots-Tag: noindex
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8

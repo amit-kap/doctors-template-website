@@ -15,6 +15,26 @@ export const site = {
   /** Public URL, used for canonical links. */
   url: 'https://orymadgar.co.il',
 
+  /** Search engine ownership tags: the code from Search Console / Bing Webmaster ("HTML tag" method). '' = no tag (a DNS TXT record also works). */
+  verification: { google: '', bing: '' },
+
+  /** true = Cloudflare Web Analytics counts visits (no cookies). Cloudflare adds its script to the live site by itself, so no code
+   *  here loads it; this only makes the privacy page say so. Keep it the same as the dashboard (README, Search and analytics). */
+  analytics: { cloudflare: true },
+
+  /**
+   * Last real change to each page's text (YYYY-MM-DD): the sitemap's <lastmod> and the pages' dateModified.
+   * CHANGE A DATE WHEN THE PAGE'S TEXT CHANGES. Topic pages carry their own `updated` in he-topics.ts; accessibility uses
+   * accessibility.statementUpdated.
+   */
+  pageUpdated: {
+    home: '2026-12-14',
+    about: '2026-12-16',
+    services: '2026-12-14',
+    appointment: '2026-12-14',
+    privacy: '2026-12-20',
+  } as Record<'home' | 'about' | 'services' | 'appointment' | 'privacy', string>,
+
   /** Optional brand override. Leave empty to use the default palette. */
   brand: {
     // primary: 'oklch(45% 0.09 200)',

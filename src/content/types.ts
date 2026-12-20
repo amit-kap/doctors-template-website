@@ -5,6 +5,8 @@ export type Block = { type: 'p' | 'li' | 'note'; text: string; lead?: string };
 /** A surgery or parent-guide page, from Ory's Word files. */
 export interface Topic {
   slug: string;
+  /** Last change to the page's text (YYYY-MM-DD): the sitemap's <lastmod>. Change it with the text, not for a new photo. */
+  updated: string;
   title: string;
   /** Photo in the page head: a key of site.config.ts images. Empty = site.doctor.aboutPortrait. */
   image?: string;
@@ -15,7 +17,7 @@ export interface Topic {
 type Item = { year: string; title: string; place: string };
 
 export interface Content {
-  meta: { siteName: string; description: string };
+  meta: { siteName: string; description: string; /** The home page's whole title (no site name added). */ homeTitle: string };
   ui: {
     nav: Record<'home' | 'about' | 'services' | 'appointment' | 'accessibility' | 'privacy', string>;
     skipToContent: string;
@@ -93,7 +95,13 @@ export interface Content {
   visit: { title: string; text: string }[];
   insurance: { text: string; items: string[] };
   faq: { q: string; a: string }[];
-  address: { street: string; city: string; notes: string };
+  address: {
+    street: string;
+    city: string;
+    /** The postal address for search engines: street and city only. */
+    postal: { street: string; locality: string };
+    notes: string;
+  };
   appointment: {
     title: string;
     intro: string;
